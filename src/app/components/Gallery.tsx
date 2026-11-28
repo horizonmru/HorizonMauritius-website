@@ -1,0 +1,131 @@
+import galleryWaterfallCamp from "../../assets/gallery-01.jpg";
+import galleryPieterBothSummit from "../../assets/gallery-02.jpg";
+import galleryFamilyWaterfall from "../../assets/gallery-03.jpg";
+import galleryTamarinFalls from "../../assets/gallery-04.jpg";
+import galleryMountainPanorama from "../../assets/gallery-05.jpg";
+import galleryCoupleWaterfall from "../../assets/gallery-06.jpg";
+
+const photos = [
+  {
+    url: galleryWaterfallCamp,
+    alt: "Adventurers with the Mauritian flag beneath a tall waterfall",
+    span: "tall",
+  },
+  {
+    url: galleryPieterBothSummit,
+    alt: "Climbers celebrating on the rocky summit of Pieter Both",
+    span: "wide",
+  },
+  {
+    url: galleryFamilyWaterfall,
+    alt: "Family hikers posing beside a waterfall in Mauritius",
+    span: "wide",
+  },
+  {
+    url: galleryTamarinFalls,
+    alt: "Hikers overlooking the rocky pools and waterfalls of Tamarin Falls",
+    span: "tall",
+  },
+  {
+    url: galleryMountainPanorama,
+    alt: "Climbers on a mountain summit above the green landscape of Mauritius",
+    span: "wide",
+  },
+  {
+    url: galleryCoupleWaterfall,
+    alt: "Couple embracing beside a secluded rocky waterfall pool",
+    span: "wide",
+  },
+];
+
+export function Gallery() {
+  return (
+    <section
+      id="gallery"
+      style={{ background: "#F5F3EB", padding: "8rem 6vw" }}
+    >
+      <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+        <div style={{ marginBottom: "3.5rem" }}>
+          <div
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontSize: "0.75rem",
+              fontWeight: 500,
+              letterSpacing: "0.25em",
+              textTransform: "uppercase",
+              color: "#168AAD",
+              marginBottom: "1rem",
+            }}
+          >
+            From the Field
+          </div>
+          <h2
+            style={{
+              fontFamily: "'Oswald', sans-serif",
+              fontWeight: 700,
+              fontSize: "clamp(2.5rem, 5vw, 4rem)",
+              lineHeight: "1",
+              textTransform: "uppercase",
+              color: "#174B35",
+            }}
+          >
+            CAPTURED IN<br />
+            <span style={{ color: "#E58A32" }}>THE WILD</span>
+          </h2>
+        </div>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(3, 1fr)",
+            gridTemplateRows: "300px 300px",
+            gap: "6px",
+          }}
+          className="gallery-grid"
+        >
+          {photos.map((photo, i) => (
+            <div
+              key={i}
+              style={{
+                overflow: "hidden",
+                background: "#263238",
+                gridRow: photo.span === "tall" ? "span 2" : "span 1",
+              }}
+            >
+              <img
+                src={photo.url}
+                alt={photo.alt}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  display: "block",
+                  transition: "transform 0.5s",
+                }}
+                onMouseEnter={(e) =>
+                  ((e.currentTarget as HTMLImageElement).style.transform = "scale(1.06)")
+                }
+                onMouseLeave={(e) =>
+                  ((e.currentTarget as HTMLImageElement).style.transform = "scale(1)")
+                }
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <style>{`
+        @media (max-width: 700px) {
+          .gallery-grid {
+            grid-template-columns: 1fr 1fr !important;
+            grid-template-rows: auto !important;
+          }
+          .gallery-grid > div {
+            grid-row: span 1 !important;
+            height: 200px;
+          }
+        }
+      `}</style>
+    </section>
+  );
+}

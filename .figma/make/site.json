@@ -1,0 +1,11 @@
+{
+  "title": "horizonmru website",
+  "description": "This platform showcases your business, offering essential information and services to attract customers and enhance engagement.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
