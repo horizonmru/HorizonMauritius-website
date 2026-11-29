@@ -313,7 +313,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
             attrs: { rel: 'icon', href: config.icons.icon },
             injectTo: 'head',
           })
-        if (title)
+       if (title && !transformed.includes('property="og:title"'))
           tags.push({
             tag: 'meta',
             attrs: { property: 'og:title', content: title },

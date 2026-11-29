@@ -1,8 +1,7 @@
 {
-  "title": "horizonmru website",
-  "description": "This platform showcases your business, offering essential information and services to attract customers and enhance engagement.",
+  "title": "HorizonMRU | Guided Hiking, Trekking & Canyoning in Mauritius",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
