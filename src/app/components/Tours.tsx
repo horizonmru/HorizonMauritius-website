@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Clock, Mountain, ArrowRight, Star, MapPin, ShieldCheck } from "lucide-react";
 import fiveHundredFeetWaterfall from "../../assets/500-feet-waterfall.jpg";
 import canyonSevenCascadesVideo from "../../assets/canyon-seven-cascades.mp4";
@@ -23,7 +24,7 @@ const tours = [
     difficulty: "Tactical 7/10",
     difficultyColor: "#E58A32",
     startingPoint: "La Laura Parking",
-    duration: "3h (advanced) · 4–5h (beginners)",
+    duration: "3–4 hours",
     provided: ["UIAA Certified Safety Equipment", "Harness & Helmet", "Technical Support"],
     rating: 4.9,
     reviews: 87,
@@ -43,7 +44,7 @@ const tours = [
     difficulty: "Easy–Moderate",
     difficultyColor: "#168AAD",
     startingPoint: "Henrietta",
-    duration: "Half-day",
+    duration: "Half-day 3–4h · Full-day 5–6h",
     provided: ["Expert Guide", "Safety Equipment", "Jungle Trail Navigation"],
     rating: 4.9,
     reviews: 134,
@@ -63,7 +64,7 @@ const tours = [
     difficulty: "Tactical",
     difficultyColor: "#E58A32",
     startingPoint: "Henrietta",
-    duration: "Full-day",
+    duration: "4 hours",
     provided: ["UIAA Safety Equipment", "Harness & Helmet", "Certified Guides", "Technical Support"],
     rating: 5.0,
     reviews: 59,
@@ -318,7 +319,44 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
           }}
         >
           {tour.description}
-        </p>
+  </p>
+
+        {/* Adventure Pricing */}
+        {tour.id === 1 && (
+          <div style={{ background: "rgba(229,138,50,0.10)", padding: "12px", borderRadius: "8px" }}>
+            <div style={{ fontSize: "0.68rem", color: "#E58A32", fontWeight: 600, marginBottom: "5px" }}>
+              PRICE
+            </div>
+            <div style={{ color: "#F5F3EB", fontWeight: 600, fontSize: "0.95rem" }}>
+              MUR 4,000 / EUR 80
+            </div>
+          </div>
+        )}
+
+        {tour.id === 7 && (
+          <div style={{ background: "rgba(229,138,50,0.10)", padding: "12px", borderRadius: "8px" }}>
+            <div style={{ fontSize: "0.68rem", color: "#E58A32", fontWeight: 600, marginBottom: "7px" }}>
+              HIKING PRICES
+            </div>
+            <div style={{ color: "#F5F3EB", fontSize: "0.82rem", marginBottom: "5px" }}>
+              Half-day: <strong>MUR 1,500 / EUR 35</strong>
+            </div>
+            <div style={{ color: "#F5F3EB", fontSize: "0.82rem" }}>
+              Full-day: <strong>MUR 3,000 / EUR 50</strong>
+            </div>
+          </div>
+        )}
+
+        {tour.id === 8 && (
+          <div style={{ background: "rgba(229,138,50,0.10)", padding: "12px", borderRadius: "8px" }}>
+            <div style={{ fontSize: "0.68rem", color: "#E58A32", fontWeight: 600, marginBottom: "5px" }}>
+              CANYONING PRICE
+            </div>
+            <div style={{ color: "#F5F3EB", fontWeight: 600, fontSize: "0.95rem" }}>
+              MUR 4,000 / EUR 85
+            </div>
+          </div>
+        )}
 
         {/* Meta grid */}
         <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem" }}>

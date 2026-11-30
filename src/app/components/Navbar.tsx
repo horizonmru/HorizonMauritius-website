@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Menu, X, Mountain } from "lucide-react";
 
@@ -11,25 +12,47 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const links = ["About", "Tours", "Gallery", "Testimonials", "Contact"];
+  const links = [
+    { label: "About", href: "/#about" },
+    { label: "Tours", href: "/#tours" },
+    { label: "Pieter Both", href: "/pieter-both-trekking" },
+    { label: "7 Cascades", href: "/7-cascades-canyoning" },
+    { label: "Gallery", href: "/#gallery" },
+    { label: "Testimonials", href: "/#testimonials" },
+    { label: "Contact", href: "/#contact" },
+  ];
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
-    setMenuOpen(false);
+  const linkStyle = {
+    fontFamily: "'Inter', sans-serif",
+    fontSize: "0.85rem",
+    fontWeight: 500,
+    color: "#F5F3EB",
+    letterSpacing: "0.08em",
+    textTransform: "uppercase" as const,
+    textDecoration: "none",
+    whiteSpace: "nowrap" as const,
   };
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <nav
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
-        background: scrolled ? "rgba(23,75,53,0.97)" : "transparent",
-        backdropFilter: scrolled ? "blur(8px)" : "none",
-        borderBottom: scrolled ? "1px solid rgba(245,243,235,0.08)" : "none",
+        background: scrolled ? "rgba(23,75,53,0.97)" : "rgba(23,75,53,0.85)",
+        backdropFilter: "blur(8px)",
+        borderBottom: scrolled
+          ? "1px solid rgba(245,243,235,0.08)"
+          : "none",
       }}
     >
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
-        <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+        <a
+          href="/"
+          onClick={closeMenu}
+          className="flex items-center gap-2"
+          style={{ textDecoration: "none" }}
+        >
           <Mountain className="w-6 h-6" style={{ color: "#E58A32" }} />
           <span
             style={{
@@ -42,123 +65,104 @@ export function Navbar() {
           >
             HORIZON<span style={{ color: "#E58A32" }}>MRU</span>
           </span>
-        </div>
+        </a>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-8">
+        {/* Desktop navigation */}
+        <div className="hidden lg:flex items-center gap-5">
           {links.map((link) => (
-            <button
-              key={link}
-              onClick={() => scrollTo(link)}
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "0.85rem",
-                fontWeight: 500,
-                color: "#F5F3EB",
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-                opacity: 0.85,
-                transition: "opacity 0.2s, color 0.2s",
-              }}
+            <a
+              key={link.label}
+              href={link.href}
+              style={linkStyle}
               onMouseEnter={(e) => {
-                (e.target as HTMLElement).style.opacity = "1";
-                (e.target as HTMLElement).style.color = "#E58A32";
+                e.currentTarget.style.color = "#E58A32";
               }}
               onMouseLeave={(e) => {
-                (e.target as HTMLElement).style.opacity = "0.85";
-                (e.target as HTMLElement).style.color = "#F5F3EB";
+                e.currentTarget.style.color = "#F5F3EB";
               }}
             >
-              {link}
-            </button>
+              {link.label}
+            </a>
           ))}
+
           <a
-            href="https://wa.me/+23057041742"
+            href="https://wa.me/23057041742"
             target="_blank"
             rel="noopener noreferrer"
             style={{
+              ...linkStyle,
               fontFamily: "'Oswald', sans-serif",
               fontWeight: 600,
-              fontSize: "0.9rem",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
               background: "#E58A32",
               color: "#263238",
-              border: "none",
-              padding: "10px 24px",
-              cursor: "pointer",
-              transition: "background 0.2s",
-              textDecoration: "none",
+              padding: "10px 18px",
             }}
-            onMouseEnter={(e) => ((e.target as HTMLElement).style.background = "#F2A04B")}
-            onMouseLeave={(e) => ((e.target as HTMLElement).style.background = "#E58A32")}
           >
             Book Now
           </a>
         </div>
 
-        {/* Mobile toggle */}
+        {/* Mobile menu toggle */}
         <button
-          className="md:hidden"
-          style={{ background: "none", border: "none", cursor: "pointer", color: "#F5F3EB" }}
+          className="lg:hidden"
+          aria-label="Toggle navigation menu"
+          style={{
+            background: "none",
+            border: "none",
+            cursor: "pointer",
+            color: "#F5F3EB",
+          }}
           onClick={() => setMenuOpen(!menuOpen)}
         >
-          {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {menuOpen ? (
+            <X className="w-6 h-6" />
+          ) : (
+            <Menu className="w-6 h-6" />
+          )}
         </button>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile navigation */}
       {menuOpen && (
         <div
+          className="lg:hidden"
           style={{
             background: "rgba(23,75,53,0.98)",
             borderTop: "1px solid rgba(245,243,235,0.08)",
             padding: "1.5rem",
             display: "flex",
             flexDirection: "column",
-            gap: "1.5rem",
+            gap: "1.3rem",
           }}
         >
           {links.map((link) => (
-            <button
-              key={link}
-              onClick={() => scrollTo(link)}
+            <a
+              key={link.label}
+              href={link.href}
+              onClick={closeMenu}
               style={{
-                fontFamily: "'Inter', sans-serif",
+                ...linkStyle,
                 fontSize: "1rem",
-                fontWeight: 500,
-                color: "#F5F3EB",
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-                textAlign: "left",
               }}
             >
-              {link}
-            </button>
+              {link.label}
+            </a>
           ))}
+
           <a
-            href="https://wa.me/+23057041742"
+            href="https://wa.me/23057041742"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={closeMenu}
             style={{
+              ...linkStyle,
               fontFamily: "'Oswald', sans-serif",
               fontWeight: 600,
               fontSize: "1rem",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
               background: "#E58A32",
               color: "#263238",
-              border: "none",
               padding: "14px 24px",
-              cursor: "pointer",
               alignSelf: "flex-start",
-              textDecoration: "none",
             }}
           >
             Book Now

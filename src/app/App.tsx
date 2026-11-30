@@ -1,4 +1,7 @@
+
 import { useEffect } from "react";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
@@ -9,14 +12,10 @@ import { Testimonials } from "./components/Testimonials";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 
-export default function App() {
-  useEffect(() => {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap";
-    document.head.appendChild(link);
-  }, []);
+import PieterBothPage from "./pages/PieterBothPage";
+import SevenCascadesPage from "./pages/SevenCascadesPage";
 
+function HomePage() {
   return (
     <div
       style={{
@@ -37,5 +36,41 @@ export default function App() {
       <Contact />
       <Footer />
     </div>
+  );
+}
+
+export default function App() {
+  const location = useLocation();
+
+  useEffect(() => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href =
+      "https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap";
+
+    document.head.appendChild(link);
+
+    return () => {
+      document.head.removeChild(link);
+    };
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route
+        path="/pieter-both-trekking"
+        element={<PieterBothPage />}
+      />
+      <Route
+        path="/7-cascades-canyoning"
+        element={<SevenCascadesPage />}
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
