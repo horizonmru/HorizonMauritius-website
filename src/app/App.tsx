@@ -15,6 +15,7 @@ import { Footer } from "./components/Footer";
 import PieterBothPage from "./pages/PieterBothPage";
 import SevenCascadesPage from "./pages/SevenCascadesPage";
 import FiveHundredFeetPage from "./pages/FiveHundredFeetPage";
+import FiveHundredFeetTrekkingPage from "./pages/FiveHundredFeetTrekkingPage";
 
 function HomePage() {
   return (
@@ -74,6 +75,10 @@ export default function App() {
 <Route
   path="/500-feet-waterfall-canyoning"
   element={<FiveHundredFeetPage />}
+/>
+<Route
+  path="/500-feet-waterfall-trekking"
+  element={<FiveHundredFeetTrekkingPage />}
 />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

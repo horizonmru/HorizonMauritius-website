@@ -82,11 +82,12 @@ const tours = [
     subtitle: "Mauritius' legendary hidden waterfall",
     img: fiveHundredFeetWaterfall,
     imgAlt: "Tall tiered waterfall cascading through a lush Mauritian gorge",
-    height: "~150m drop",
+    height: "~165m drop",
     difficulty: "Easy–Moderate",
     difficultyColor: "#168AAD",
     startingPoint: "Guide-led Access",
     duration: "Half-day",
+price: "MUR 2,500 / €50",
     provided: ["Expert Guide", "Trail Navigation", "Safety Support"],
     rating: 4.9,
     reviews: 78,
@@ -325,9 +326,16 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
               marginBottom: "0.2rem",
             }}
           >
-            {tour.id === 9 ? (
+           {tour.id === 9 ? (
   <Link
     to="/500-feet-waterfall-canyoning"
+    style={{ color: "inherit", textDecoration: "none" }}
+  >
+    {tour.title}
+  </Link>
+) : tour.id === 6 ? (
+  <Link
+    to="/500-feet-waterfall-trekking"
     style={{ color: "inherit", textDecoration: "none" }}
   >
     {tour.title}
@@ -335,7 +343,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
 ) : (
   tour.title
 )}
-          </h3>
+  </h3>
           <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.78rem", color: "rgba(245,243,235,0.45)" }}>
             {tour.subtitle}
           </div>
@@ -352,7 +360,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
           }}
         >
           {tour.description}
-  </p>
+        </p>
 
         {/* Adventure Pricing */}
         {tour.id === 1 && (
@@ -408,6 +416,18 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
               {tour.duration}
             </span>
           </div>
+          {tour.price && (
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <span style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "0.82rem",
+                color: "#E58A32",
+                fontWeight: 600,
+              }}>
+                {tour.price}
+              </span>
+            </div>
+          )}
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <MapPin className="w-3.5 h-3.5" style={{ color: "#E58A32", flexShrink: 0 }} />
             <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.78rem", color: "rgba(245,243,235,0.55)" }}>

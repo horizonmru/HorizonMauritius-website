@@ -1,10 +1,11 @@
 
 import { useState, useEffect } from "react";
-import { Menu, X, Mountain } from "lucide-react";
+import { Menu, X, Mountain, ChevronDown } from "lucide-react";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [toursOpen, setToursOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -12,15 +13,22 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const links = [
+  const mainLinks = [
     { label: "About", href: "/#about" },
-    { label: "Tours", href: "/#tours" },
-    { label: "Pieter Both", href: "/pieter-both-trekking" },
-    { label: "7 Cascades", href: "/7-cascades-canyoning" },
-{ label: "500 Feet Canyoning", href: "/500-feet-waterfall-canyoning" },
     { label: "Gallery", href: "/#gallery" },
     { label: "Testimonials", href: "/#testimonials" },
     { label: "Contact", href: "/#contact" },
+  ];
+
+  const tourLinks = [
+    { label: "Pieter Both Mountain Trekking", href: "/pieter-both-trekking" },
+    { label: "7 Cascades Trekking", href: "/#tours" },
+    { label: "7 Cascades Canyoning", href: "/7-cascades-canyoning" },
+    { label: "500 Feet Waterfall Trekking", href: "/500-feet-waterfall-trekking" },
+    { label: "500 Feet Waterfall Canyoning", href: "/500-feet-waterfall-canyoning" },
+    { label: "Piton de la Petite Rivière Noire", href: "/#tours" },
+    { label: "Corps de Garde Sunset", href: "/#tours" },
+    { label: "Le Morne Mountain", href: "/#tours" },
   ];
 
   const linkStyle = {
@@ -34,7 +42,10 @@ export function Navbar() {
     whiteSpace: "nowrap" as const,
   };
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setToursOpen(false);
+  };
 
   return (
     <nav
@@ -70,18 +81,92 @@ export function Navbar() {
 
         {/* Desktop navigation */}
         <div className="hidden lg:flex items-center gap-5">
-          {links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              style={linkStyle}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = "#E58A32";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = "#F5F3EB";
+          <a href="/#about" style={linkStyle}>
+            About
+          </a>
+
+          {/* Tours dropdown */}
+          <div
+            style={{ position: "relative" }}
+            onMouseEnter={() => setToursOpen(true)}
+            onMouseLeave={() => setToursOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setToursOpen(!toursOpen)}
+              aria-expanded={toursOpen}
+              style={{
+                ...linkStyle,
+                display: "flex",
+                alignItems: "center",
+                gap: "5px",
+                background: "none",
+                border: "none",
+                cursor: "pointer",
               }}
             >
+              Tours
+              <ChevronDown
+                size={15}
+                style={{
+                  transition: "transform 0.2s",
+                  transform: toursOpen ? "rotate(180deg)" : "rotate(0deg)",
+                }}
+              />
+            </button>
+
+            {toursOpen && (
+              <div
+                style={{
+                  position: "absolute",
+                  top: "100%",
+                  left: "-15px",
+                  paddingTop: "15px",
+                  width: "290px",
+                  zIndex: 60,
+                }}
+              >
+                <div
+                  style={{
+                    background: "rgba(23,75,53,0.99)",
+                    border: "1px solid rgba(245,243,235,0.12)",
+                    boxShadow: "0 12px 30px rgba(0,0,0,0.3)",
+                    padding: "10px 0",
+                  }}
+                >
+                  {tourLinks.map((tour) => (
+                    <a
+                      key={tour.label}
+                      href={tour.href}
+                      onClick={() => setToursOpen(false)}
+                      style={{
+                        display: "block",
+                        padding: "11px 18px",
+                        fontFamily: "'Inter', sans-serif",
+                        fontSize: "0.78rem",
+                        color: "#F5F3EB",
+                        textDecoration: "none",
+                        transition: "background 0.2s, color 0.2s",
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.color = "#E58A32";
+                        e.currentTarget.style.background = "rgba(245,243,235,0.06)";
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.color = "#F5F3EB";
+                        e.currentTarget.style.background = "transparent";
+                      }}
+                    >
+                      {tour.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {mainLinks.slice(1).map((link) => (
+            <a key={link.label} href={link.href} style={linkStyle}>
               {link.label}
             </a>
           ))}
@@ -107,6 +192,7 @@ export function Navbar() {
         <button
           className="lg:hidden"
           aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
           style={{
             background: "none",
             border: "none",
@@ -134,17 +220,78 @@ export function Navbar() {
             display: "flex",
             flexDirection: "column",
             gap: "1.3rem",
+            maxHeight: "75vh",
+            overflowY: "auto",
           }}
         >
-          {links.map((link) => (
+          <a href="/#about" onClick={closeMenu} style={{ ...linkStyle, fontSize: "1rem" }}>
+            About
+          </a>
+
+          {/* Mobile Tours dropdown */}
+          <div>
+            <button
+              type="button"
+              onClick={() => setToursOpen(!toursOpen)}
+              aria-expanded={toursOpen}
+              style={{
+                ...linkStyle,
+                fontSize: "1rem",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                background: "none",
+                border: "none",
+                padding: 0,
+                cursor: "pointer",
+              }}
+            >
+              Tours
+              <ChevronDown
+                size={17}
+                style={{
+                  transform: toursOpen ? "rotate(180deg)" : "rotate(0deg)",
+                  transition: "transform 0.2s",
+                }}
+              />
+            </button>
+
+            {toursOpen && (
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "1rem",
+                  padding: "1rem 0 0 1rem",
+                  borderLeft: "2px solid #E58A32",
+                  marginTop: "1rem",
+                }}
+              >
+                {tourLinks.map((tour) => (
+                  <a
+                    key={tour.label}
+                    href={tour.href}
+                    onClick={closeMenu}
+                    style={{
+                      ...linkStyle,
+                      fontSize: "0.85rem",
+                      textTransform: "none",
+                      whiteSpace: "normal",
+                    }}
+                  >
+                    {tour.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {mainLinks.slice(1).map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={closeMenu}
-              style={{
-                ...linkStyle,
-                fontSize: "1rem",
-              }}
+              style={{ ...linkStyle, fontSize: "1rem" }}
             >
               {link.label}
             </a>
