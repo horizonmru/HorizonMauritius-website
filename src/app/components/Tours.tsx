@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Clock, Mountain, ArrowRight, Star, MapPin, ShieldCheck } from "lucide-react";
 import fiveHundredFeetWaterfall from "../../assets/500-feet-waterfall.jpg";
-import canyonSevenCascadesVideo from "../../assets/canyon-seven-cascades.mp4";
+import canyonSevenCascadesVideo from "../../assets/canyon-seven-cascades-720p.mp4";
 import fiveHundredFeetCanyoningVideo from "../../assets/500-feet-waterfall-canyoning-720p.mp4";
 import corpsDeGardeSunset from "../../assets/corps-de-garde-sunset.jpg";
 import leMorneSummit from "../../assets/le-morne-summit.jpg";

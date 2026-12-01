@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
-import canyonVideo from "../../assets/canyon-seven-cascades.mp4";
+import canyonVideo from "../../assets/canyon-seven-cascades-720p.mp4";
 
 export default function SevenCascadesPage() {
   useEffect(() => {
