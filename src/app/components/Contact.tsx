@@ -1,5 +1,5 @@
 import { Phone, Mail, MapPin } from "lucide-react";
-import finalAdventureVideo from "../../assets/final-adventure.mp4";
+import finalAdventureVideo from "../../assets/final-adventure-720p.mp4";
 
 export function Contact() {
   return (
