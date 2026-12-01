@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
-import pieterBothSummit from "../../assets/pieter-both-summit.jpg";
+import pieterBothVideo from "../../assets/pieter-both-peak-720p-enhanced.mp4";
 
 export default function PieterBothPage() {
   useEffect(() => {
@@ -140,16 +140,19 @@ export default function PieterBothPage() {
             padding: "65px 24px",
           }}
         >
-          <img
-            src={pieterBothSummit}
-            alt="Climbers standing on the rocky summit of Pieter Both Mountain in Mauritius"
-            style={{
-              width: "100%",
-              maxHeight: "550px",
-              objectFit: "cover",
-              display: "block",
-            }}
-          />
+          <video
+  src={pieterBothVideo}
+  controls
+  playsInline
+  preload="metadata"
+  style={{
+    width: "100%",
+    maxHeight: "550px",
+    objectFit: "cover",
+    display: "block",
+    borderRadius: "8px",
+  }}
+/>
 
           <h2
             style={{
