@@ -1,9 +1,11 @@
-
+import canyonVideo from "../../assets/500-feet-waterfall-canyoning.mp4";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
-import canyonVideo from "../../assets/500-feet-waterfall-canyoning.mp4";
+import canyonVideo from "../../assets/500-feet-waterfall-canyoning-720p.mp4";
+
+
 
 export default function FiveHundredFeetPage() {
   useEffect(() => {
