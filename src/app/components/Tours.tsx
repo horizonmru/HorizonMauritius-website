@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Clock, Mountain, ArrowRight, Star, MapPin, ShieldCheck } from "lucide-react";
 import fiveHundredFeetWaterfall from "../../assets/500-feet-waterfall.jpg";
 import canyonSevenCascadesVideo from "../../assets/canyon-seven-cascades.mp4";
+import fiveHundredFeetCanyoningVideo from "../../assets/500-feet-waterfall-canyoning.mp4";
 import corpsDeGardeSunset from "../../assets/corps-de-garde-sunset.jpg";
 import leMorneSummit from "../../assets/le-morne-summit.jpg";
 import pieterBothSummit from "../../assets/pieter-both-summit.jpg";
@@ -90,6 +91,26 @@ const tours = [
     reviews: 78,
     description:
       "Known for its raw, natural atmosphere and sheer drama, the 500 Feet Waterfall is one of Mauritius' best-kept secrets. Trek through lush tropical forest before arriving at one of the island's most breathtaking natural spectacles.",
+    featured: false,
+  },
+  {
+    id: 9,
+    category: "Canyoneering" as Category,
+    tag: "Canyoneering",
+    title: "500 Feet Waterfall Canyoning",
+    subtitle: "Technical canyoning at Mauritius' spectacular waterfall",
+    img: fiveHundredFeetCanyoningVideo,
+    imgAlt: "Canyoner descending beside the 500 Feet Waterfall",
+    height: "~165m",
+    difficulty: "Technical",
+    difficultyColor: "#E58A32",
+    startingPoint: "Guide-led Access",
+    duration: "Approximately 5 hours",
+    provided: ["UIAA Safety Equipment", "Harness & Helmet", "Technical Guide Support"],
+    rating: 4.9,
+    reviews: 78,
+    description:
+      "Discover one of Mauritius' most beautiful waterfalls through a guided canyoning adventure. Descend beside this spectacular waterfall, which falls approximately 165 metres in three steps, with appropriate safety equipment and professional guidance.",
     featured: false,
   },
   {
@@ -201,7 +222,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
 
       {/* Tour media */}
       <div style={{ position: "relative", height: "220px", overflow: "hidden", background: "#174B35" }}>
-        {tour.id === 8 ? (
+        {(tour.id === 8 || tour.id === 9) ? (
           <video
             src={tour.img}
             aria-label={tour.imgAlt}
@@ -277,6 +298,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
       {/* Body */}
       <div style={{ padding: "1.5rem", flex: 1, display: "flex", flexDirection: "column", gap: "0.75rem" }}>
         {/* Stars */}
+{tour.id !== 9 && (
         <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
           <Star className="w-3.5 h-3.5" style={{ fill: "#E58A32", color: "#E58A32" }} />
           <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.8rem", color: "#E58A32", fontWeight: 600 }}>
@@ -286,6 +308,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
             ({tour.reviews})
           </span>
         </div>
+)}
 
         {/* Title */}
         <div>
@@ -301,7 +324,16 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
               marginBottom: "0.2rem",
             }}
           >
-            {tour.title}
+            {tour.id === 9 ? (
+  <Link
+    to="/500-feet-waterfall-canyoning"
+    style={{ color: "inherit", textDecoration: "none" }}
+  >
+    {tour.title}
+  </Link>
+) : (
+  tour.title
+)}
           </h3>
           <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.78rem", color: "rgba(245,243,235,0.45)" }}>
             {tour.subtitle}
@@ -357,7 +389,16 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
             </div>
           </div>
         )}
-
+    {tour.id === 9 && (
+          <div style={{ background: "rgba(229,138,50,0.10)", padding: "12px", borderRadius: "8px" }}>
+            <div style={{ fontSize: "0.68rem", color: "#E58A32", fontWeight: 600, marginBottom: "5px" }}>
+              CANYONING PRICE
+            </div>
+            <div style={{ color: "#F5F3EB", fontWeight: 600, fontSize: "0.95rem" }}>
+              MUR 6,500 / EUR 140
+            </div>
+          </div>
+        )}
         {/* Meta grid */}
         <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem" }}>
           <div style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>

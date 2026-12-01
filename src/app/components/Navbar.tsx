@@ -17,6 +17,7 @@ export function Navbar() {
     { label: "Tours", href: "/#tours" },
     { label: "Pieter Both", href: "/pieter-both-trekking" },
     { label: "7 Cascades", href: "/7-cascades-canyoning" },
+{ label: "500 Feet Canyoning", href: "/500-feet-waterfall-canyoning" },
     { label: "Gallery", href: "/#gallery" },
     { label: "Testimonials", href: "/#testimonials" },
     { label: "Contact", href: "/#contact" },
