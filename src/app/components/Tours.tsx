@@ -7,6 +7,7 @@ import fiveHundredFeetCanyoningVideo from "../../assets/500-feet-waterfall-canyo
 import corpsDeGardeSunset from "../../assets/corps-de-garde-sunset.jpg";
 import leMorneSummit from "../../assets/le-morne-summit.jpg";
 import pieterBothSummit from "../../assets/pieter-both-summit.jpg";
+import pieterBothVideo from "../../assets/pieter-both-peak-720p-enhanced.mp4";
 import pitonPetiteRiviereNoireSummit from "../../assets/piton-petite-riviere-noire-summit.jpg";
 import sevenCascadesTamarinFalls from "../../assets/seven-cascades-tamarin-falls.jpg";
 
@@ -19,7 +20,7 @@ const tours = [
     tag: "Trekking",
     title: "Pieter Both Mountain",
     subtitle: "Trekking adventure — 820m",
-    img: pieterBothSummit,
+    img: pieterBothVideo,
     imgAlt: "Climbers standing on the rocky summit of Pieter Both Mountain",
     height: "820m",
     difficulty: "Tactical 7/10",
@@ -222,7 +223,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
 
       {/* Tour media */}
       <div style={{ position: "relative", height: "220px", overflow: "hidden", background: "#174B35" }}>
-        {(tour.id === 8 || tour.id === 9) ? (
+        {(tour.id === 1 || tour.id === 8 || tour.id === 9) ? (
           <video
             src={tour.img}
             aria-label={tour.imgAlt}

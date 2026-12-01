@@ -1,3 +1,4 @@
+
 import aboutWaterfallCanyoning from "../../assets/about-waterfall-canyoning.jpg";
 
 export function About() {
@@ -17,11 +18,12 @@ export function About() {
         }}
         className="about-grid"
       >
+        
         {/* Image */}
         <div style={{ position: "relative" }}>
           <img
             src={aboutWaterfallCanyoning}
-            alt="Canyoner descending beside a waterfall in Mauritius"
+            alt="Pieter Both Mountain in Mauritius"
             style={{
               width: "100%",
               height: "600px",
@@ -30,6 +32,7 @@ export function About() {
               display: "block",
             }}
           />
+
           {/* Accent border */}
           <div
             style={{
@@ -46,6 +49,7 @@ export function About() {
         </div>
 
         {/* Text */}
+
         <div>
           <div
             style={{
@@ -60,6 +64,7 @@ export function About() {
           >
             Who We Are
           </div>
+
           <h2
             style={{
               fontFamily: "'Oswald', sans-serif",
@@ -75,6 +80,7 @@ export function About() {
             BORN FROM THE<br />
             <span style={{ color: "#E58A32" }}>WILD</span>
           </h2>
+
           <p
             style={{
               fontFamily: "'Inter', sans-serif",
@@ -87,6 +93,7 @@ export function About() {
           >
             HORIZONMRU was founded to make the natural wonders of Mauritius accessible to everyone. We believe that even the most challenging peaks and hidden waterfalls can be explored with confidence when supported by experienced guides and a positive mindset.
           </p>
+
           <p
             style={{
               fontFamily: "'Inter', sans-serif",
@@ -99,6 +106,7 @@ export function About() {
           >
             Guided by the belief that where there is a will, there is a way, we create safe, inclusive, and environmentally responsible adventures that inspire people to discover new horizons, build confidence, and develop a deeper connection with nature.
           </p>
+
           <p
             style={{
               fontFamily: "'Oswald', sans-serif",
