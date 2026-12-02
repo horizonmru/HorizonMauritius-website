@@ -8,10 +8,10 @@ import canyonVideo from "../../assets/canyon-seven-cascades-720p-enhanced.mp4";
 export default function SevenCascadesPage() {
   useEffect(() => {
     document.title =
-      "7 Cascades Hiking & Canyoning Mauritius | HorizonMRU";
+     "7 Cascades Canyoning Mauritius | HorizonMRU";
 
     const description =
-      "Discover 7 Cascades hiking and canyoning in Mauritius with HorizonMRU. Choose half-day or full-day trekking, or a guided canyoning experience.";
+      "Experience 7 Cascades canyoning in Mauritius with HorizonMRU. Rappel beside waterfalls, explore natural pools and enjoy a guided adventure with safety equipment.";
 
     let meta = document.querySelector('meta[name="description"]');
 
