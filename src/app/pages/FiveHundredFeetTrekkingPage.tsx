@@ -11,7 +11,7 @@ export default function FiveHundredFeetTrekkingPage() {
       "500 Feet Waterfall Trekking Mauritius | HorizonMRU";
 
     const description =
-      "Discover the spectacular 500 Feet Waterfall in Mauritius with HorizonMRU. Enjoy a guided half-day trek through beautiful tropical surroundings.";
+"Join HorizonMRU for a guided trek to the spectacular 500 Feet Waterfall in Mauritius. Discover scenic trails and beautiful waterfall views on a memorable half-day hiking experience.";
 
     let meta = document.querySelector(
       'meta[name="description"]'
