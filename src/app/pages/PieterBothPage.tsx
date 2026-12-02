@@ -8,10 +8,10 @@ import pieterBothVideo from "../../assets/pieter-both-peak-720p-enhanced.mp4";
 export default function PieterBothPage() {
   useEffect(() => {
     document.title =
-      "Pieter Both Mountain Summit Climb | HorizonMRU Mauritius";
+      "Pieter Both Trekking Mauritius | Summit Climb | HorizonMRU";
 
     const description =
-      "Experience a technical guided climb to the summit of Pieter Both Mountain in Mauritius with HorizonMRU. Duration 3–4 hours, difficulty 7/10.";
+     "Join HorizonMRU for a guided Pieter Both summit climb in Mauritius. Enjoy a technical 3 to 4-hour trek with a difficulty rating of 7/10.";
 
     let meta = document.querySelector('meta[name="description"]');
 
