@@ -13,7 +13,7 @@ export default function FiveHundredFeetPage() {
       "500 Feet Waterfall Canyoning Mauritius | HorizonMRU";
 
     const description =
-      "Discover the spectacular 500 Feet Waterfall in Mauritius with HorizonMRU. Enjoy a guided technical canyoning adventure with safety equipment.";
+      "Experience 500 Feet Waterfall canyoning in Mauritius with HorizonMRU. Enjoy a guided descent with waterfall abseiling, natural scenery and safety equipment provided.";
 
     let meta = document.querySelector(
       'meta[name="description"]'
