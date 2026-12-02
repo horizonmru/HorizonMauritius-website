@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Clock, Mountain, ArrowRight, Star, MapPin, ShieldCheck } from "lucide-react";
-import fiveHundredFeetWaterfall from "../../assets/500-feet-waterfall.jpg";
+import fiveHundredFeetWaterfall from "../../assets/500-feet-waterfall-final.webp";
 import canyonSevenCascadesVideo from "../../assets/canyon-seven-cascades-720p-enhanced.mp4";
 import fiveHundredFeetCanyoningVideo from "../../assets/500-feet-waterfall-canyoning-720p.mp4";
 import corpsDeGardeSunset from "../../assets/corps-de-garde-sunset.jpg";
-import leMorneSummit from "../../assets/le-morne-summit.jpg";
-import pieterBothSummit from "../../assets/pieter-both-summit.jpg";
+import leMorneSummit from "../../assets/le-morne-summit.webp";
+import pieterBothSummit from "../../assets/pieter-both-summit.webp";
 import pieterBothVideo from "../../assets/pieter-both-peak-720p-enhanced.mp4";
-import pitonPetiteRiviereNoireSummit from "../../assets/piton-petite-riviere-noire-summit.jpg";
-import sevenCascadesTamarinFalls from "../../assets/seven-cascades-tamarin-falls.jpg";
+import pitonPetiteRiviereNoireSummit from "../../assets/piton-petite-riviere-noire-summit.webp";
+import sevenCascadesTamarinFalls from "../../assets/seven-cascades-tamarin-falls.webp";
 
 type Category = "All" | "Trekking" | "Canyoneering" | "Waterfalls";
 
@@ -147,9 +147,10 @@ price: "MUR 2,000 / €42",
     height: "720m",
     difficulty: "Medium",
     difficultyColor: "#168AAD",
-    startingPoint: "Corps de Garde",
-    duration: "Timed to sunset",
-    provided: ["Guide Support", "Safety Equipment"],
+   startingPoint: "Corps de Garde",
+duration: "Timed to sunset",
+price: "MUR 1,500 / €32",
+provided: ["Guide Support", "Safety Equipment"],
     rating: 5.0,
     reviews: 112,
     description:
@@ -246,16 +247,19 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
               transform: hovered ? "scale(1.06)" : "scale(1)",
             }}
           />
-        ) : (
+               ) : (
           <img
             src={tour.img}
             alt={tour.imgAlt}
             style={{
               width: "100%",
               height: "100%",
-              objectFit: "cover",
+              objectFit: tour.id === 6 ? "contain" : "cover",
+              objectPosition: "center",
               transition: "transform 0.5s",
-              transform: hovered ? "scale(1.06)" : "scale(1)",
+              transform: tour.id === 6
+                ? "scale(1)"
+                : (hovered ? "scale(1.06)" : "scale(1)"),
             }}
           />
         )}

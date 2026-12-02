@@ -1,10 +1,10 @@
 
-import galleryWaterfallCamp from "../../assets/gallery-01.jpg";
-import galleryPieterBothSummit from "../../assets/gallery-02.jpg";
-import galleryFamilyWaterfall from "../../assets/gallery-03.jpg";
-import galleryTamarinFalls from "../../assets/gallery-04.jpg";
-import galleryMountainPanorama from "../../assets/gallery-05.jpg";
-import galleryCoupleWaterfall from "../../assets/gallery-06.jpg";
+import galleryWaterfallCamp from "../../assets/gallery-01.webp";
+import galleryPieterBothSummit from "../../assets/gallery-02.webp";
+import galleryFamilyWaterfall from "../../assets/gallery-03.webp";
+import galleryTamarinFalls from "../../assets/gallery-04.webp";
+import galleryMountainPanorama from "../../assets/gallery-05.webp";
+import galleryCoupleWaterfall from "../../assets/gallery-06.webp";
 import secondWaterfallVideo from "../../assets/500-feet-waterfall-second-720p.mp4";
 import secondWaterfallPoster from "../../assets/500-feet-waterfall-second-poster.jpg";
 

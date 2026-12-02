@@ -129,11 +129,18 @@ export default function CorpsDeGardeSunsetPage() {
                 <p>Timed to sunset</p>
               </div>
 
-              <div>
+                           <div>
                 <strong style={{ color: "#E58A32" }}>
                   STARTING POINT
                 </strong>
                 <p>Corps de Garde</p>
+              </div>
+
+                           <div>
+                <strong style={{ color: "#E58A32" }}>
+                  PRICE
+                </strong>
+                <p>MUR 1,500 / EUR 32</p>
               </div>
             </div>
 

@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
-import waterfallImage from "../../assets/500-feet-waterfall.jpg";
+import waterfallImage from "../../assets/500-feet-waterfall-final.webp";
 
 export default function FiveHundredFeetTrekkingPage() {
   useEffect(() => {

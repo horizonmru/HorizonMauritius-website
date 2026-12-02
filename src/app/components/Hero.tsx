@@ -1,5 +1,5 @@
 import { ChevronDown, Star } from "lucide-react";
-import heroWaterfallAbseiling from "../../assets/hero-waterfall-abseiling.jpg";
+import heroWaterfallAbseiling from "../../assets/hero-waterfall-abseiling.webp";
 
 const GOOGLE_REVIEW_URL =
   "https://www.google.com/search?kgmid=/g/11ymhvx4n4&hl=en-MU&q=Horizonmru&shem=epsd1,rimspwouoe,rimspwouohe&shndl=30&source=sh/x/loc/osrp/m5/4&kgs=560f0570d7f08f42&utm_source=epsd1,rimspwouoe,rimspwouohe,sh/x/loc/osrp/m5/4&sei=wRoEa7qkMqrr7_UPxOaV2Q8#lrd=0xa74c9a080c965d89:0x8106071035122719,1,,,,";

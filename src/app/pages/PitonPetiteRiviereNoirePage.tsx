@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
-import pitonImage from "../../assets/piton-petite-riviere-noire-summit.jpg";
+import pitonImage from "../../assets/piton-petite-riviere-noire-summit.webp";
 
 export default function PitonPetiteRiviereNoirePage() {
   useEffect(() => {
