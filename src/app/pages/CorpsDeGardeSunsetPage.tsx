@@ -11,7 +11,7 @@ export default function CorpsDeGardeSunsetPage() {
       "Corps de Garde Sunset Trekking Mauritius | HorizonMRU";
 
     const description =
-      "Experience a guided sunset hike at Corps de Garde in Mauritius. Enjoy beautiful mountain and ocean views with HorizonMRU.";
+      "Discover Corps de Garde with HorizonMRU on a guided sunset trek in Mauritius. Enjoy panoramic mountain views, beautiful landscapes and a memorable outdoor experience.";
 
     let meta = document.querySelector('meta[name="description"]');
 
