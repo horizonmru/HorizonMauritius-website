@@ -1,9 +1,12 @@
+
 import galleryWaterfallCamp from "../../assets/gallery-01.jpg";
 import galleryPieterBothSummit from "../../assets/gallery-02.jpg";
 import galleryFamilyWaterfall from "../../assets/gallery-03.jpg";
 import galleryTamarinFalls from "../../assets/gallery-04.jpg";
 import galleryMountainPanorama from "../../assets/gallery-05.jpg";
 import galleryCoupleWaterfall from "../../assets/gallery-06.jpg";
+import secondWaterfallVideo from "../../assets/500-feet-waterfall-second-720p.mp4";
+import secondWaterfallPoster from "../../assets/500-feet-waterfall-second-poster.jpg";
 
 const photos = [
   {
@@ -111,6 +114,62 @@ export function Gallery() {
               />
             </div>
           ))}
+        </div>
+
+        {/* Second 500 Feet Waterfall adventure video */}
+        <div
+          style={{
+            marginTop: "3rem",
+            maxWidth: "900px",
+            marginLeft: "auto",
+            marginRight: "auto",
+          }}
+        >
+          <h3
+            style={{
+              fontFamily: "'Oswald', sans-serif",
+              fontWeight: 700,
+              fontSize: "clamp(1.5rem, 3vw, 2.2rem)",
+              textTransform: "uppercase",
+              color: "#174B35",
+              marginBottom: "0.75rem",
+            }}
+          >
+            500 Feet Waterfall Canyoning
+          </h3>
+
+          <p
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontSize: "0.95rem",
+              lineHeight: "1.7",
+              color: "#455A50",
+              marginBottom: "1.5rem",
+            }}
+          >
+            Experience the wild beauty of Mauritius through
+            our 500 Feet Waterfall canyoning adventure.
+            Discover breathtaking scenery, flowing waterfalls
+            and unforgettable moments with HorizonMRU.
+          </p>
+
+          <video
+            src={secondWaterfallVideo}
+            poster={secondWaterfallPoster}
+            controls
+            playsInline
+            preload="none"
+            aria-label="500 Feet Waterfall canyoning adventure in Mauritius with HorizonMRU"
+            style={{
+              width: "100%",
+              aspectRatio: "16 / 9",
+              objectFit: "contain",
+              display: "block",
+              background: "#263238",
+            }}
+          >
+            Your browser does not support video playback.
+          </video>
         </div>
       </div>
 
