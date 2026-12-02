@@ -8,10 +8,10 @@ import pitonImage from "../../assets/piton-petite-riviere-noire-summit.jpg";
 export default function PitonPetiteRiviereNoirePage() {
   useEffect(() => {
     document.title =
-      "Piton de la Petite Rivière Noire Trek | HorizonMRU Mauritius";
+     "Piton de la Petite Riviere Noire Trekking Mauritius | HorizonMRU";
 
     const description =
-      "Discover Piton de la Petite Rivière Noire, the highest peak in Mauritius at 828m. Join HorizonMRU for a guided 2-hour mountain trek.";
+      "Explore the highest mountain in Mauritius with HorizonMRU. Enjoy a guided trek to Piton de la Petite Riviere Noire at 828 metres, with a 2-hour duration.";
 
     let meta = document.querySelector('meta[name="description"]');
 
