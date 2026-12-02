@@ -23,6 +23,8 @@ export function About() {
         <div style={{ position: "relative" }}>
           <img
             src={aboutWaterfallCanyoning}
+            loading="lazy"
+            decoding="async"
             alt="Pieter Both Mountain in Mauritius"
             style={{
               width: "100%",

@@ -247,6 +247,8 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
           <img
             src={tour.img}
             alt={tour.imgAlt}
+            loading="lazy"
+            decoding="async"
             style={{
               width: "100%",
               height: "100%",

@@ -97,6 +97,8 @@ export function Gallery() {
             >
               <img
                 src={photo.url}
+                loading="lazy"
+                decoding="async"
                 alt={photo.alt}
                 style={{
                   width: "100%",
