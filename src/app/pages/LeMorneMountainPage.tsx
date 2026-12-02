@@ -10,7 +10,7 @@ export default function LeMorneMountainPage() {
       "Le Morne Mountain Trekking Mauritius | HorizonMRU";
 
     const description =
-      "Discover Le Morne Brabant with HorizonMRU. Join a guided mountain trek in Mauritius, with standard, sunrise and sunset experiences available.";
+      "Discover Le Morne Brabant in Mauritius with HorizonMRU. Enjoy a guided mountain trek with standard, sunrise or sunset options and spectacular coastal views.";
 
     let meta = document.querySelector('meta[name="description"]');
 
