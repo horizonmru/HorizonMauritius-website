@@ -11,7 +11,7 @@ export default function SevenCascadesTrekkingPage() {
       "7 Cascades Trekking Mauritius | Half Loop & Full Trek | HorizonMRU";
 
     const description =
-      "Discover 7 Cascades, Tamarin Falls with HorizonMRU. Choose our Half Loop trekking experience or explore all seven waterfalls on a full-day guided trek.";
+      "Explore Tamarin Falls, also known as 7 Cascades, with HorizonMRU. Choose a guided Half Loop trek or discover all seven waterfalls on a full-day hiking adventure in Mauritius.";
 
     let meta = document.querySelector('meta[name="description"]');
 
