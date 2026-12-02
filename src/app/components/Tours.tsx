@@ -360,6 +360,13 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
   >
     {tour.title}
   </Link>
+) : tour.id === 4 ? (
+  <Link
+    to="/le-morne-mountain-trekking"
+    style={{ color: "inherit", textDecoration: "none" }}
+  >
+    {tour.title}
+  </Link>
 ) : tour.id === 7 ? (
   <Link
     to="/7-cascades-trekking"
@@ -434,6 +441,66 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
               MUR 6,500 / EUR 140
             </div>
           </div>
+  )}
+        {tour.id === 4 && (
+          <div
+            style={{
+              background: "rgba(229,138,50,0.10)",
+              padding: "12px",
+              borderRadius: "8px",
+            }}
+          >
+            <div
+              style={{
+                fontSize: "0.68rem",
+                color: "#E58A32",
+                fontWeight: 600,
+                marginBottom: "7px",
+              }}
+            >
+              LE MORNE TREKKING PRICES
+            </div>
+
+            <div
+              style={{
+                color: "#F5F3EB",
+                fontSize: "0.82rem",
+                marginBottom: "5px",
+              }}
+            >
+              Standard: <strong>MUR 2,500 / EUR 55</strong>
+            </div>
+
+            <div
+              style={{
+                color: "#F5F3EB",
+                fontSize: "0.82rem",
+                marginBottom: "5px",
+              }}
+            >
+              Sunrise: <strong>MUR 3,800 / EUR 75</strong>
+            </div>
+
+            <div
+              style={{
+                color: "#F5F3EB",
+                fontSize: "0.82rem",
+              }}
+            >
+              Sunset: <strong>MUR 3,800 / EUR 75</strong>
+            </div>
+
+            <div
+              style={{
+                color: "rgba(245,243,235,0.55)",
+                fontSize: "0.68rem",
+                marginTop: "6px",
+              }}
+            >
+              Per person
+            </div>
+          </div>
+       
         )}
         {/* Meta grid */}
         <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem" }}>

@@ -22,13 +22,13 @@ export function Navbar() {
 
   const tourLinks = [
     { label: "Pieter Both Mountain Trekking", href: "/pieter-both-trekking" },
-    { label: "7 Cascades Trekking", href: "/7-cascades-trekking" },,
+    { label: "7 Cascades Trekking", href: "/7-cascades-trekking" },
     { label: "7 Cascades Canyoning", href: "/7-cascades-canyoning" },
     { label: "500 Feet Waterfall Trekking", href: "/500-feet-waterfall-trekking" },
     { label: "500 Feet Waterfall Canyoning", href: "/500-feet-waterfall-canyoning" },
-    { label: "Piton de la Petite Rivière Noire", href: "/piton-de-la-petite-riviere-noire" },
+  { label: "Piton de la Petite Rivière Noire", href: "/piton-de-la-petite-riviere-noire" },
     { label: "Corps de Garde Sunset", href: "/corps-de-garde-sunset-trekking" },
-    { label: "Le Morne Mountain", href: "/#tours" },
+    { label: "Le Morne Mountain", href: "/le-morne-mountain-trekking" },
   ];
 
   const linkStyle = {
