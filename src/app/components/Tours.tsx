@@ -127,7 +127,8 @@ price: "MUR 2,500 / €50",
     difficulty: "Medium",
     difficultyColor: "#168AAD",
     startingPoint: "Parking Area Available",
-    duration: "~2.5h",
+    duration: "~2 hours",
+price: "MUR 2,000 / €42",
     provided: ["Expert Guide", "Safety Gear", "Parking Access"],
     rating: 4.8,
     reviews: 93,
@@ -183,8 +184,12 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
   const [hovered, setHovered] = useState(false);
 
   const scrollToContact = () => {
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
+  const message = `Hello HorizonMRU, I am interested in booking: ${tour.title}. Please provide me with more information.`;
+
+  const whatsappUrl = `https://wa.me/23057041742?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+};
 
   return (
     <div
@@ -326,7 +331,8 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
               marginBottom: "0.2rem",
             }}
           >
-           {tour.id === 9 ? (
+  
+{tour.id === 9 ? (
   <Link
     to="/500-feet-waterfall-canyoning"
     style={{ color: "inherit", textDecoration: "none" }}
@@ -336,6 +342,20 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
 ) : tour.id === 6 ? (
   <Link
     to="/500-feet-waterfall-trekking"
+    style={{ color: "inherit", textDecoration: "none" }}
+  >
+    {tour.title}
+  </Link>
+) : tour.id === 5 ? (
+  <Link
+    to="/piton-de-la-petite-riviere-noire"
+    style={{ color: "inherit", textDecoration: "none" }}
+  >
+    {tour.title}
+  </Link>
+) : tour.id === 7 ? (
+  <Link
+    to="/7-cascades-trekking"
     style={{ color: "inherit", textDecoration: "none" }}
   >
     {tour.title}

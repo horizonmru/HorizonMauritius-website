@@ -16,6 +16,8 @@ import PieterBothPage from "./pages/PieterBothPage";
 import SevenCascadesPage from "./pages/SevenCascadesPage";
 import FiveHundredFeetPage from "./pages/FiveHundredFeetPage";
 import FiveHundredFeetTrekkingPage from "./pages/FiveHundredFeetTrekkingPage";
+import PitonPetiteRiviereNoirePage from "./pages/PitonPetiteRiviereNoirePage";
+import SevenCascadesTrekkingPage from "./pages/SevenCascadesTrekkingPage";
 
 function HomePage() {
   return (
@@ -79,6 +81,14 @@ export default function App() {
 <Route
   path="/500-feet-waterfall-trekking"
   element={<FiveHundredFeetTrekkingPage />}
+/>
+<Route
+  path="/piton-de-la-petite-riviere-noire"
+  element={<PitonPetiteRiviereNoirePage />}
+/>
+<Route
+  path="/7-cascades-trekking"
+  element={<SevenCascadesTrekkingPage />}
 />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
