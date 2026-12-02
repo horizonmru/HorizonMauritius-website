@@ -1,3 +1,4 @@
+import { LazyVideo } from "./LazyVideo";
 import { Phone, Mail, MapPin } from "lucide-react";
 import finalAdventureVideo from "../../assets/final-adventure-720p.mp4";
 
@@ -6,14 +7,9 @@ export function Contact() {
     <section id="contact" style={{ background: "#F5F3EB", padding: "0" }}>
       {/* CTA Banner */}
       <div style={{ position: "relative", overflow: "hidden" }}>
-        <video
+        <LazyVideo
           src={finalAdventureVideo}
           aria-label="HorizonMRU outdoor adventure in Mauritius"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
           style={{
             position: "absolute",
             inset: 0,

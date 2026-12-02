@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LazyVideo } from "./LazyVideo";
 import { Link } from "react-router-dom";
 import { Clock, Mountain, ArrowRight, Star, MapPin, ShieldCheck } from "lucide-react";
 import fiveHundredFeetWaterfall from "../../assets/500-feet-waterfall-final.webp";
@@ -231,14 +232,9 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
       {/* Tour media */}
       <div style={{ position: "relative", height: "220px", overflow: "hidden", background: "#174B35" }}>
         {(tour.id === 1 || tour.id === 8 || tour.id === 9) ? (
-          <video
+          <LazyVideo
             src={tour.img}
             aria-label={tour.imgAlt}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
             style={{
               width: "100%",
               height: "100%",
