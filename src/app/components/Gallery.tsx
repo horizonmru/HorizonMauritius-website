@@ -1,4 +1,5 @@
 
+import { useEffect, useRef, useState } from "react";
 import galleryWaterfallCamp from "../../assets/gallery-01.webp";
 import galleryPieterBothSummit from "../../assets/gallery-02.webp";
 import galleryFamilyWaterfall from "../../assets/gallery-03.webp";
@@ -7,7 +8,6 @@ import galleryMountainPanorama from "../../assets/gallery-05.webp";
 import galleryCoupleWaterfall from "../../assets/gallery-06.webp";
 import secondWaterfallVideo from "../../assets/500-feet-waterfall-second-720p.mp4";
 import secondWaterfallPoster from "../../assets/500-feet-waterfall-second-poster.jpg";
-
 const photos = [
   {
     url: galleryWaterfallCamp,
@@ -42,6 +42,33 @@ const photos = [
 ];
 
 export function Gallery() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [posterReady, setPosterReady] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (!("IntersectionObserver" in window)) {
+      setPosterReady(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setPosterReady(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+
+    observer.observe(video);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="gallery"
@@ -155,9 +182,10 @@ export function Gallery() {
             and unforgettable moments with HorizonMRU.
           </p>
 
-          <video
+                 <video
+            ref={videoRef}
             src={secondWaterfallVideo}
-            poster={secondWaterfallPoster}
+            poster={posterReady ? secondWaterfallPoster : undefined}
             controls
             playsInline
             preload="none"
