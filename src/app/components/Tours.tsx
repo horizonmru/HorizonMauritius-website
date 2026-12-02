@@ -353,6 +353,13 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
   >
     {tour.title}
   </Link>
+) : tour.id === 3 ? (
+  <Link
+    to="/corps-de-garde-sunset-trekking"
+    style={{ color: "inherit", textDecoration: "none" }}
+  >
+    {tour.title}
+  </Link>
 ) : tour.id === 7 ? (
   <Link
     to="/7-cascades-trekking"

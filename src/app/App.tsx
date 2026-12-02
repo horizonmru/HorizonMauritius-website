@@ -18,6 +18,7 @@ import FiveHundredFeetPage from "./pages/FiveHundredFeetPage";
 import FiveHundredFeetTrekkingPage from "./pages/FiveHundredFeetTrekkingPage";
 import PitonPetiteRiviereNoirePage from "./pages/PitonPetiteRiviereNoirePage";
 import SevenCascadesTrekkingPage from "./pages/SevenCascadesTrekkingPage";
+import CorpsDeGardeSunsetPage from "./pages/CorpsDeGardeSunsetPage";
 
 function HomePage() {
   return (
@@ -89,6 +90,10 @@ export default function App() {
 <Route
   path="/7-cascades-trekking"
   element={<SevenCascadesTrekkingPage />}
+/>
+<Route
+  path="/corps-de-garde-sunset-trekking"
+  element={<CorpsDeGardeSunsetPage />}
 />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

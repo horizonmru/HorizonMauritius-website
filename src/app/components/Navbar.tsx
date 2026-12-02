@@ -27,7 +27,7 @@ export function Navbar() {
     { label: "500 Feet Waterfall Trekking", href: "/500-feet-waterfall-trekking" },
     { label: "500 Feet Waterfall Canyoning", href: "/500-feet-waterfall-canyoning" },
     { label: "Piton de la Petite Rivière Noire", href: "/piton-de-la-petite-riviere-noire" },
-    { label: "Corps de Garde Sunset", href: "/#tours" },
+    { label: "Corps de Garde Sunset", href: "/corps-de-garde-sunset-trekking" },
     { label: "Le Morne Mountain", href: "/#tours" },
   ];
 
