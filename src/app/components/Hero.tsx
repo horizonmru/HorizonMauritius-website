@@ -1,5 +1,6 @@
 import { ChevronDown, Star, Facebook, Users, Instagram, Music2 } from "lucide-react";
 import heroWaterfallAbseiling from "../../assets/hero-waterfall-abseiling.webp";
+import heroWaterfallAvif from "../../assets/hero-waterfall-abseiling-balanced.avif";
 
 const GOOGLE_REVIEW_URL =
   "https://www.google.com/search?kgmid=/g/11ymhvx4n4&hl=en-MU&q=Horizonmru&shem=epsd1,rimspwouoe,rimspwouohe&shndl=30&source=sh/x/loc/osrp/m5/4&kgs=560f0570d7f08f42&utm_source=epsd1,rimspwouoe,rimspwouohe,sh/x/loc/osrp/m5/4&sei=wRoEa7qkMqrr7_UPxOaV2Q8#lrd=0xa74c9a080c965d89:0x8106071035122719,1,,,,";
@@ -14,15 +15,27 @@ export function Hero() {
       className="relative w-full"
       style={{ height: "100svh", minHeight: "600px", background: "#174B35" }}
     >
-      {/* Background image */}
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `url(${heroWaterfallAbseiling})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center 30%",
-        }}
-      />
+          {/* Background image */}
+      <picture>
+        <source
+          srcSet={heroWaterfallAvif}
+          type="image/avif"
+        />
+        <img
+          src={heroWaterfallAbseiling}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          loading="eager"
+          className="absolute inset-0"
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center 30%",
+          }}
+        />
+      </picture>
       {/* Gradient overlays */}
       <div
         className="absolute inset-0"
