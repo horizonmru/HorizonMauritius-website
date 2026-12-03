@@ -1,5 +1,6 @@
 
 import aboutWaterfallCanyoning from "../../assets/about-waterfall-canyoning.jpg";
+import aboutWaterfallCanyoningMobile from "../../assets/about-waterfall-canyoning-balanced.webp";
 
 export function About() {
   return (
@@ -21,21 +22,26 @@ export function About() {
         
         {/* Image */}
         <div style={{ position: "relative" }}>
-          <img
-            src={aboutWaterfallCanyoning}
-            loading="lazy"
-            decoding="async"
-            alt="Adventurer abseiling down a waterfall in Mauritius"
-            style={{
-              width: "100%",
-              height: "600px",
-              objectFit: "cover",
-              objectPosition: "58% center",
-              display: "block",
-            }}
-          />
-
-          {/* Accent border */}
+<picture>
+  <source
+    media="(max-width: 600px)"
+    srcSet={aboutWaterfallCanyoningMobile}
+    type="image/webp"
+  />
+  <img
+    src={aboutWaterfallCanyoning}
+    loading="lazy"
+    decoding="async"
+    alt="Adventurer abseiling down a waterfall in Mauritius"
+    style={{
+      width: "100%",
+      height: "600px",
+      objectFit: "cover",
+      objectPosition: "58% center",
+      display: "block",
+    }}
+  />
+</picture>          {/* Accent border */}
           <div
             style={{
               position: "absolute",
