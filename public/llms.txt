@@ -1,0 +1,42 @@
+# HorizonMRU
+
+> HorizonMRU is a Mauritius-based outdoor adventure operator offering guided mountain trekking, summit climbing, waterfall exploration and canyoning experiences.
+
+HorizonMRU helps visitors discover the natural beauty of Mauritius through guided outdoor adventures, with an emphasis on safety, environmental responsibility, personal achievement and memorable experiences.
+
+## Official website
+
+- [HorizonMRU Mauritius](https://www.horizonmru.com/): Official website, guided adventures, activity information and booking enquiries.
+
+## Mountain trekking and climbing
+
+- [Pieter Both Mountain Summit Climb](https://www.horizonmru.com/pieter-both-trekking): Guided technical summit climbing adventure.
+- [Le Morne Mountain Trekking](https://www.horizonmru.com/le-morne-mountain-trekking): Guided mountain trekking with standard, sunrise and sunset options.
+- [Piton de la Petite Riviere Noire](https://www.horizonmru.com/piton-de-la-petite-riviere-noire): Guided trekking to the highest mountain in Mauritius.
+- [Corps de Garde Sunset Trekking](https://www.horizonmru.com/corps-de-garde-sunset-trekking): Guided sunset mountain adventure.
+
+## Waterfall trekking
+
+- [7 Cascades Trekking](https://www.horizonmru.com/7-cascades-trekking): Guided half-loop and full waterfall trekking experiences at Tamarin Falls.
+- [500 Feet Waterfall Trekking](https://www.horizonmru.com/500-feet-waterfall-trekking): Guided waterfall exploration in Mauritius.
+
+## Canyoning adventures
+
+- [7 Cascades Canyoning](https://www.horizonmru.com/7-cascades-canyoning): Guided waterfall abseiling and canyoning adventure at Tamarin Falls.
+- [500 Feet Waterfall Canyoning](https://www.horizonmru.com/500-feet-waterfall-canyoning): Guided technical canyoning adventure with spectacular waterfall descents.
+
+## Booking and contact
+
+- [WhatsApp booking enquiries](https://wa.me/23057041742): Contact HorizonMRU directly for availability, activity requirements and reservations.
+
+## Official social media
+
+- [Facebook page](https://www.facebook.com/share/18wmSb5cMn/)
+- [Facebook community](https://www.facebook.com/share/1JDbJCFYdi/)
+- [Instagram](https://www.instagram.com/horizonmauritius/)
+- [TikTok](https://www.tiktok.com/@horizonmauritius)
+
+## Optional
+
+- [XML Sitemap](https://www.horizonmru.com/sitemap.xml): Website page discovery.
+- [Robots.txt](https://www.horizonmru.com/robots.txt): Website crawler instructions.
