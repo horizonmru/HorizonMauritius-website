@@ -157,7 +157,7 @@ export function Testimonials() {
                     style={{
                       fontFamily: "'Inter', sans-serif",
                       fontSize: "0.75rem",
-                      color: "rgba(245,243,235,0.4)",
+                      color: "#B0BEC5",
                     }}
                   >
                     {t.location} · {t.tour}

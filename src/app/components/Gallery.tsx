@@ -83,7 +83,7 @@ export function Gallery() {
               fontWeight: 500,
               letterSpacing: "0.25em",
               textTransform: "uppercase",
-              color: "#168AAD",
+              color: "#096B85",
               marginBottom: "1rem",
             }}
           >
@@ -100,7 +100,7 @@ export function Gallery() {
             }}
           >
             CAPTURED IN<br />
-            <span style={{ color: "#E58A32" }}>THE WILD</span>
+            <span style={{ color: "#A95110" }}>THE WILD</span>
           </h2>
         </div>
 

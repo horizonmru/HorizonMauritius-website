@@ -45,7 +45,7 @@ const tours = [
     imgAlt: "Hikers overlooking waterfalls and rocky pools at Tamarin Falls",
     height: "7 Tiers",
     difficulty: "Easy–Moderate",
-    difficultyColor: "#168AAD",
+    difficultyColor: "#65C5DE",
     startingPoint: "Henrietta",
     duration: "Half-day 3–4h · Full-day 5–6h",
     provided: ["Expert Guide", "Safety Equipment", "Jungle Trail Navigation"],
@@ -85,7 +85,7 @@ const tours = [
     imgAlt: "Tall tiered waterfall cascading through a lush Mauritian gorge",
     height: "~165m drop",
     difficulty: "Easy–Moderate",
-    difficultyColor: "#168AAD",
+    difficultyColor: "#65C5DE",
     startingPoint: "Guide-led Access",
     duration: "Half-day",
 price: "MUR 2,500 / €50",
@@ -126,7 +126,7 @@ price: "MUR 2,500 / €50",
     imgAlt: "Panoramic summit view over the mountains and coast of Mauritius",
     height: "828m (Highest Peak)",
     difficulty: "Medium",
-    difficultyColor: "#168AAD",
+    difficultyColor: "#65C5DE",
     startingPoint: "Parking Area Available",
     duration: "~2 hours",
 price: "MUR 2,000 / €42",
@@ -147,7 +147,7 @@ price: "MUR 2,000 / €42",
     imgAlt: "Sunset view over the western plains from Corps de Garde",
     height: "720m",
     difficulty: "Medium",
-    difficultyColor: "#168AAD",
+    difficultyColor: "#65C5DE",
    startingPoint: "Corps de Garde",
 duration: "Timed to sunset",
 price: "MUR 1,500 / €32",
@@ -274,7 +274,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
             position: "absolute",
             top: "1rem",
             left: "1rem",
-            background: tour.category === "Canyoneering" ? "#E58A32" : tour.category === "Waterfalls" ? "#168AAD" : "#174B35",
+            background: tour.category === "Canyoneering" ? "#A95110" : tour.category === "Waterfalls" ? "#096B85" : "#174B35",
             color: "#F5F3EB",
             fontFamily: "'Inter', sans-serif",
             fontSize: "0.65rem",
@@ -313,7 +313,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
           <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.8rem", color: "#E58A32", fontWeight: 600 }}>
             {tour.rating}
           </span>
-          <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.72rem", color: "rgba(245,243,235,0.35)", marginLeft: "2px" }}>
+          <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.72rem", color: "#B0BEC5", marginLeft: "2px" }}>
             ({tour.reviews})
           </span>
         </div>
@@ -380,7 +380,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
   tour.title
 )}
   </h3>
-          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.78rem", color: "rgba(245,243,235,0.45)" }}>
+          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.78rem", color: "#B0BEC5" }}>
             {tour.subtitle}
           </div>
         </div>
@@ -494,7 +494,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
 
             <div
               style={{
-                color: "rgba(245,243,235,0.55)",
+                color: "#B0BEC5",
                 fontSize: "0.68rem",
                 marginTop: "6px",
               }}
@@ -508,7 +508,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
         <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem" }}>
           <div style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
             <Clock className="w-3.5 h-3.5 mt-0.5" style={{ color: "#E58A32", flexShrink: 0 }} />
-            <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.78rem", color: "rgba(245,243,235,0.55)" }}>
+            <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.78rem", color: "#B0BEC5" }}>
               {tour.duration}
             </span>
           </div>
@@ -526,7 +526,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
           )}
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <MapPin className="w-3.5 h-3.5" style={{ color: "#E58A32", flexShrink: 0 }} />
-            <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.78rem", color: "rgba(245,243,235,0.55)" }}>
+            <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.78rem", color: "#B0BEC5" }}>
               {tour.startingPoint}
             </span>
           </div>
@@ -547,7 +547,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
                 fontFamily: "'Inter', sans-serif",
                 fontSize: "0.68rem",
                 fontWeight: 500,
-                color: "rgba(245,243,235,0.55)",
+                color: "#B0BEC5",
                 background: "rgba(245,243,235,0.05)",
                 border: "1px solid rgba(245,243,235,0.09)",
                 padding: "3px 8px",
@@ -614,7 +614,7 @@ export function Tours() {
               fontWeight: 500,
               letterSpacing: "0.25em",
               textTransform: "uppercase",
-              color: "#168AAD",
+              color: "#096B85",
               marginBottom: "1rem",
             }}
           >
@@ -632,7 +632,7 @@ export function Tours() {
               }}
             >
               CHOOSE YOUR<br />
-              <span style={{ color: "#E58A32" }}>ADVENTURE</span>
+<span style={{ color: "#A95110" }}>ADVENTURE</span>
             </h2>
 
             {/* Filter tabs */}

@@ -49,7 +49,7 @@ export function Footer() {
                 fontFamily: "'Inter', sans-serif",
                 fontSize: "0.85rem",
                 fontWeight: 300,
-                color: "rgba(245,243,235,0.5)",
+                color: "#B0BEC5",
                 lineHeight: "1.75",
                 maxWidth: "260px",
                 marginBottom: "1.5rem",
@@ -71,7 +71,7 @@ export function Footer() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    color: "rgba(245,243,235,0.5)",
+                    color: "#B0BEC5",
                     transition: "background 0.2s, color 0.2s, border-color 0.2s",
                     textDecoration: "none",
                   }}
@@ -145,7 +145,7 @@ export function Footer() {
                       fontFamily: "'Inter', sans-serif",
                       fontSize: "0.85rem",
                       fontWeight: 300,
-                      color: "rgba(245,243,235,0.5)",
+                      color: "#B0BEC5",
                       background: "none",
                       border: "none",
                       cursor: "pointer",
@@ -181,7 +181,7 @@ export function Footer() {
               fontFamily: "'Inter', sans-serif",
               fontSize: "0.78rem",
               fontWeight: 300,
-              color: "rgba(245,243,235,0.3)",
+              color: "#B0BEC5",
             }}
           >
             © 2026 HorizonMRU Adventures. All rights reserved.
@@ -191,7 +191,7 @@ export function Footer() {
               fontFamily: "'Inter', sans-serif",
               fontSize: "0.78rem",
               fontWeight: 300,
-              color: "rgba(245,243,235,0.3)",
+              color: "#B0BEC5",
             }}
           >
             Privacy Policy · Terms & Conditions

@@ -102,7 +102,7 @@ export function WhyUs() {
                   marginBottom: "1.25rem",
                 }}
               >
-                <f.Icon className="w-5 h-5" style={{ color: i % 2 === 0 ? "#E58A32" : "#168AAD" }} />
+               <f.Icon className="w-5 h-5" style={{ color: i % 2 === 0 ? "#E58A32" : "#65C5DE" }} />
               </div>
               <h3
                 style={{
@@ -114,7 +114,7 @@ export function WhyUs() {
                   color: "#F5F3EB",
                   marginBottom: "0.75rem",
                 }}
-              >
+              ><f.Icon className="w-5 h-5" style={{ color: i % 2 === 0 ? "#E58A32" : "#65C5DE" }} />
                 {f.title}
               </h3>
               <p
@@ -122,7 +122,7 @@ export function WhyUs() {
                   fontFamily: "'Inter', sans-serif",
                   fontSize: "0.88rem",
                   fontWeight: 300,
-                  color: "rgba(245,243,235,0.6)",
+                  color: "#B0BEC5",
                   lineHeight: "1.75",
                 }}
               >

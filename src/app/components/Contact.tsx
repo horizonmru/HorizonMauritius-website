@@ -125,7 +125,7 @@ export function Contact() {
                     flexShrink: 0,
                   }}
                 >
-                  <Icon className="w-4 h-4" style={{ color: "#E58A32" }} />
+                 <Icon className="w-4 h-4" style={{ color: "#A95110" }} />
                 </div>
                 <div>
                   <div
@@ -135,7 +135,7 @@ export function Contact() {
                       fontWeight: 500,
                       letterSpacing: "0.15em",
                       textTransform: "uppercase",
-                      color: "rgba(38,50,56,0.62)",
+                      color: "#455A50",
                       marginBottom: "2px",
                     }}
                   >
@@ -149,7 +149,7 @@ export function Contact() {
                       style={{
                         fontFamily: "'Inter', sans-serif",
                         fontSize: "0.95rem",
-                        color: "#168AAD",
+                       color: "#096B85",
                         textDecoration: "none",
                       }}
                     >

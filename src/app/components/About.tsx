@@ -25,7 +25,7 @@ export function About() {
             src={aboutWaterfallCanyoning}
             loading="lazy"
             decoding="async"
-            alt="Pieter Both Mountain in Mauritius"
+            alt="Adventurer abseiling down a waterfall in Mauritius"
             style={{
               width: "100%",
               height: "600px",
@@ -60,7 +60,7 @@ export function About() {
               fontWeight: 500,
               letterSpacing: "0.25em",
               textTransform: "uppercase",
-              color: "#168AAD",
+              color: "#096B85",
               marginBottom: "1.2rem",
             }}
           >
@@ -80,7 +80,7 @@ export function About() {
             }}
           >
             BORN FROM THE<br />
-            <span style={{ color: "#E58A32" }}>WILD</span>
+            <span style={{ color: "#A95110" }}>WILD</span>
           </h2>
 
           <p
@@ -114,7 +114,7 @@ export function About() {
               fontFamily: "'Oswald', sans-serif",
               fontWeight: 600,
               fontSize: "1.1rem",
-              color: "#E58A32",
+              color: "#A95110",
               letterSpacing: "0.05em",
               lineHeight: "1.7",
             }}
