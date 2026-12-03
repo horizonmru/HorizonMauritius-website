@@ -1,4 +1,4 @@
-import { ChevronDown, Star } from "lucide-react";
+import { ChevronDown, Star, Facebook, Users, Instagram, Music2 } from "lucide-react";
 import heroWaterfallAbseiling from "../../assets/hero-waterfall-abseiling.webp";
 
 const GOOGLE_REVIEW_URL =
@@ -165,8 +165,71 @@ export function Hero() {
             }}
           >
             <Star className="w-4 h-4" />
-            Review
+                      Review
           </a>
+        </div>
+
+        {/* Social media links */}
+        <div style={{
+          display: "flex",
+          gap: "12px",
+          flexWrap: "wrap",
+          marginTop: "1.5rem",
+        }}>
+          {[
+            {
+              Icon: Facebook,
+              url: "https://www.facebook.com/share/18wmSb5cMn/",
+              label: "Follow HorizonMRU on Facebook",
+            },
+            {
+              Icon: Users,
+              url: "https://www.facebook.com/share/1JDbJCFYdi/",
+              label: "Join the HorizonMRU Facebook group",
+            },
+            {
+              Icon: Instagram,
+              url: "https://www.instagram.com/horizonmauritius/",
+              label: "Follow HorizonMRU on Instagram",
+            },
+            {
+              Icon: Music2,
+              url: "https://www.tiktok.com/@horizonmauritius",
+              label: "Follow HorizonMRU on TikTok",
+            },
+          ].map(({ Icon, url, label }) => (
+            <a
+              key={label}
+              href={url}
+              aria-label={label}
+              title={label}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                width: "44px",
+                height: "44px",
+                borderRadius: "50%",
+                background: "rgba(38,50,56,0.85)",
+                border: "1px solid rgba(245,243,235,0.6)",
+                color: "#F5F3EB",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                transition: "background 0.2s, color 0.2s",
+                textDecoration: "none",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "#E58A32";
+                e.currentTarget.style.color = "#263238";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "rgba(38,50,56,0.85)";
+                e.currentTarget.style.color = "#F5F3EB";
+              }}
+            >
+              <Icon className="w-5 h-5" aria-hidden="true" />
+            </a>
+          ))}
         </div>
 
       </div>

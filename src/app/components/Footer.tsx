@@ -1,4 +1,4 @@
-import { Mountain, Instagram, Facebook, Youtube } from "lucide-react";
+import { Mountain, Instagram, Facebook, Users, Music2 } from "lucide-react";
 
 export function Footer() {
   const scrollTo = (id: string) => {
@@ -55,14 +55,40 @@ export function Footer() {
                 marginBottom: "1.5rem",
               }}
             >
-              Expert-guided trekking and canyoning for those who push their limits.
-              Based in Innsbruck, operating worldwide.
+              Expert-guided trekking and canyoning adventures in Mauritius.
+Discover breathtaking mountains, spectacular waterfalls and
+unforgettable outdoor experiences with local guides.
             </p>
             <div style={{ display: "flex", gap: "12px" }}>
-              {[Instagram, Facebook, Youtube].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
+            {[
+  {
+    Icon: Facebook,
+    url: "https://www.facebook.com/share/18wmSb5cMn/",
+    label: "Follow HorizonMRU on Facebook",
+  },
+  {
+    Icon: Users,
+    url: "https://www.facebook.com/share/1JDbJCFYdi/",
+    label: "Join the HorizonMRU Facebook group",
+  },
+  {
+    Icon: Instagram,
+    url: "https://www.instagram.com/horizonmauritius/",
+    label: "Follow HorizonMRU on Instagram",
+  },
+  {
+    Icon: Music2,
+    url: "https://www.tiktok.com/@horizonmauritius",
+    label: "Follow HorizonMRU on TikTok",
+  },
+].map(({ Icon, url, label }) => (
+  <a
+    key={label}
+    href={url}
+    aria-label={label}
+    title={label}
+    target="_blank"
+    rel="noopener noreferrer"
                   style={{
                     width: "36px",
                     height: "36px",
@@ -83,10 +109,10 @@ export function Footer() {
                   onMouseLeave={(e) => {
                     (e.currentTarget as HTMLElement).style.background = "rgba(245,243,235,0.06)";
                     (e.currentTarget as HTMLElement).style.borderColor = "rgba(245,243,235,0.1)";
-                    (e.currentTarget as HTMLElement).style.color = "rgba(245,243,235,0.5)";
+                    (e.currentTarget as HTMLElement).style.color = "#B0BEC5";
                   }}
                 >
-                  <Icon className="w-4 h-4" />
+<Icon className="w-4 h-4" aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -154,7 +180,7 @@ export function Footer() {
                       transition: "color 0.2s",
                     }}
                     onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "#E58A32")}
-                    onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "rgba(245,243,235,0.5)")}
+                    onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "#B0BEC5")}
                   >
                     {link.label}
                   </button>
