@@ -10,7 +10,7 @@ import leMorneSummit from "../../assets/le-morne-summit.webp";
 import pieterBothSummit from "../../assets/pieter-both-summit.webp";
 import pieterBothVideo from "../../assets/pieter-both-peak-720p-enhanced.mp4";
 import pitonPetiteRiviereNoireSummit from "../../assets/piton-petite-riviere-noire-summit.webp";
-import sevenCascadesTamarinFalls from "../../assets/seven-cascades-tamarin-falls.webp";
+import sevenCascadesTamarinFalls from "../../assets/seven-cascades-tamarin-falls-premium.webp";
 
 type Category = "All" | "Trekking" | "Canyoneering" | "Waterfalls";
 
