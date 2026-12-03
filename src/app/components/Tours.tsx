@@ -88,7 +88,7 @@ const tours = [
     difficultyColor: "#65C5DE",
     startingPoint: "Guide-led Access",
     duration: "Half-day",
-price: "MUR 2,500 / €50",
+price: "MUR 2,500 / EUR 50",
     provided: ["Expert Guide", "Trail Navigation", "Safety Support"],
     rating: 4.9,
     reviews: 78,
@@ -129,7 +129,7 @@ price: "MUR 2,500 / €50",
     difficultyColor: "#65C5DE",
     startingPoint: "Parking Area Available",
     duration: "~2 hours",
-price: "MUR 2,000 / €42",
+price: "MUR 2,000 / EUR 42",
     provided: ["Expert Guide", "Safety Gear", "Parking Access"],
     rating: 4.8,
     reviews: 93,
@@ -150,7 +150,7 @@ price: "MUR 2,000 / €42",
     difficultyColor: "#65C5DE",
    startingPoint: "Corps de Garde",
 duration: "Timed to sunset",
-price: "MUR 1,500 / €32",
+price: "MUR 1,500 / EUR 32",
 provided: ["Guide Support", "Safety Equipment"],
     rating: 5.0,
     reviews: 112,
@@ -401,7 +401,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
         {/* Adventure Pricing */}
         {tour.id === 1 && (
           <div style={{ background: "rgba(229,138,50,0.10)", padding: "12px", borderRadius: "8px" }}>
-            <div style={{ fontSize: "0.68rem", color: "#E58A32", fontWeight: 600, marginBottom: "5px" }}>
+            <div style={{ fontSize: "0.68rem", color: "#FFB366", fontWeight: 600, marginBottom: "5px" }}>
               PRICE
             </div>
             <div style={{ color: "#F5F3EB", fontWeight: 600, fontSize: "0.95rem" }}>
@@ -412,7 +412,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
 
         {tour.id === 7 && (
           <div style={{ background: "rgba(229,138,50,0.10)", padding: "12px", borderRadius: "8px" }}>
-            <div style={{ fontSize: "0.68rem", color: "#E58A32", fontWeight: 600, marginBottom: "7px" }}>
+            <div style={{ fontSize: "0.68rem", color: "#FFB366", fontWeight: 600, marginBottom: "7px" }}>
               HIKING PRICES
             </div>
             <div style={{ color: "#F5F3EB", fontSize: "0.82rem", marginBottom: "5px" }}>
@@ -426,7 +426,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
 
         {tour.id === 8 && (
           <div style={{ background: "rgba(229,138,50,0.10)", padding: "12px", borderRadius: "8px" }}>
-            <div style={{ fontSize: "0.68rem", color: "#E58A32", fontWeight: 600, marginBottom: "5px" }}>
+            <div style={{ fontSize: "0.68rem", color: "#FFB366", fontWeight: 600, marginBottom: "5px" }}>
               CANYONING PRICE
             </div>
             <div style={{ color: "#F5F3EB", fontWeight: 600, fontSize: "0.95rem" }}>
@@ -436,7 +436,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
         )}
     {tour.id === 9 && (
           <div style={{ background: "rgba(229,138,50,0.10)", padding: "12px", borderRadius: "8px" }}>
-            <div style={{ fontSize: "0.68rem", color: "#E58A32", fontWeight: 600, marginBottom: "5px" }}>
+            <div style={{ fontSize: "0.68rem", color: "#FFB366", fontWeight: 600, marginBottom: "5px" }}>
               CANYONING PRICE
             </div>
             <div style={{ color: "#F5F3EB", fontWeight: 600, fontSize: "0.95rem" }}>
@@ -454,11 +454,11 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
           >
             <div
               style={{
-                fontSize: "0.68rem",
-                color: "#E58A32",
-                fontWeight: 600,
-                marginBottom: "7px",
-              }}
+  fontSize: "0.68rem",
+  color: "#FFB366",
+  fontWeight: 600,
+  marginBottom: "7px",
+}}
             >
               LE MORNE TREKKING PRICES
             </div>
@@ -504,6 +504,29 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
           </div>
        
         )}
+{tour.price && (
+  <div style={{
+    background: "rgba(229,138,50,0.10)",
+    padding: "12px",
+    borderRadius: "8px",
+  }}>
+    <div style={{
+      fontSize: "0.68rem",
+      color: "#FFB366",
+      fontWeight: 600,
+      marginBottom: "5px",
+    }}>
+      TREKKING PRICE
+    </div>
+    <div style={{
+      color: "#F5F3EB",
+      fontWeight: 600,
+      fontSize: "0.95rem",
+    }}>
+      {tour.price}
+    </div>
+  </div>
+)}
         {/* Meta grid */}
         <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem" }}>
           <div style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
@@ -512,18 +535,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
               {tour.duration}
             </span>
           </div>
-          {tour.price && (
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "0.82rem",
-                color: "#E58A32",
-                fontWeight: 600,
-              }}>
-                {tour.price}
-              </span>
-            </div>
-          )}
+          
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <MapPin className="w-3.5 h-3.5" style={{ color: "#E58A32", flexShrink: 0 }} />
             <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.78rem", color: "#B0BEC5" }}>
