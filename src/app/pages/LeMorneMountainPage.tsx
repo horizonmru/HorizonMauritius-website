@@ -7,10 +7,10 @@ import leMorneImage from "../../assets/le-morne-summit.webp";
 export default function LeMorneMountainPage() {
   useEffect(() => {
     document.title =
-      "Le Morne Mountain Trekking Mauritius | HorizonMRU";
+      "Le Morne Hiking Mauritius | Guided Mountain Hike | HorizonMRU";
 
     const description =
-      "Discover Le Morne Brabant in Mauritius with HorizonMRU. Enjoy a guided mountain trek with standard, sunrise or sunset options and spectacular coastal views.";
+    "Discover Le Morne Brabant with local guides in Mauritius. Choose a half-day mountain hike, sunrise or sunset trek and enjoy spectacular lagoon views.";
 
     let meta = document.querySelector('meta[name="description"]');
 
@@ -94,9 +94,9 @@ export default function LeMorneMountainPage() {
                 margin: "20px 0",
               }}
             >
-              Le Morne Brabant
-              <br />
-              Mountain Trekking
+             Le Morne Brabant
+<br />
+Guided Mountain Hiking
             </h1>
 
             <p
@@ -106,13 +106,13 @@ export default function LeMorneMountainPage() {
                 lineHeight: 1.8,
               }}
             >
-              Discover one of Mauritius' most iconic mountains.
-              Le Morne Brabant offers an unforgettable
-              combination of mountain scenery, spectacular
-              lagoon views and deep historical significance.
-              Explore this remarkable UNESCO World Heritage
-              Site with HorizonMRU and enjoy a guided mountain
-              experience in the heart of Mauritius.
+              Experience guided hiking on Le Morne Brabant, one
+of the most iconic mountains in Mauritius. Discover
+spectacular turquoise lagoon views, dramatic mountain
+scenery and the rich cultural heritage of this UNESCO
+World Heritage Site. Join HorizonMRU for a standard
+half-day hike, sunrise trekking or sunset mountain
+adventure with a local guide.
             </p>
 
             <div
@@ -189,7 +189,7 @@ export default function LeMorneMountainPage() {
               marginTop: "45px",
             }}
           >
-            Discover Le Morne Brabant
+            Discover Le Morne Brabant in Mauritius
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
@@ -210,7 +210,7 @@ export default function LeMorneMountainPage() {
               marginTop: "40px",
             }}
           >
-            Choose Your Le Morne Experience
+           Choose Your Le Morne Hiking Experience
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
