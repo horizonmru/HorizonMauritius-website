@@ -8,10 +8,10 @@ import cascadesImage from "../../assets/seven-cascades-tamarin-falls.webp";
 export default function SevenCascadesTrekkingPage() {
   useEffect(() => {
     document.title =
-      "7 Cascades Trekking Mauritius | Half Loop & Full Trek | HorizonMRU";
+      "Tamarind Falls Hiking Mauritius | 7 Cascades | HorizonMRU";
 
     const description =
-      "Explore Tamarin Falls, also known as 7 Cascades, with HorizonMRU. Choose a guided Half Loop trek or discover all seven waterfalls on a full-day hiking adventure in Mauritius.";
+ "Explore Tamarind Falls (7 Cascades) in Mauritius with local guides. Choose a 3-hour Half Loop hike or a full-day waterfall trekking adventure with HorizonMRU.";
 
     let meta = document.querySelector('meta[name="description"]');
 
@@ -83,9 +83,9 @@ export default function SevenCascadesTrekkingPage() {
                 margin: "20px 0",
               }}
             >
-              7 Cascades
-              <br />
-              Trekking Adventure
+             Tamarind Falls
+<br />
+7 Cascades Hiking
             </h1>
 
             <p
@@ -95,11 +95,12 @@ export default function SevenCascadesTrekkingPage() {
                 lineHeight: 1.8,
               }}
             >
-              Discover the beauty of Tamarin Falls, locally known
-              as 7 Cascades. Explore the waterfalls, natural pools
-              and lush surroundings of the Mauritian highlands
-              with HorizonMRU. Choose the Half Loop or Full
-              7 Cascades trekking experience.
+              Discover Tamarind Falls, also known as Tamarin Falls
+or 7 Cascades, on a guided hiking adventure in Mauritius.
+Explore spectacular waterfalls, natural pools and lush
+forest trails with HorizonMRU. Choose our Half Loop
+hike or the Full 7 Cascades trekking experience
+with a local guide.
             </p>
 
             <div
@@ -172,7 +173,7 @@ export default function SevenCascadesTrekkingPage() {
               marginTop: "45px",
             }}
           >
-            Discover the 7 Cascades
+           Discover Tamarind Falls in Mauritius
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
