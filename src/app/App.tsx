@@ -22,6 +22,38 @@ import CorpsDeGardeSunsetPage from "./pages/CorpsDeGardeSunsetPage";
 import LeMorneMountainPage from "./pages/LeMorneMountainPage";
 
 function HomePage() {
+  useEffect(() => {
+    document.title =
+      "Mauritius Hiking, Trekking & Canyoning | HorizonMRU";
+
+    const description =
+      "Explore Mauritius with local guides. Discover mountain hiking, Le Morne, Tamarind Falls (7 Cascades), waterfall trekking and exciting canyoning adventures.";
+
+    let meta = document.querySelector(
+      'meta[name="description"]'
+    ) as HTMLMetaElement | null;
+
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "description";
+      document.head.appendChild(meta);
+    }
+
+    meta.content = description;
+
+    let canonical = document.querySelector(
+      'link[rel="canonical"]'
+    ) as HTMLLinkElement | null;
+
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+
+    canonical.href = "https://www.horizonmru.com/";
+  }, []);
+
   return (
     <div
       style={{
