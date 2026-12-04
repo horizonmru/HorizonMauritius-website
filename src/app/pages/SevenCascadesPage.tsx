@@ -8,10 +8,10 @@ import canyonVideo from "../../assets/canyon-seven-cascades-720p-enhanced.mp4";
 export default function SevenCascadesPage() {
   useEffect(() => {
     document.title =
-     "7 Cascades Canyoning Mauritius | HorizonMRU";
+    "7 Cascades Canyoning Mauritius | Tamarind Falls | HorizonMRU";
 
     const description =
-      "Experience 7 Cascades canyoning in Mauritius with HorizonMRU. Rappel beside waterfalls, explore natural pools and enjoy a guided adventure with safety equipment.";
+     "Experience guided canyoning at Tamarind Falls (7 Cascades) in Mauritius. Enjoy waterfall abseiling, natural pools and a 4-hour adventure with safety equipment.";
 
     let meta = document.querySelector('meta[name="description"]');
 
@@ -156,11 +156,9 @@ export default function SevenCascadesPage() {
                 margin: "20px 0",
               }}
             >
-              7 Cascades
-              <br />
-              Hiking & Canyoning
-              <br />
-              Tamarin Falls, Mauritius
+             7 Cascades Canyoning
+<br />
+Tamarind Falls, Mauritius
             </h1>
 
             <p
@@ -170,10 +168,11 @@ export default function SevenCascadesPage() {
                 lineHeight: 1.8,
               }}
             >
-              Discover the spectacular 7 Cascades through guided
-              hiking and canyoning experiences. Explore waterfalls,
-              natural pools and beautiful landscapes while
-              experiencing the canyon in a safe and respectful way.
+             Discover the thrill of guided canyoning at Tamarind
+Falls, also known as Tamarin Falls or 7 Cascades.
+Experience waterfall abseiling, natural pools and
+spectacular canyon scenery on a 4-hour adventure
+with HorizonMRU in Mauritius.
             </p>
 
             <p style={{ marginTop: "25px" }}>
@@ -181,8 +180,16 @@ export default function SevenCascadesPage() {
                 STARTING POINT
               </strong>
               <br />
-              Henrietta, Mauritius
-            </p>
+             Henrietta, Mauritius
+</p>
+
+<p style={{ marginTop: "20px" }}>
+  <strong style={{ color: "#E58A32" }}>
+    DURATION
+  </strong>
+  <br />
+  4 hours
+</p>
 
             <a
               href="https://wa.me/23057041742"
@@ -198,7 +205,7 @@ export default function SevenCascadesPage() {
                 textDecoration: "none",
               }}
             >
-              Book This Adventure
+             Book Your Canyoning Adventure
             </a>
           </div>
         </section>
@@ -232,15 +239,16 @@ export default function SevenCascadesPage() {
               marginTop: "45px",
             }}
           >
-            Discover the 7 Cascades
+            Discover Canyoning at Tamarind Falls
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Located in the Henrietta region, the 7 Cascades,
-            also known as Tamarin Falls, offer an unforgettable
-            natural setting for hiking and canyoning. Follow the
-            waterfalls through the landscape and discover
-            Mauritius from a different perspective.
+            Located in the Henrietta region of Mauritius,
+Tamarind Falls, also known as Tamarin Falls or
+7 Cascades, offers a spectacular natural setting
+for canyoning. Discover cascading waterfalls,
+natural pools and dramatic canyon landscapes
+through a guided waterfall abseiling adventure.
           </p>
 
           <h2
@@ -250,14 +258,27 @@ export default function SevenCascadesPage() {
               marginTop: "40px",
             }}
           >
-            Hiking and trekking
+            Prefer Hiking at Tamarind Falls?
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Choose a half-day or full-day guided hiking experience
-            to explore the waterfalls and surrounding natural
-            environment at a rewarding pace.
-          </p>
+  If you prefer exploring the waterfalls on foot,
+  discover our guided Half Loop hike and Full
+  7 Cascades trekking experience.
+</p>
+
+<Link
+  to="/7-cascades-trekking"
+  style={{
+    display: "inline-block",
+    marginTop: "15px",
+    color: "#174B35",
+    fontWeight: 700,
+    textDecoration: "underline",
+  }}
+>
+  Explore Tamarind Falls Hiking →
+</Link>
 
           <h2
             style={{
@@ -266,7 +287,7 @@ export default function SevenCascadesPage() {
               marginTop: "40px",
             }}
           >
-            A guided canyoning experience
+Guided Waterfall Abseiling and Canyoning
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
@@ -306,7 +327,7 @@ export default function SevenCascadesPage() {
                 margin: "10px 0 12px",
               }}
             >
-              Choose Your 7 Cascades Adventure
+             7 Cascades Canyoning Experience
             </h2>
 
             <p
@@ -317,53 +338,6 @@ export default function SevenCascadesPage() {
             >
               Prices per person · MUR and EUR
             </p>
-
-            <h3
-              style={{
-                fontFamily: "'Oswald', sans-serif",
-                fontSize: "1.8rem",
-                textAlign: "center",
-                marginBottom: "20px",
-              }}
-            >
-              Hiking & Trekking
-            </h3>
-
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                justifyContent: "center",
-                gap: "20px",
-              }}
-            >
-              {pricingCard(
-                "Half-day",
-                "3–4 hours",
-                "MUR 1,500",
-                "EUR 35",
-                "Hiking and Trekking - Half-day"
-              )}
-
-              {pricingCard(
-                "Full-day",
-                "5–6 hours",
-                "MUR 3,000",
-                "EUR 50",
-                "Hiking and Trekking - Full-day"
-              )}
-            </div>
-
-            <h3
-              style={{
-                fontFamily: "'Oswald', sans-serif",
-                fontSize: "1.8rem",
-                textAlign: "center",
-                margin: "40px 0 20px",
-              }}
-            >
-              Canyoning
-            </h3>
 
             <div
               style={{
