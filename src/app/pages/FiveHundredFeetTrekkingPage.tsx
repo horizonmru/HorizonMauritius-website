@@ -8,10 +8,10 @@ import waterfallImage from "../../assets/500-feet-waterfall-final.webp";
 export default function FiveHundredFeetTrekkingPage() {
   useEffect(() => {
     document.title =
-      "500 Feet Waterfall Trekking Mauritius | HorizonMRU";
+     "500 Feet Waterfall Hiking Mauritius | HorizonMRU";
 
     const description =
-"Join HorizonMRU for a guided trek to the spectacular 500 Feet Waterfall in Mauritius. Discover scenic trails and beautiful waterfall views on a memorable half-day hiking experience.";
+"Discover 500 Feet Waterfall in Mauritius on a guided half-day hike with HorizonMRU. Explore tropical trails, spectacular waterfall views and natural landscapes.";
 
     let meta = document.querySelector(
       'meta[name="description"]'
@@ -77,7 +77,7 @@ export default function FiveHundredFeetTrekkingPage() {
                 textTransform: "uppercase",
               }}
             >
-              HorizonMRU Trekking Adventure
+             HorizonMRU Hiking Adventure
             </p>
 
             <h1
@@ -87,7 +87,7 @@ export default function FiveHundredFeetTrekkingPage() {
                 margin: "12px 0",
               }}
             >
-              500 Feet Waterfall Trekking
+              500 Feet Waterfall Hiking
             </h1>
 
             <p
@@ -97,11 +97,12 @@ export default function FiveHundredFeetTrekkingPage() {
                 maxWidth: "800px",
               }}
             >
-              Discover the spectacular 500 Feet Waterfall with
-              HorizonMRU. Enjoy a guided trek through lush tropical
-              surroundings and experience one of Mauritius' beautiful
-              natural landscapes. Take time to appreciate the scenery
-              while exploring responsibly and safely.
+              Discover the spectacular 500 Feet Waterfall in Mauritius
+on a guided half-day hiking adventure with HorizonMRU.
+Explore lush tropical surroundings, scenic mountain
+landscapes and breathtaking waterfall views. Enjoy
+a memorable trekking experience with a local guide
+while respecting the natural environment.
             </p>
           </div>
 
@@ -123,6 +124,52 @@ export default function FiveHundredFeetTrekkingPage() {
               }}
             />
           </div>
+<h2
+  style={{
+    fontFamily: "'Oswald', sans-serif",
+    fontSize: "2rem",
+    marginTop: "40px",
+  }}
+>
+  Discover 500 Feet Waterfall in Mauritius
+</h2>
+
+<p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
+  Discover a spectacular waterfall surrounded by
+  lush vegetation and dramatic natural scenery.
+  This guided waterfall hike offers an opportunity
+  to explore the natural beauty of Mauritius
+  beyond its beaches and coastal attractions.
+</p>
+
+<h2
+  style={{
+    fontFamily: "'Oswald', sans-serif",
+    fontSize: "1.8rem",
+    marginTop: "30px",
+  }}
+>
+  Looking for a Canyoning Adventure?
+</h2>
+
+<p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
+  For a more technical adventure, discover our
+  guided 500 Feet Waterfall canyoning experience
+  and explore the waterfall through abseiling.
+</p>
+
+<Link
+  to="/500-feet-waterfall-canyoning"
+  style={{
+    display: "inline-block",
+    marginTop: "15px",
+    color: "#174B35",
+    fontWeight: 700,
+    textDecoration: "underline",
+  }}
+>
+  Explore 500 Feet Waterfall Canyoning →
+</Link>
 
           <div
             style={{
@@ -170,7 +217,7 @@ export default function FiveHundredFeetTrekkingPage() {
                 letterSpacing: "1px",
               }}
             >
-              ADVENTURE PRICE
+             ADVENTURE PRICE PER PERSON
             </p>
 
             <h2 style={{ fontSize: "2rem", margin: "8px 0 20px" }}>
@@ -199,7 +246,7 @@ export default function FiveHundredFeetTrekkingPage() {
                 fontWeight: 700,
               }}
             >
-              Book This Adventure on WhatsApp
+             Book Your Waterfall Hike on WhatsApp
             </a>
           </div>
         </section>
