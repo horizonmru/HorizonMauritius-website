@@ -8,10 +8,10 @@ import sunsetImage from "../../assets/corps-de-garde-sunset.jpg";
 export default function CorpsDeGardeSunsetPage() {
   useEffect(() => {
     document.title =
-      "Corps de Garde Sunset Trekking Mauritius | HorizonMRU";
+      "Corps de Garde Sunset Hiking Mauritius | HorizonMRU";
 
-    const description =
-      "Discover Corps de Garde with HorizonMRU on a guided sunset trek in Mauritius. Enjoy panoramic mountain views, beautiful landscapes and a memorable outdoor experience.";
+  const description =
+  "Enjoy a guided 3-hour sunset hike on Corps de Garde mountain in Mauritius, with panoramic coastal views and a descent after dark. Headlamps provided.";
 
     let meta = document.querySelector('meta[name="description"]');
 
@@ -80,9 +80,9 @@ export default function CorpsDeGardeSunsetPage() {
                 margin: "20px 0",
               }}
             >
-              Corps de Garde
-              <br />
-              Sunset Trekking
+            Corps de Garde
+<br />
+Guided Sunset Hiking
             </h1>
 
             <p
@@ -92,12 +92,14 @@ export default function CorpsDeGardeSunsetPage() {
                 lineHeight: 1.8,
               }}
             >
-              Experience the beauty of Mauritius from the
-              ridgeline of Corps de Garde. Enjoy a guided
-              mountain hike timed to sunset, with beautiful
-              views across the western plains and the Indian
-              Ocean. Discover a special moment in nature
-              with HorizonMRU.
+              Discover the beauty of Mauritius through a guided sunset
+hiking adventure on Corps de Garde mountain. Enjoy spectacular
+panoramic views across the western plains and the Indian Ocean
+as the sun sets over the island. Experience the transition
+from daylight to darkness, followed by an adventurous guided
+descent after nightfall. This memorable mountain adventure
+takes approximately three hours, with headlamps provided
+by HorizonMRU.
             </p>
 
             <div
@@ -126,7 +128,7 @@ export default function CorpsDeGardeSunsetPage() {
                 <strong style={{ color: "#E58A32" }}>
                   DURATION
                 </strong>
-                <p>Timed to sunset</p>
+<p>Approximately 3 hours</p>
               </div>
 
                            <div>
@@ -136,12 +138,19 @@ export default function CorpsDeGardeSunsetPage() {
                 <p>Corps de Garde</p>
               </div>
 
-                           <div>
-                <strong style={{ color: "#E58A32" }}>
-                  PRICE
-                </strong>
-                <p>MUR 1,500 / EUR 32</p>
-              </div>
+              <div>
+  <strong style={{ color: "#E58A32" }}>
+    EXPERIENCE
+  </strong>
+  <p>Sunset hike and night descent</p>
+</div>
+
+<div>
+  <strong style={{ color: "#E58A32" }}>
+    EQUIPMENT PROVIDED
+  </strong>
+  <p>Headlamp</p>
+</div>
             </div>
 
             <a
@@ -159,7 +168,7 @@ export default function CorpsDeGardeSunsetPage() {
                 borderRadius: "5px",
               }}
             >
-              Book Your Sunset Trek
+Book Your Sunset Hike
             </a>
           </div>
         </section>
@@ -190,7 +199,7 @@ export default function CorpsDeGardeSunsetPage() {
               marginTop: "45px",
             }}
           >
-            Discover Corps de Garde
+            Discover Corps de Garde Mountain in Mauritius
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
@@ -209,16 +218,16 @@ export default function CorpsDeGardeSunsetPage() {
               marginTop: "40px",
             }}
           >
-            A Sunset Experience
+            Sunset Hiking and Descent After Dark
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            This experience is planned around sunset so that
-            you can appreciate the mountain scenery and the
-            changing light over Mauritius. Enjoy the journey
-            at a comfortable pace with guide support, taking
-            time to appreciate the surroundings and the
-            natural beauty of the island.
+         This guided hiking adventure lasts approximately three hours
+and is planned around sunset. Enjoy the changing colours of
+the sky and panoramic views across Mauritius before beginning
+your guided descent after dark. Headlamps are provided by
+HorizonMRU, allowing you to experience the mountain from
+a different perspective as night falls.
           </p>
 
           <h2
@@ -232,12 +241,13 @@ export default function CorpsDeGardeSunsetPage() {
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Your safety is an important part of the
-            experience. Follow your guide's instructions,
-            take care on uneven terrain and be aware of
-            changing light conditions during the descent.
-            We encourage respect for the natural environment
-            and responsible exploration of Mauritius.
+          Your safety is an important part of the experience.
+Headlamps are provided by HorizonMRU for the guided
+descent after dark. Follow your guide's instructions,
+wear suitable hiking footwear, take care on uneven
+terrain and remain aware of your surroundings.
+We encourage responsible exploration and respect
+for the natural environment of Mauritius.
           </p>
 
           <h2
@@ -256,25 +266,74 @@ export default function CorpsDeGardeSunsetPage() {
             views and create a special memory of Mauritius.
           </p>
 
-          <a
-            href={`https://wa.me/23057041742?text=${encodeURIComponent(bookingMessage)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: "inline-block",
-              marginTop: "20px",
-              padding: "14px 28px",
-              background: "#174B35",
-              color: "#FFFFFF",
-              fontWeight: 700,
-              textDecoration: "none",
-              borderRadius: "5px",
-            }}
-          >
-            Contact HorizonMRU
-          </a>
+{/* PRICING SECTION */}
+<section
+  style={{
+    marginTop: "55px",
+    padding: "35px 25px",
+    background: "#174B35",
+    color: "#F5F3EB",
+    textAlign: "center",
+    borderRadius: "12px",
+  }}
+>
+  <p
+    style={{
+      color: "#E58A32",
+      letterSpacing: "3px",
+      fontWeight: 700,
+    }}
+  >
+    HORIZONMRU · PRICING
+  </p>
 
-          <br />
+  <h2
+    style={{
+      fontFamily: "'Oswald', sans-serif",
+      fontSize: "2.3rem",
+      margin: "10px 0 25px",
+    }}
+  >
+    Corps de Garde Sunset Hiking
+  </h2>
+
+  <p style={{ fontSize: "1rem", marginBottom: "8px" }}>
+    Price per person
+  </p>
+
+  <p
+    style={{
+      fontSize: "2rem",
+      fontWeight: 800,
+      color: "#E58A32",
+      margin: "8px 0",
+    }}
+  >
+    MUR 1,500
+  </p>
+
+  <p style={{ fontSize: "1.3rem", marginTop: "0" }}>
+    EUR 32
+  </p>
+
+  <a
+    href={`https://wa.me/23057041742?text=${encodeURIComponent(bookingMessage)}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    style={{
+      display: "inline-block",
+      marginTop: "20px",
+      padding: "14px 30px",
+      background: "#E58A32",
+      color: "#263238",
+      fontWeight: 700,
+      textDecoration: "none",
+      borderRadius: "5px",
+    }}
+  >
+    Book on WhatsApp
+  </a>
+</section>
 
           <Link
             to="/"
@@ -285,7 +344,7 @@ export default function CorpsDeGardeSunsetPage() {
               fontWeight: 700,
             }}
           >
-            Back to HorizonMRU
+← Back to HorizonMRU
           </Link>
         </section>
       </main>
