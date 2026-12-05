@@ -8,10 +8,9 @@ import pieterBothVideo from "../../assets/pieter-both-peak-720p-enhanced.mp4";
 export default function PieterBothPage() {
   useEffect(() => {
     document.title =
-      "Pieter Both Trekking Mauritius | Summit Climb | HorizonMRU";
-
+"Pieter Both Hiking Mauritius | Summit Climb | HorizonMRU";
     const description =
-     "Join HorizonMRU for a guided Pieter Both summit climb in Mauritius. Enjoy a technical 3 to 4-hour trek with a difficulty rating of 7/10.";
+    "Experience guided Pieter Both hiking and technical summit climbing in Mauritius. Join HorizonMRU for a 3 to 4-hour mountain adventure with safety equipment.";
 
     let meta = document.querySelector('meta[name="description"]');
 
@@ -89,10 +88,12 @@ export default function PieterBothPage() {
                 lineHeight: 1.8,
               }}
             >
-              Discover one of Mauritius's most iconic mountains
-              through a technical climbing experience to its summit.
-              Enjoy the challenge, the scenery and the satisfaction
-              of reaching a remarkable natural landmark.
+             Discover Pieter Both, one of the most iconic mountains
+in Mauritius, through a guided hiking and technical
+summit climbing adventure. Experience spectacular
+mountain views, challenging rocky terrain and the
+satisfaction of reaching the summit with HorizonMRU
+on a 3 to 4-hour guided adventure.
             </p>
 
             <div
@@ -128,7 +129,7 @@ export default function PieterBothPage() {
                 textDecoration: "none",
               }}
             >
-              Book This Adventure
+              Book Your Pieter Both Climb
             </a>
           </div>
         </section>
@@ -161,16 +162,18 @@ export default function PieterBothPage() {
               marginTop: "45px",
             }}
           >
-            A technical climb to an iconic summit
+            Guided Pieter Both Summit Climb
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Pieter Both is one of the most recognisable mountains
-            in Mauritius. This experience is designed for visitors
-            looking for a technical climb to the summit, combining
-            physical effort, careful movement and an appreciation
-            of the island's remarkable mountain environment.
-          </p>
+Pieter Both is one of the most recognisable mountains
+in Mauritius, distinguished by its iconic rock formation
+at the summit. This guided mountain adventure combines
+hiking, technical climbing and spectacular panoramic views.
+The summit route is suited to adventurous visitors with
+a good level of physical fitness who are looking for
+a challenge beyond ordinary hiking.
+</p>
 
           <h2
             style={{
