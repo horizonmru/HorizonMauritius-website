@@ -8,10 +8,10 @@ import pitonImage from "../../assets/piton-petite-riviere-noire-summit.webp";
 export default function PitonPetiteRiviereNoirePage() {
   useEffect(() => {
     document.title =
-     "Piton de la Petite Riviere Noire Trekking Mauritius | HorizonMRU";
+"Black River Peak Hiking Mauritius | HorizonMRU";
 
-    const description =
-      "Explore the highest mountain in Mauritius with HorizonMRU. Enjoy a guided trek to Piton de la Petite Riviere Noire at 828 metres, with a 2-hour duration.";
+   const description =
+  "Hike Black River Peak (Piton de la Petite Rivière Noire), the highest mountain in Mauritius at 828 metres, on a guided 2-hour adventure with HorizonMRU.";
 
     let meta = document.querySelector('meta[name="description"]');
 
@@ -77,9 +77,9 @@ export default function PitonPetiteRiviereNoirePage() {
                 margin: "20px 0",
               }}
             >
-              Piton de la Petite
-              <br />
-              Rivière Noire
+              Piton de la Petite Rivière Noire
+<br />
+Black River Peak Hiking
             </h1>
 
             <p
@@ -89,10 +89,12 @@ export default function PitonPetiteRiviereNoirePage() {
                 lineHeight: 1.8,
               }}
             >
-              Reach the highest point in Mauritius, standing at
-              828 metres above sea level. Discover the island's
-              mountain landscapes and enjoy the rewarding views
-              from this remarkable summit with HorizonMRU.
+          Discover Black River Peak, also known as Piton de la Petite
+Rivière Noire, the highest mountain in Mauritius at 828 metres
+above sea level. Join HorizonMRU for a guided hiking adventure
+through beautiful natural landscapes and enjoy spectacular
+panoramic views from the island's highest summit. This rewarding
+mountain experience takes approximately two hours.
             </p>
 
             <div
@@ -134,7 +136,7 @@ export default function PitonPetiteRiviereNoirePage() {
                 borderRadius: "5px",
               }}
             >
-              Book This Adventure
+              Book Your Black River Peak Hike
             </a>
           </div>
         </section>
@@ -165,15 +167,16 @@ export default function PitonPetiteRiviereNoirePage() {
               marginTop: "45px",
             }}
           >
-            Discover the highest peak in Mauritius
+          Discover Black River Peak, the Highest Mountain in Mauritius
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Rising to 828 metres, Piton de la Petite Rivière Noire
-            is the highest mountain peak in Mauritius. This guided
-            trek offers an opportunity to explore the island's
-            natural mountain environment and appreciate its
-            impressive landscapes from a different perspective.
+           Rising to 828 metres, Black River Peak, also known as
+Piton de la Petite Rivière Noire, is the highest mountain
+in Mauritius. This guided hike offers an opportunity to
+explore the island's natural mountain environment and
+discover its impressive landscapes from a different
+perspective with a local guide.
           </p>
 
           <h2
@@ -183,7 +186,7 @@ export default function PitonPetiteRiviereNoirePage() {
               marginTop: "40px",
             }}
           >
-            The trekking experience
+            Your Guided Black River Peak Hiking Experience
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
