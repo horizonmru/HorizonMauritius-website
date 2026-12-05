@@ -47,7 +47,7 @@ const tours = [
     difficulty: "Easy–Moderate",
     difficultyColor: "#65C5DE",
     startingPoint: "Henrietta",
-    duration: "Half-day 3–4h · Full-day 5–6h",
+    duration: "Half Loop ~3h · Full Loop 3–4h",
     provided: ["Expert Guide", "Safety Equipment", "Jungle Trail Navigation"],
     rating: 4.9,
     reviews: 134,
@@ -416,10 +416,10 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
               HIKING PRICES
             </div>
             <div style={{ color: "#F5F3EB", fontSize: "0.82rem", marginBottom: "5px" }}>
-              Half-day: <strong>MUR 1,500 / EUR 35</strong>
+            Half Loop: <strong>MUR 1,800 / EUR 35</strong>
             </div>
             <div style={{ color: "#F5F3EB", fontSize: "0.82rem" }}>
-              Full-day: <strong>MUR 3,000 / EUR 50</strong>
+             Full Loop: <strong>MUR 3,000 / EUR 60</strong>
             </div>
           </div>
         )}

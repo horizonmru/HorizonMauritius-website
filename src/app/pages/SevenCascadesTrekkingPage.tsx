@@ -10,8 +10,8 @@ export default function SevenCascadesTrekkingPage() {
     document.title =
       "Tamarind Falls Hiking Mauritius | 7 Cascades | HorizonMRU";
 
-    const description =
- "Explore Tamarind Falls (7 Cascades) in Mauritius with local guides. Choose a 3-hour Half Loop hike or a full-day waterfall trekking adventure with HorizonMRU.";
+ const description =
+  "Explore Tamarind Falls (7 Cascades) in Mauritius with local guides. Choose a 3-hour Half Loop hike or a 3-4-hour Full Loop waterfall trekking adventure with HorizonMRU.";
 
     let meta = document.querySelector('meta[name="description"]');
 
@@ -43,7 +43,7 @@ export default function SevenCascadesTrekkingPage() {
     "Hello HorizonMRU, I would like to book the 7 Cascades Half Loop Trekking experience.";
 
   const fullTrekMessage =
-    "Hello HorizonMRU, I would like to book the Full 7 Cascades Trekking experience.";
+    "Hello HorizonMRU, I would like to book the 7 Cascades Full Loop Trekking experience.";
 
   return (
     <div
@@ -118,7 +118,7 @@ with a local guide.
 
               <div>
                 <strong style={{ color: "#E58A32" }}>EXPERIENCES</strong>
-                <p>Half Loop / Full Trek</p>
+                <p>Half Loop / Full Loop</p>
               </div>
 
               <div>
@@ -224,7 +224,7 @@ with a local guide.
                   letterSpacing: "2px",
                 }}
               >
-                HALF-DAY EXPERIENCE
+                HALF LOOP EXPERIENCE
               </p>
 
               <h3
@@ -254,10 +254,10 @@ with a local guide.
                   marginBottom: "4px",
                 }}
               >
-                MUR 2,300
+                MUR 1,800
               </p>
 
-              <p style={{ marginTop: 0 }}>EUR 42 per person</p>
+              <p style={{ marginTop: 0 }}>EUR 35 per person</p>
 
               <a
                 href={`https://wa.me/23057041742?text=${encodeURIComponent(halfLoopMessage)}`}
@@ -293,7 +293,7 @@ with a local guide.
                   letterSpacing: "2px",
                 }}
               >
-                FULL-DAY EXPERIENCE
+                FULL LOOP EXPERIENCE
               </p>
 
               <h3
@@ -303,7 +303,7 @@ with a local guide.
                   margin: "12px 0",
                 }}
               >
-                Full 7 Cascades Trekking
+                Full Loop Trekking
               </h3>
 
               <p style={{ lineHeight: 1.8 }}>
@@ -313,7 +313,7 @@ with a local guide.
                 of the Tamarin Falls area.
               </p>
 
-              <p><strong>Duration:</strong> Around 5–6 hours</p>
+              <p><strong>Duration:</strong> Around 3–4 hours</p>
 
               <p
                 style={{
@@ -323,10 +323,10 @@ with a local guide.
                   marginBottom: "4px",
                 }}
               >
-                MUR 3,500
+                MUR 3,000
               </p>
 
-              <p style={{ marginTop: 0 }}>EUR 75 per person</p>
+              <p style={{ marginTop: 0 }}>EUR 60 per person</p>
 
               <a
                 href={`https://wa.me/23057041742?text=${encodeURIComponent(fullTrekMessage)}`}
@@ -343,7 +343,7 @@ with a local guide.
                   borderRadius: "5px",
                 }}
               >
-                Book Full Trek
+                Book Full Loop
               </a>
             </div>
           </div>
