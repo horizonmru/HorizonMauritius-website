@@ -30,10 +30,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/" />
   </url>
 
-  <!-- Pieter Both Trekking -->
+  
+  <!-- Pieter Both Summit Climb - English -->
   <url>
     <loc>https://www.horizonmru.com/pieter-both-trekking</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/pieter-both-trekking" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/ascension-pieter-both" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/pieter-both-besteigung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/pieter-both-trekking" />
   </url>
+
+  <!-- Pieter Both Summit Climb - French -->
+  <url>
+    <loc>https://www.horizonmru.com/fr/ascension-pieter-both</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/pieter-both-trekking" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/ascension-pieter-both" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/pieter-both-besteigung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/pieter-both-trekking" />
+  </url>
+
+  <!-- Pieter Both Summit Climb - German -->
+  <url>
+    <loc>https://www.horizonmru.com/de/pieter-both-besteigung</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/pieter-both-trekking" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/ascension-pieter-both" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/pieter-both-besteigung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/pieter-both-trekking" />
+  </url>
+
 
   <!-- 7 Cascades Trekking - English -->
   <url>

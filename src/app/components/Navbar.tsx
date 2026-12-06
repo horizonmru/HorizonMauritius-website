@@ -33,7 +33,7 @@ export function Navbar() {
   ];
 
   const tourLinks = [
-    { label: activities.pieterBoth, href: "/pieter-both-trekking" },
+   { label: activities.pieterBoth, href: localizedRoutes.pieterBoth[language] },
     { label: activities.sevenCascadesTrekking, href: localizedRoutes.sevenCascadesTrekking[language] },
  { label: activities.sevenCascadesCanyoning, href: localizedRoutes.sevenCascadesCanyoning[language] },
     { label: activities.fiveHundredFeetTrekking, href: "/500-feet-waterfall-trekking" },

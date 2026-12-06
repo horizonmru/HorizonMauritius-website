@@ -1,16 +1,23 @@
 
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
+import { getLanguage } from "../i18n/getLanguage";
+import { localizedRoutes } from "../i18n/routes";
+import { pieterBothTranslations } from "../i18n/pieterBoth";
 import pieterBothVideo from "../../assets/pieter-both-peak-720p-enhanced.mp4";
 
 export default function PieterBothPage() {
+  const { pathname } = useLocation();
+  const language = getLanguage(pathname);
+  const t = pieterBothTranslations[language];
+  const homePath = localizedRoutes.home[language];
+
+  const bookingUrl = `https://wa.me/23057041742?text=${encodeURIComponent(t.bookingMessage)}`;
+
   useEffect(() => {
-    document.title =
-"Pieter Both Hiking Mauritius | Summit Climb | HorizonMRU";
-    const description =
-    "Experience guided Pieter Both hiking and technical summit climbing in Mauritius. Join HorizonMRU for a 3 to 4-hour mountain adventure with safety equipment.";
+    document.title = t.seoTitle;
 
     let meta = document.querySelector('meta[name="description"]');
 
@@ -20,7 +27,7 @@ export default function PieterBothPage() {
       document.head.appendChild(meta);
     }
 
-    meta.setAttribute("content", description);
+    meta.setAttribute("content", t.seoDescription);
 
     let canonical = document.querySelector(
       'link[rel="canonical"]'
@@ -34,9 +41,9 @@ export default function PieterBothPage() {
 
     canonical.setAttribute(
       "href",
-      "https://www.horizonmru.com/pieter-both-trekking"
+      `https://www.horizonmru.com${localizedRoutes.pieterBoth[language]}`
     );
-  }, []);
+  }, [language, t]);
 
   return (
     <div
@@ -65,7 +72,7 @@ export default function PieterBothPage() {
                 fontWeight: 600,
               }}
             >
-              HORIZONMRU · MAURITIUS
+              {t.eyebrow}
             </p>
 
             <h1
@@ -76,9 +83,9 @@ export default function PieterBothPage() {
                 margin: "20px 0",
               }}
             >
-              Pieter Both Mountain
+              {t.headingFirst}
               <br />
-              Technical Summit Climb
+              {t.headingSecond}
             </h1>
 
             <p
@@ -88,12 +95,7 @@ export default function PieterBothPage() {
                 lineHeight: 1.8,
               }}
             >
-             Discover Pieter Both, one of the most iconic mountains
-in Mauritius, through a guided hiking and technical
-summit climbing adventure. Experience spectacular
-mountain views, challenging rocky terrain and the
-satisfaction of reaching the summit with HorizonMRU
-on a 3 to 4-hour guided adventure.
+              {t.introduction}
             </p>
 
             <div
@@ -105,18 +107,22 @@ on a 3 to 4-hour guided adventure.
               }}
             >
               <div>
-                <strong style={{ color: "#E58A32" }}>DURATION</strong>
-                <p>3–4 hours</p>
+                <strong style={{ color: "#E58A32" }}>
+                  {t.durationLabel}
+                </strong>
+                <p>{t.duration}</p>
               </div>
 
               <div>
-                <strong style={{ color: "#E58A32" }}>DIFFICULTY</strong>
-                <p>7/10 · Technical</p>
+                <strong style={{ color: "#E58A32" }}>
+                  {t.difficultyLabel}
+                </strong>
+                <p>{t.difficulty}</p>
               </div>
             </div>
 
             <a
-              href="https://wa.me/23057041742"
+              href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -129,7 +135,7 @@ on a 3 to 4-hour guided adventure.
                 textDecoration: "none",
               }}
             >
-              Book Your Pieter Both Climb
+              {t.bookMain}
             </a>
           </div>
         </section>
@@ -142,18 +148,20 @@ on a 3 to 4-hour guided adventure.
           }}
         >
           <video
-  src={pieterBothVideo}
-  controls
-  playsInline
-  preload="metadata"
-  style={{
-    width: "100%",
-    maxHeight: "550px",
-    objectFit: "cover",
-    display: "block",
-    borderRadius: "8px",
-  }}
-/>
+            src={pieterBothVideo}
+            controls
+            playsInline
+            preload="metadata"
+            style={{
+              width: "100%",
+              maxHeight: "550px",
+              objectFit: "cover",
+              display: "block",
+              borderRadius: "8px",
+            }}
+          >
+            {t.videoFallback}
+          </video>
 
           <h2
             style={{
@@ -162,34 +170,11 @@ on a 3 to 4-hour guided adventure.
               marginTop: "45px",
             }}
           >
-            Guided Pieter Both Summit Climb
+            {t.discoverHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-Pieter Both is one of the most recognisable mountains
-in Mauritius, distinguished by its iconic rock formation
-at the summit. This guided mountain adventure combines
-hiking, technical climbing and spectacular panoramic views.
-The summit route is suited to adventurous visitors with
-a good level of physical fitness who are looking for
-a challenge beyond ordinary hiking.
-</p>
-
-          <h2
-            style={{
-              fontFamily: "'Oswald', sans-serif",
-              fontSize: "2rem",
-              marginTop: "40px",
-            }}
-          >
-            Safety and equipment
-          </h2>
-
-          <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Safety and awareness are essential throughout the
-            experience. UIAA-certified safety equipment, including
-            a harness and helmet, is provided, together with
-            technical support during the climb.
+            {t.discoverDescription}
           </p>
 
           <h2
@@ -199,14 +184,25 @@ a challenge beyond ordinary hiking.
               marginTop: "40px",
             }}
           >
-            Discover Mauritius with HorizonMRU
+            {t.safetyHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Our approach is centred on discovering nature,
-            respecting the environment and creating positive
-            experiences. We aim to help visitors appreciate
-            Mauritius from a new perspective.
+            {t.safetyDescription}
+          </p>
+
+          <h2
+            style={{
+              fontFamily: "'Oswald', sans-serif",
+              fontSize: "2rem",
+              marginTop: "40px",
+            }}
+          >
+            {t.finalHeading}
+          </h2>
+
+          <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
+            {t.finalDescription}
           </p>
 
           {/* PRICING SECTION */}
@@ -227,7 +223,7 @@ a challenge beyond ordinary hiking.
                 fontWeight: 700,
               }}
             >
-              HORIZONMRU · PRICING
+              {t.pricingEyebrow}
             </p>
 
             <h2
@@ -237,11 +233,11 @@ a challenge beyond ordinary hiking.
                 margin: "10px 0 25px",
               }}
             >
-              Pieter Both Summit Climb
+              {t.pricingHeading}
             </h2>
 
             <p style={{ fontSize: "1rem", marginBottom: "8px" }}>
-              Price per person
+              {t.pricingDescription}
             </p>
 
             <p
@@ -252,15 +248,15 @@ a challenge beyond ordinary hiking.
                 margin: "8px 0",
               }}
             >
-              MUR 4,000
+              {t.priceMur}
             </p>
 
             <p style={{ fontSize: "1.3rem", marginTop: "0" }}>
-              EUR 80
+              {t.priceEur}
             </p>
 
             <a
-              href="https://wa.me/23057041742?text=Hello%20HorizonMRU%2C%20I%20would%20like%20to%20book%20the%20Pieter%20Both%20Summit%20Climb."
+              href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -274,12 +270,12 @@ a challenge beyond ordinary hiking.
                 borderRadius: "5px",
               }}
             >
-              Book on WhatsApp
+              {t.bookWhatsApp}
             </a>
           </section>
 
           <Link
-            to="/"
+            to={homePath}
             style={{
               display: "inline-block",
               marginTop: "30px",
@@ -287,7 +283,7 @@ a challenge beyond ordinary hiking.
               fontWeight: 700,
             }}
           >
-            ← Back to HorizonMRU
+            ← {t.backHome}
           </Link>
         </section>
       </main>

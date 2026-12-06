@@ -19,4 +19,9 @@ export const localizedRoutes = {
     fr: "/fr/canyoning-7-cascades",
     de: "/de/7-wasserfaelle-canyoning",
   },
+  pieterBoth: {
+    en: "/pieter-both-trekking",
+    fr: "/fr/ascension-pieter-both",
+    de: "/de/pieter-both-besteigung",
+  },
 } as const;

@@ -351,7 +351,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
   
 <Link
   to={({
-    1: "/pieter-both-trekking",
+   1: localizedRoutes.pieterBoth[language],
     7: localizedRoutes.sevenCascadesTrekking[language],
     8: localizedRoutes.sevenCascadesCanyoning[language],
     6: "/500-feet-waterfall-trekking",
