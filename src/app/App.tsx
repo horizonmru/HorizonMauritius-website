@@ -1,3 +1,7 @@
+﻿import { getLanguage } from "./i18n/getLanguage";
+import { localizedRoutes } from "./i18n/routes";
+import { homeSeoTranslations } from "./i18n/homeSeo";
+
 
 import { useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
@@ -22,12 +26,13 @@ import CorpsDeGardeSunsetPage from "./pages/CorpsDeGardeSunsetPage";
 import LeMorneMountainPage from "./pages/LeMorneMountainPage";
 
 function HomePage() {
+  const location = useLocation();
+  const language = getLanguage(location.pathname);
+  const seo = homeSeoTranslations[language];
   useEffect(() => {
-    document.title =
-      "Mauritius Hiking, Trekking & Canyoning | HorizonMRU";
+    document.title = seo.title;
 
-    const description =
-      "Explore Mauritius with local guides. Discover mountain hiking, Le Morne, Tamarind Falls (7 Cascades), waterfall trekking and exciting canyoning adventures.";
+    const description = seo.description;
 
     let meta = document.querySelector(
       'meta[name="description"]'
@@ -51,8 +56,8 @@ function HomePage() {
       document.head.appendChild(canonical);
     }
 
-    canonical.href = "https://www.horizonmru.com/";
-  }, []);
+    canonical.href = "https://www.horizonmru.com" + localizedRoutes.home[language];
+  }, [language, seo]);
 
   return (
     <div
@@ -79,15 +84,80 @@ function HomePage() {
 
 export default function App() {
   const location = useLocation();
+  // Global multilingual SEO - hreflang
+  useEffect(() => {
+    const baseUrl = "https://www.horizonmru.com";
+
+    const multilingualPages = [
+      localizedRoutes.home,
+      localizedRoutes.leMorne,
+      localizedRoutes.sevenCascadesTrekking,
+    ];
+
+    const normalizePath = (path: string) =>
+      path.replace(/\/+$/, "") || "/";
+
+    const currentPath = normalizePath(location.pathname);
+
+    const currentPage = multilingualPages.find((page) =>
+      Object.values(page).some(
+        (path) => normalizePath(path) === currentPath
+      )
+    );
+
+    document.head
+      .querySelectorAll('link[rel="alternate"][hreflang]')
+      .forEach((link) => link.remove());
+
+    if (!currentPage) return;
+
+    const languages = ["en", "fr", "de", "x-default"] as const;
+
+    languages.forEach((language) => {
+      const link = document.createElement("link");
+
+      link.rel = "alternate";
+      link.hreflang = language;
+      link.href =
+        baseUrl +
+        currentPage[language === "x-default" ? "en" : language];
+
+      document.head.appendChild(link);
+    });
+
+    return () => {
+      document.head
+        .querySelectorAll('link[rel="alternate"][hreflang]')
+        .forEach((link) => link.remove());
+    };
+  }, [location.pathname]);
 
 
   useEffect(() => {
+    document.documentElement.lang = getLanguage(location.pathname);
+    if (location.hash) {
+      const frame = window.requestAnimationFrame(() => {
+        const id = location.hash.slice(1);
+        const section = document.getElementById(id);
+
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth" });
+        } else {
+          window.scrollTo(0, 0);
+        }
+      });
+
+      return () => window.cancelAnimationFrame(frame);
+    }
+
     window.scrollTo(0, 0);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />
+      <Route path={localizedRoutes.home.en} element={<HomePage />} />
+      <Route path={localizedRoutes.home.fr} element={<HomePage />} />
+      <Route path={localizedRoutes.home.de} element={<HomePage />} />
       <Route
         path="/pieter-both-trekking"
         element={<PieterBothPage />}
@@ -108,19 +178,22 @@ export default function App() {
   path="/piton-de-la-petite-riviere-noire"
   element={<PitonPetiteRiviereNoirePage />}
 />
-<Route
-  path="/7-cascades-trekking"
-  element={<SevenCascadesTrekkingPage />}
-/>
+<Route path={localizedRoutes.sevenCascadesTrekking.en} element={<SevenCascadesTrekkingPage />} />
+<Route path={localizedRoutes.sevenCascadesTrekking.fr} element={<SevenCascadesTrekkingPage />} />
+<Route path={localizedRoutes.sevenCascadesTrekking.de} element={<SevenCascadesTrekkingPage />} />
 <Route
   path="/corps-de-garde-sunset-trekking"
   element={<CorpsDeGardeSunsetPage />}
 />
-<Route
-  path="/le-morne-mountain-trekking"
-  element={<LeMorneMountainPage />}
-/>
+<Route path={localizedRoutes.leMorne.en} element={<LeMorneMountainPage />} />
+<Route path={localizedRoutes.leMorne.fr} element={<LeMorneMountainPage />} />
+<Route path={localizedRoutes.leMorne.de} element={<LeMorneMountainPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
+
+
+
+
+

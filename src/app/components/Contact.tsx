@@ -1,15 +1,22 @@
+﻿import { useLocation } from "react-router-dom";
+import { getLanguage } from "../i18n/getLanguage";
+import { contactTranslations } from "../i18n/contact";
+
 import { LazyVideo } from "./LazyVideo";
 import { Phone, Mail, MapPin } from "lucide-react";
 import finalAdventureVideo from "../../assets/final-adventure-720p.mp4";
 
 export function Contact() {
+  const location = useLocation();
+  const language = getLanguage(location.pathname);
+  const t = contactTranslations[language];
   return (
     <section id="contact" style={{ background: "#F5F3EB", padding: "0" }}>
       {/* CTA Banner */}
       <div style={{ position: "relative", overflow: "hidden" }}>
         <LazyVideo
           src={finalAdventureVideo}
-          aria-label="HorizonMRU outdoor adventure in Mauritius"
+          aria-label={t.videoAriaLabel}
           style={{
             position: "absolute",
             inset: 0,
@@ -52,7 +59,7 @@ export function Contact() {
                 marginBottom: "1rem",
               }}
             >
-              Ready to Go?
+              {t.eyebrow}
             </div>
             <h2
               style={{
@@ -65,9 +72,9 @@ export function Contact() {
                 marginBottom: "1.5rem",
               }}
             >
-              YOUR NEXT<br />
-              <span style={{ color: "#E58A32" }}>EXPEDITION</span><br />
-              STARTS HERE
+              {t.headingFirst}<br />
+              <span style={{ color: "#E58A32" }}>{t.headingSecond}</span><br />
+              {t.headingThird}
             </h2>
             <p
               style={{
@@ -78,8 +85,7 @@ export function Contact() {
                 lineHeight: "1.75",
               }}
             >
-              Contact us directly by WhatsApp or email to start planning your
-              next Mauritius adventure.
+              {t.description}
             </p>
           </div>
         </div>
@@ -105,7 +111,7 @@ export function Contact() {
               letterSpacing: "0.02em",
             }}
           >
-            Get in Touch
+            {t.contactHeading}
           </h3>
           <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
             {[
@@ -139,11 +145,11 @@ export function Contact() {
                       marginBottom: "2px",
                     }}
                   >
-                    {label}
+                    {label === "WhatsApp" ? t.whatsapp : label === "Email" ? t.email : t.baseCamp}
                   </div>
                   {label === "WhatsApp" ? (
                     <a
-                      href="https://wa.me/+23057041742"
+                      href="https://wa.me/23057041742"
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{
@@ -176,3 +182,5 @@ export function Contact() {
     </section>
   );
 }
+
+

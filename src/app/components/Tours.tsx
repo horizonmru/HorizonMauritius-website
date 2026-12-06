@@ -1,6 +1,10 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { LazyVideo } from "./LazyVideo";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { getLanguage } from "../i18n/getLanguage";
+import { localizedRoutes } from "../i18n/routes";
+import { toursTranslations } from "../i18n/tours";
+import { tourDetails } from "../i18n/tourDetails";
 import { Clock, Mountain, ArrowRight, Star, MapPin, ShieldCheck } from "lucide-react";
 import fiveHundredFeetWaterfall from "../../assets/500-feet-waterfall-final.webp";
 import canyonSevenCascadesVideo from "../../assets/canyon-seven-cascades-720p-enhanced.mp4";
@@ -88,7 +92,7 @@ const tours = [
     difficultyColor: "#65C5DE",
     startingPoint: "Guide-led Access",
     duration: "Half-day",
-price: "MUR 2,500 / EUR 50",
+    price: "MUR 2,500 / EUR 50",
     provided: ["Expert Guide", "Trail Navigation", "Safety Support"],
     rating: 4.9,
     reviews: 78,
@@ -129,7 +133,7 @@ price: "MUR 2,500 / EUR 50",
     difficultyColor: "#65C5DE",
     startingPoint: "Parking Area Available",
     duration: "~2 hours",
-price: "MUR 2,000 / EUR 42",
+    price: "MUR 2,000 / EUR 42",
     provided: ["Expert Guide", "Safety Gear", "Parking Access"],
     rating: 4.8,
     reviews: 93,
@@ -150,7 +154,7 @@ price: "MUR 2,000 / EUR 42",
     difficultyColor: "#65C5DE",
    startingPoint: "Corps de Garde",
 duration: "Timed to sunset",
-price: "MUR 1,500 / EUR 32",
+    price: "MUR 1,500 / EUR 32",
 provided: ["Guide Support", "Safety Equipment"],
     rating: 5.0,
     reviews: 112,
@@ -185,8 +189,19 @@ const categories: Category[] = ["All", "Trekking", "Canyoneering", "Waterfalls"]
 function TourCard({ tour }: { tour: typeof tours[0] }) {
   const [hovered, setHovered] = useState(false);
 
+  const location = useLocation();
+  const language = getLanguage(location.pathname);
+  const t = toursTranslations[language];
+
+  const details =
+    language === "en"
+      ? tour
+      : tourDetails[language][
+          tour.id as keyof typeof tourDetails.fr
+        ] ?? tour;
+
   const scrollToContact = () => {
-  const message = `Hello HorizonMRU, I am interested in booking: ${tour.title}. Please provide me with more information.`;
+  const message = t.bookingMessage(details.title);
 
   const whatsappUrl = `https://wa.me/23057041742?text=${encodeURIComponent(message)}`;
 
@@ -225,7 +240,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
             padding: "4px 10px",
           }}
         >
-          ★ Featured
+          ★ {t.featured}
         </div>
       )}
 
@@ -234,7 +249,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
         {(tour.id === 1 || tour.id === 8 || tour.id === 9) ? (
           <LazyVideo
             src={tour.img}
-            aria-label={tour.imgAlt}
+            aria-label={details.imgAlt}
             style={{
               width: "100%",
               height: "100%",
@@ -246,7 +261,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
                ) : (
           <img
             src={tour.img}
-            alt={tour.imgAlt}
+            alt={details.imgAlt}
             loading="lazy"
             decoding="async"
             style={{
@@ -284,7 +299,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
             padding: "4px 10px",
           }}
         >
-          {tour.tag}
+         {t.tags[tour.tag as keyof typeof t.tags]}
         </div>
         {/* Height badge */}
         <div
@@ -300,7 +315,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
             textShadow: "0 2px 8px rgba(0,0,0,0.5)",
           }}
         >
-          {tour.height}
+          {details.height}
         </div>
       </div>
 
@@ -334,54 +349,24 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
             }}
           >
   
-{tour.id === 9 ? (
-  <Link
-    to="/500-feet-waterfall-canyoning"
-    style={{ color: "inherit", textDecoration: "none" }}
-  >
-    {tour.title}
-  </Link>
-) : tour.id === 6 ? (
-  <Link
-    to="/500-feet-waterfall-trekking"
-    style={{ color: "inherit", textDecoration: "none" }}
-  >
-    {tour.title}
-  </Link>
-) : tour.id === 5 ? (
-  <Link
-    to="/piton-de-la-petite-riviere-noire"
-    style={{ color: "inherit", textDecoration: "none" }}
-  >
-    {tour.title}
-  </Link>
-) : tour.id === 3 ? (
-  <Link
-    to="/corps-de-garde-sunset-trekking"
-    style={{ color: "inherit", textDecoration: "none" }}
-  >
-    {tour.title}
-  </Link>
-) : tour.id === 4 ? (
-  <Link
-    to="/le-morne-mountain-trekking"
-    style={{ color: "inherit", textDecoration: "none" }}
-  >
-    {tour.title}
-  </Link>
-) : tour.id === 7 ? (
-  <Link
-    to="/7-cascades-trekking"
-    style={{ color: "inherit", textDecoration: "none" }}
-  >
-    {tour.title}
-  </Link>
-) : (
-  tour.title
-)}
+<Link
+  to={({
+    1: "/pieter-both-trekking",
+    7: localizedRoutes.sevenCascadesTrekking[language],
+    8: "/7-cascades-canyoning",
+    6: "/500-feet-waterfall-trekking",
+    9: "/500-feet-waterfall-canyoning",
+    5: "/piton-de-la-petite-riviere-noire",
+    3: "/corps-de-garde-sunset-trekking",
+    4: localizedRoutes.leMorne[language],
+  } as Record<number, string>)[tour.id] ?? "/#tours"}
+  style={{ color: "inherit", textDecoration: "none" }}
+>
+  {details.title}
+</Link>
   </h3>
           <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.78rem", color: "#B0BEC5" }}>
-            {tour.subtitle}
+            {details.subtitle}
           </div>
         </div>
 
@@ -395,14 +380,14 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
             lineHeight: "1.75",
           }}
         >
-          {tour.description}
+          {details.description}
         </p>
 
         {/* Adventure Pricing */}
         {tour.id === 1 && (
           <div style={{ background: "rgba(229,138,50,0.10)", padding: "12px", borderRadius: "8px" }}>
             <div style={{ fontSize: "0.68rem", color: "#FFB366", fontWeight: 600, marginBottom: "5px" }}>
-              PRICE
+              {t.price}
             </div>
             <div style={{ color: "#F5F3EB", fontWeight: 600, fontSize: "0.95rem" }}>
               MUR 4,000 / EUR 80
@@ -413,13 +398,13 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
         {tour.id === 7 && (
           <div style={{ background: "rgba(229,138,50,0.10)", padding: "12px", borderRadius: "8px" }}>
             <div style={{ fontSize: "0.68rem", color: "#FFB366", fontWeight: 600, marginBottom: "7px" }}>
-              HIKING PRICES
+              {t.hikingPrices}
             </div>
             <div style={{ color: "#F5F3EB", fontSize: "0.82rem", marginBottom: "5px" }}>
-            Half Loop: <strong>MUR 1,800 / EUR 35</strong>
+            {t.halfLoop}: <strong>MUR 1,800 / EUR 35</strong>
             </div>
             <div style={{ color: "#F5F3EB", fontSize: "0.82rem" }}>
-             Full Loop: <strong>MUR 3,000 / EUR 60</strong>
+             {t.fullLoop}: <strong>MUR 3,000 / EUR 60</strong>
             </div>
           </div>
         )}
@@ -427,7 +412,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
         {tour.id === 8 && (
           <div style={{ background: "rgba(229,138,50,0.10)", padding: "12px", borderRadius: "8px" }}>
             <div style={{ fontSize: "0.68rem", color: "#FFB366", fontWeight: 600, marginBottom: "5px" }}>
-              CANYONING PRICE
+              {t.canyoningPrice}
             </div>
             <div style={{ color: "#F5F3EB", fontWeight: 600, fontSize: "0.95rem" }}>
               MUR 4,000 / EUR 85
@@ -437,7 +422,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
     {tour.id === 9 && (
           <div style={{ background: "rgba(229,138,50,0.10)", padding: "12px", borderRadius: "8px" }}>
             <div style={{ fontSize: "0.68rem", color: "#FFB366", fontWeight: 600, marginBottom: "5px" }}>
-              CANYONING PRICE
+              {t.canyoningPrice}
             </div>
             <div style={{ color: "#F5F3EB", fontWeight: 600, fontSize: "0.95rem" }}>
               MUR 6,500 / EUR 140
@@ -460,7 +445,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
   marginBottom: "7px",
 }}
             >
-              LE MORNE TREKKING PRICES
+              {t.leMornePrices}
             </div>
 
             <div
@@ -470,7 +455,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
                 marginBottom: "5px",
               }}
             >
-              Standard: <strong>MUR 2,500 / EUR 55</strong>
+              {t.standard}: <strong>MUR 2,500 / EUR 55</strong>
             </div>
 
             <div
@@ -480,7 +465,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
                 marginBottom: "5px",
               }}
             >
-              Sunrise: <strong>MUR 3,800 / EUR 75</strong>
+              {t.sunrise}: <strong>MUR 3,800 / EUR 75</strong>
             </div>
 
             <div
@@ -489,7 +474,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
                 fontSize: "0.82rem",
               }}
             >
-              Sunset: <strong>MUR 3,800 / EUR 75</strong>
+              {t.sunset}: <strong>MUR 3,800 / EUR 75</strong>
             </div>
 
             <div
@@ -499,12 +484,12 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
                 marginTop: "6px",
               }}
             >
-              Per person
+              {t.perPerson}
             </div>
           </div>
        
         )}
-{tour.price && (
+        {tour.price && (
   <div style={{
     background: "rgba(229,138,50,0.10)",
     padding: "12px",
@@ -516,7 +501,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
       fontWeight: 600,
       marginBottom: "5px",
     }}>
-      TREKKING PRICE
+      {t.trekkingPrice}
     </div>
     <div style={{
       color: "#F5F3EB",
@@ -532,27 +517,27 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
           <div style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
             <Clock className="w-3.5 h-3.5 mt-0.5" style={{ color: "#E58A32", flexShrink: 0 }} />
             <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.78rem", color: "#B0BEC5" }}>
-              {tour.duration}
+              {details.duration}
             </span>
           </div>
           
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <MapPin className="w-3.5 h-3.5" style={{ color: "#E58A32", flexShrink: 0 }} />
             <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.78rem", color: "#B0BEC5" }}>
-              {tour.startingPoint}
+              {details.startingPoint}
             </span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <ShieldCheck className="w-3.5 h-3.5" style={{ color: tour.difficultyColor, flexShrink: 0 }} />
             <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.78rem", color: tour.difficultyColor, fontWeight: 500 }}>
-              {tour.difficulty}
+              {details.difficulty}
             </span>
           </div>
         </div>
 
         {/* What's provided */}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
-          {tour.provided.map((item) => (
+          {details.provided.map((item) => (
             <span
               key={item}
               style={{
@@ -594,7 +579,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
             justifyContent: "center",
           }}
         >
-          Book This Adventure
+          {t.bookAdventure}
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
@@ -605,6 +590,9 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
 export function Tours() {
   const [activeCategory, setActiveCategory] = useState<Category>("All");
 
+  const location = useLocation();
+  const language = getLanguage(location.pathname);
+  const t = toursTranslations[language];
   const filtered = activeCategory === "All" ? tours : tours.filter((t) => t.category === activeCategory);
 
   return (
@@ -630,7 +618,7 @@ export function Tours() {
               marginBottom: "1rem",
             }}
           >
-            Mauritius Adventures
+            {t.eyebrow}
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "2rem" }}>
             <h2
@@ -643,8 +631,10 @@ export function Tours() {
                 color: "#174B35",
               }}
             >
-              CHOOSE YOUR<br />
-<span style={{ color: "#A95110" }}>ADVENTURE</span>
+{t.headingFirst}<br />
+<span style={{ color: "#A95110" }}>
+  {t.headingSecond}
+</span>
             </h2>
 
             {/* Filter tabs */}
@@ -667,7 +657,7 @@ export function Tours() {
                     transition: "all 0.2s",
                   }}
                 >
-                  {cat}
+                  {t.categories[cat]}
                   <span
                     style={{
                       marginLeft: "6px",
@@ -699,3 +689,5 @@ export function Tours() {
     </section>
   );
 }
+
+

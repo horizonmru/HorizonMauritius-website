@@ -1,3 +1,7 @@
+﻿import { useLocation } from "react-router-dom";
+import { getLanguage } from "../i18n/getLanguage";
+import { whyUsTranslations } from "../i18n/whyUs";
+
 import { Shield, Map, Leaf, Award, Radio, Heart } from "lucide-react";
 
 const features = [
@@ -34,6 +38,9 @@ const features = [
 ];
 
 export function WhyUs() {
+  const location = useLocation();
+  const language = getLanguage(location.pathname);
+  const t = whyUsTranslations[language];
   return (
     <section
       style={{ background: "#263238", padding: "8rem 6vw", borderTop: "1px solid rgba(245,243,235,0.06)" }}
@@ -51,7 +58,7 @@ export function WhyUs() {
               marginBottom: "1rem",
             }}
           >
-            Why HorizonMRU
+            {t.eyebrow}
           </div>
           <h2
             style={{
@@ -63,8 +70,8 @@ export function WhyUs() {
               color: "#F5F3EB",
             }}
           >
-            WE DON'T CUT<br />
-            <span style={{ color: "#E58A32" }}>CORNERS</span>
+            {t.headingFirst}<br />
+            <span style={{ color: "#E58A32" }}>{t.headingSecond}</span>
           </h2>
         </div>
 
@@ -115,7 +122,7 @@ export function WhyUs() {
                   marginBottom: "0.75rem",
                 }}
               ><f.Icon className="w-5 h-5" style={{ color: i % 2 === 0 ? "#E58A32" : "#65C5DE" }} />
-                {f.title}
+                {t.features[i].title}
               </h3>
               <p
                 style={{
@@ -126,7 +133,7 @@ export function WhyUs() {
                   lineHeight: "1.75",
                 }}
               >
-                {f.desc}
+                {t.features[i].desc}
               </p>
             </div>
           ))}
@@ -143,3 +150,4 @@ export function WhyUs() {
     </section>
   );
 }
+

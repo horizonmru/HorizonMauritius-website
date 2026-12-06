@@ -1,8 +1,20 @@
+﻿import { useLocation } from "react-router-dom";
+import { getLanguage } from "../i18n/getLanguage";
+import { localizedRoutes } from "../i18n/routes";
+import { navigationTranslations } from "../i18n/navigation";
+import { activityTranslations } from "../i18n/activities";
+
 
 import { useState, useEffect } from "react";
 import { Menu, X, Mountain, ChevronDown } from "lucide-react";
+import { LanguageSelector } from "./LanguageSelector";
 
 export function Navbar() {
+  const location = useLocation();
+  const language = getLanguage(location.pathname);
+  const homePath = localizedRoutes.home[language];
+  const t = navigationTranslations[language];
+  const activities = activityTranslations[language];
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [toursOpen, setToursOpen] = useState(false);
@@ -14,21 +26,21 @@ export function Navbar() {
   }, []);
 
   const mainLinks = [
-    { label: "About", href: "/#about" },
-    { label: "Gallery", href: "/#gallery" },
-    { label: "Testimonials", href: "/#testimonials" },
-    { label: "Contact", href: "/#contact" },
+    { label: t.about, href: homePath + "#about" },
+    { label: t.gallery, href: homePath + "#gallery" },
+    { label: t.testimonials, href: homePath + "#testimonials" },
+    { label: t.contact, href: homePath + "#contact" },
   ];
 
   const tourLinks = [
-    { label: "Pieter Both Mountain Trekking", href: "/pieter-both-trekking" },
-    { label: "7 Cascades Trekking", href: "/7-cascades-trekking" },
-    { label: "7 Cascades Canyoning", href: "/7-cascades-canyoning" },
-    { label: "500 Feet Waterfall Trekking", href: "/500-feet-waterfall-trekking" },
-    { label: "500 Feet Waterfall Canyoning", href: "/500-feet-waterfall-canyoning" },
-  { label: "Piton de la Petite Rivière Noire", href: "/piton-de-la-petite-riviere-noire" },
-    { label: "Corps de Garde Sunset", href: "/corps-de-garde-sunset-trekking" },
-    { label: "Le Morne Mountain", href: "/le-morne-mountain-trekking" },
+    { label: activities.pieterBoth, href: "/pieter-both-trekking" },
+    { label: activities.sevenCascadesTrekking, href: localizedRoutes.sevenCascadesTrekking[language] },
+    { label: activities.sevenCascadesCanyoning, href: "/7-cascades-canyoning" },
+    { label: activities.fiveHundredFeetTrekking, href: "/500-feet-waterfall-trekking" },
+    { label: activities.fiveHundredFeetCanyoning, href: "/500-feet-waterfall-canyoning" },
+  { label: activities.piton, href: "/piton-de-la-petite-riviere-noire" },
+    { label: activities.corpsDeGarde, href: "/corps-de-garde-sunset-trekking" },
+    { label: activities.leMorne, href: localizedRoutes.leMorne[language] },
   ];
 
   const linkStyle = {
@@ -60,7 +72,7 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <a
-          href="/"
+          href={homePath}
           onClick={closeMenu}
           className="flex items-center gap-2"
           style={{ textDecoration: "none" }}
@@ -81,8 +93,9 @@ export function Navbar() {
 
         {/* Desktop navigation */}
         <div className="hidden lg:flex items-center gap-5">
-          <a href="/#about" style={linkStyle}>
-            About
+<LanguageSelector />
+          <a href={homePath + "#about"} style={linkStyle}>
+            {t.about}
           </a>
 
           {/* Tours dropdown */}
@@ -105,7 +118,7 @@ export function Navbar() {
                 cursor: "pointer",
               }}
             >
-              Tours
+              {t.tours}
               <ChevronDown
                 size={15}
                 style={{
@@ -136,7 +149,7 @@ export function Navbar() {
                 >
                   {tourLinks.map((tour) => (
                     <a
-                      key={tour.label}
+                      key={tour.href}
                       href={tour.href}
                       onClick={() => setToursOpen(false)}
                       style={{
@@ -166,7 +179,7 @@ export function Navbar() {
           </div>
 
           {mainLinks.slice(1).map((link) => (
-            <a key={link.label} href={link.href} style={linkStyle}>
+            <a key={link.href} href={link.href} style={linkStyle}>
               {link.label}
             </a>
           ))}
@@ -184,14 +197,17 @@ export function Navbar() {
               padding: "10px 18px",
             }}
           >
-            Book Now
+            {t.bookNow}
           </a>
         </div>
 
-        {/* Mobile menu toggle */}
-        <button
-          className="lg:hidden"
-          aria-label="Toggle navigation menu"
+     {/* Mobile language selector and menu toggle */}
+<div className="lg:hidden flex items-center gap-3">
+  <LanguageSelector />
+
+  <button
+    className="lg:hidden"
+          aria-label={t.toggleMenu}
           aria-expanded={menuOpen}
           style={{
             background: "none",
@@ -205,8 +221,9 @@ export function Navbar() {
             <X className="w-6 h-6" />
           ) : (
             <Menu className="w-6 h-6" />
-          )}
+                   )}
         </button>
+      </div>
       </div>
 
       {/* Mobile navigation */}
@@ -224,8 +241,8 @@ export function Navbar() {
             overflowY: "auto",
           }}
         >
-          <a href="/#about" onClick={closeMenu} style={{ ...linkStyle, fontSize: "1rem" }}>
-            About
+          <a href={homePath + "#about"} onClick={closeMenu} style={{ ...linkStyle, fontSize: "1rem" }}>
+            {t.about}
           </a>
 
           {/* Mobile Tours dropdown */}
@@ -246,7 +263,7 @@ export function Navbar() {
                 cursor: "pointer",
               }}
             >
-              Tours
+              {t.tours}
               <ChevronDown
                 size={17}
                 style={{
@@ -269,7 +286,7 @@ export function Navbar() {
               >
                 {tourLinks.map((tour) => (
                   <a
-                    key={tour.label}
+                    key={tour.href}
                     href={tour.href}
                     onClick={closeMenu}
                     style={{
@@ -288,7 +305,7 @@ export function Navbar() {
 
           {mainLinks.slice(1).map((link) => (
             <a
-              key={link.label}
+              key={link.href}
               href={link.href}
               onClick={closeMenu}
               style={{ ...linkStyle, fontSize: "1rem" }}
@@ -313,10 +330,14 @@ export function Navbar() {
               alignSelf: "flex-start",
             }}
           >
-            Book Now
+            {t.bookNow}
           </a>
         </div>
       )}
     </nav>
   );
 }
+
+
+
+

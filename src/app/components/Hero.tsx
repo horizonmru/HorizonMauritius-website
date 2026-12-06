@@ -1,11 +1,17 @@
 import { ChevronDown, Star, Facebook, Users, Instagram, Music2 } from "lucide-react";
 import heroWaterfallAbseiling from "../../assets/hero-waterfall-abseiling.webp";
 import heroWaterfallAvif from "../../assets/hero-waterfall-abseiling-balanced.avif";
+import { useLocation } from "react-router-dom";
+import { getLanguage } from "../i18n/getLanguage";
+import { heroTranslations } from "../i18n/hero";
 
 const GOOGLE_REVIEW_URL =
   "https://www.google.com/search?kgmid=/g/11ymhvx4n4&hl=en-MU&q=Horizonmru&shem=epsd1,rimspwouoe,rimspwouohe&shndl=30&source=sh/x/loc/osrp/m5/4&kgs=560f0570d7f08f42&utm_source=epsd1,rimspwouoe,rimspwouohe,sh/x/loc/osrp/m5/4&sei=wRoEa7qkMqrr7_UPxOaV2Q8#lrd=0xa74c9a080c965d89:0x8106071035122719,1,,,,";
 
 export function Hero() {
+  const location = useLocation();
+  const language = getLanguage(location.pathname);
+  const t = heroTranslations[language];
   const scrollToTours = () => {
     document.getElementById("tours")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -68,7 +74,7 @@ export function Hero() {
             marginBottom: "1.5rem",
           }}
         >
-          OUTDOOR ADVENTURE
+          {t.eyebrow}
         </div>
         <h1
           style={{
@@ -82,8 +88,10 @@ export function Hero() {
             marginBottom: "1.5rem",
           }}
         >
-          BELIEVE AND<br />
-          <span style={{ color: "#E58A32" }}>ACHIEVE</span>
+{t.headingFirst}<br />
+<span style={{ color: "#E58A32" }}>
+  {t.headingSecond}
+</span>
         </h1>
         <p
           style={{
@@ -97,7 +105,7 @@ export function Hero() {
             textAlign: "justify",
           }}
         >
-          Explore the beauty of Mauritius through unforgettable trekking and canyoning adventures. From spectacular summit views and rugged mountain trails to refreshing canyon descents and waterfalls, our guided experiences are perfect for anyone eager to discover the island from a new perspective.
+{t.description}
         </p>
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
           <button
@@ -124,7 +132,7 @@ export function Hero() {
               (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
             }}
           >
-            Explore Tours
+            {t.exploreTours}
           </button>
           <a
             href="https://wa.me/+23057041742"
@@ -154,7 +162,7 @@ export function Hero() {
               (e.currentTarget as HTMLElement).style.borderColor = "rgba(245,243,235,0.5)";
             }}
           >
-            Contact Us
+            {t.contactUs}
           </a>
           <a
             href={GOOGLE_REVIEW_URL}
@@ -177,7 +185,8 @@ export function Hero() {
               textDecoration: "none",
             }}
           >
-            <Star className="w-4 h-4" />
+<Star className="w-4 h-4" />
+{t.review}
                       Review
           </a>
         </div>
@@ -193,22 +202,22 @@ export function Hero() {
             {
               Icon: Facebook,
               url: "https://www.facebook.com/share/18wmSb5cMn/",
-              label: "Follow HorizonMRU on Facebook",
+              label: t.facebook,
             },
             {
               Icon: Users,
               url: "https://www.facebook.com/share/1JDbJCFYdi/",
-              label: "Join the HorizonMRU Facebook group",
+              label: t.facebookGroup,
             },
             {
               Icon: Instagram,
               url: "https://www.instagram.com/horizonmauritius/",
-              label: "Follow HorizonMRU on Instagram",
+              label: t.instagram,
             },
             {
               Icon: Music2,
               url: "https://www.tiktok.com/@horizonmauritius",
-              label: "Follow HorizonMRU on TikTok",
+              label: t.tiktok,
             },
           ].map(({ Icon, url, label }) => (
             <a

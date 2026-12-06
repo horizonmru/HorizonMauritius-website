@@ -1,3 +1,7 @@
+﻿import { useLocation } from "react-router-dom";
+import { getLanguage } from "../i18n/getLanguage";
+import { galleryTranslations } from "../i18n/gallery";
+
 
 import { useEffect, useRef, useState } from "react";
 import galleryWaterfallCamp from "../../assets/gallery-01.webp";
@@ -42,6 +46,9 @@ const photos = [
 ];
 
 export function Gallery() {
+  const location = useLocation();
+  const language = getLanguage(location.pathname);
+  const t = galleryTranslations[language];
   const videoRef = useRef<HTMLVideoElement>(null);
   const [posterReady, setPosterReady] = useState(false);
 
@@ -87,7 +94,7 @@ export function Gallery() {
               marginBottom: "1rem",
             }}
           >
-            From the Field
+            {t.eyebrow}
           </div>
           <h2
             style={{
@@ -99,8 +106,8 @@ export function Gallery() {
               color: "#174B35",
             }}
           >
-            CAPTURED IN<br />
-            <span style={{ color: "#A95110" }}>THE WILD</span>
+            {t.headingFirst}<br />
+            <span style={{ color: "#A95110" }}>{t.headingSecond}</span>
           </h2>
         </div>
 
@@ -126,7 +133,7 @@ export function Gallery() {
                 src={photo.url}
                 loading="lazy"
                 decoding="async"
-                alt={photo.alt}
+                alt={t.photoAlts[i]}
                 style={{
                   width: "100%",
                   height: "100%",
@@ -164,7 +171,7 @@ export function Gallery() {
               marginBottom: "0.75rem",
             }}
           >
-            500 Feet Waterfall Canyoning
+            {t.videoTitle}
           </h3>
 
           <p
@@ -176,10 +183,7 @@ export function Gallery() {
               marginBottom: "1.5rem",
             }}
           >
-            Experience the wild beauty of Mauritius through
-            our 500 Feet Waterfall canyoning adventure.
-            Discover breathtaking scenery, flowing waterfalls
-            and unforgettable moments with HorizonMRU.
+            {t.videoDescription}
           </p>
 
                  <video
@@ -189,7 +193,7 @@ export function Gallery() {
             controls
             playsInline
             preload="none"
-            aria-label="500 Feet Waterfall canyoning adventure in Mauritius with HorizonMRU"
+            aria-label={t.videoAriaLabel}
             style={{
               width: "100%",
               aspectRatio: "16 / 9",
@@ -198,7 +202,7 @@ export function Gallery() {
               background: "#263238",
             }}
           >
-            Your browser does not support video playback.
+            {t.videoFallback}
           </video>
         </div>
       </div>
@@ -218,3 +222,4 @@ export function Gallery() {
     </section>
   );
 }
+

@@ -1,8 +1,15 @@
 
 import aboutWaterfallCanyoning from "../../assets/about-waterfall-canyoning.jpg";
 import aboutWaterfallCanyoningMobile from "../../assets/about-waterfall-canyoning-balanced.webp";
+import { useLocation } from "react-router-dom";
+import { getLanguage } from "../i18n/getLanguage";
+import { aboutTranslations } from "../i18n/about";
 
 export function About() {
+  const location = useLocation();
+  const language = getLanguage(location.pathname);
+  const t = aboutTranslations[language];
+
   return (
     <section
       id="about"
@@ -32,7 +39,7 @@ export function About() {
     src={aboutWaterfallCanyoning}
     loading="lazy"
     decoding="async"
-    alt="Adventurer abseiling down a waterfall in Mauritius"
+    alt={t.imageAlt}
     style={{
       width: "100%",
       height: "600px",
@@ -70,7 +77,7 @@ export function About() {
               marginBottom: "1.2rem",
             }}
           >
-            Who We Are
+           {t.eyebrow}
           </div>
 
           <h2
@@ -85,8 +92,10 @@ export function About() {
               marginBottom: "1.8rem",
             }}
           >
-            BORN FROM THE<br />
-            <span style={{ color: "#A95110" }}>WILD</span>
+{t.headingFirst}<br />
+<span style={{ color: "#A95110" }}>
+  {t.headingSecond}
+</span>
           </h2>
 
           <p
@@ -99,7 +108,7 @@ export function About() {
               marginBottom: "1.5rem",
             }}
           >
-            HORIZONMRU was founded to make the natural wonders of Mauritius accessible to everyone. We believe that even the most challenging peaks and hidden waterfalls can be explored with confidence when supported by experienced guides and a positive mindset.
+           {t.paragraphOne}
           </p>
 
           <p
@@ -112,7 +121,7 @@ export function About() {
               marginBottom: "1.5rem",
             }}
           >
-            Guided by the belief that where there is a will, there is a way, we create safe, inclusive, and environmentally responsible adventures that inspire people to discover new horizons, build confidence, and develop a deeper connection with nature.
+          {t.paragraphTwo}
           </p>
 
           <p
@@ -125,7 +134,7 @@ export function About() {
               lineHeight: "1.7",
             }}
           >
-            Your adventure. Your passion. Your horizon.
+            {t.slogan}
           </p>
         </div>
       </div>

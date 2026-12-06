@@ -1,8 +1,24 @@
+﻿import { useLocation, useNavigate } from "react-router-dom";
+import { getLanguage } from "../i18n/getLanguage";
+import { localizedRoutes } from "../i18n/routes";
+import { footerTranslations } from "../i18n/footer";
+
 import { Mountain, Instagram, Facebook, Users, Music2 } from "lucide-react";
 
 export function Footer() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const language = getLanguage(location.pathname);
+  const homePath = localizedRoutes.home[language];
+  const t = footerTranslations[language];
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const section = document.getElementById(id);
+
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate(homePath + "#" + id);
+    }
   };
 
   return (
@@ -55,35 +71,33 @@ export function Footer() {
                 marginBottom: "1.5rem",
               }}
             >
-              Expert-guided trekking and canyoning adventures in Mauritius.
-Discover breathtaking mountains, spectacular waterfalls and
-unforgettable outdoor experiences with local guides.
+              {t.description}
             </p>
             <div style={{ display: "flex", gap: "12px" }}>
             {[
   {
     Icon: Facebook,
     url: "https://www.facebook.com/share/18wmSb5cMn/",
-    label: "Follow HorizonMRU on Facebook",
+    label: t.facebook,
   },
   {
     Icon: Users,
     url: "https://www.facebook.com/share/1JDbJCFYdi/",
-    label: "Join the HorizonMRU Facebook group",
+    label: t.facebookGroup,
   },
   {
     Icon: Instagram,
     url: "https://www.instagram.com/horizonmauritius/",
-    label: "Follow HorizonMRU on Instagram",
+    label: t.instagram,
   },
   {
     Icon: Music2,
     url: "https://www.tiktok.com/@horizonmauritius",
-    label: "Follow HorizonMRU on TikTok",
+    label: t.tiktok,
   },
 ].map(({ Icon, url, label }) => (
   <a
-    key={label}
+    key={url}
     href={url}
     aria-label={label}
     title={label}
@@ -121,34 +135,34 @@ unforgettable outdoor experiences with local guides.
           {/* Links */}
           {[
             {
-              title: "Explore",
+              key: "explore", title: t.explore,
               links: [
-                { label: "About Us", id: "about" },
-                { label: "Tours", id: "tours" },
-                { label: "Gallery", id: "gallery" },
-                { label: "Contact", id: "contact" },
+                { key: "aboutUs", label: t.aboutUs, id: "about" },
+                { key: "tours", label: t.tours, id: "tours" },
+                { key: "gallery", label: t.gallery, id: "gallery" },
+                { key: "contact", label: t.contact, id: "contact" },
               ],
             },
             {
-              title: "Tours",
+              key: "tours", title: t.tours,
               links: [
-                { label: "Summit Quest", id: "tours" },
-                { label: "Gorge Descent", id: "tours" },
-                { label: "Wild Combo", id: "tours" },
-                { label: "Private Trips", id: "contact" },
+                { key: "summitQuest", label: t.summitQuest, id: "tours" },
+                { key: "gorgeDescent", label: t.gorgeDescent, id: "tours" },
+                { key: "wildCombo", label: t.wildCombo, id: "tours" },
+                { key: "privateTrips", label: t.privateTrips, id: "contact" },
               ],
             },
             {
-              title: "Info",
+              key: "info", title: t.info,
               links: [
-                { label: "Safety Policy", id: "about" },
-                { label: "Gear Guide", id: "about" },
-                { label: "FAQ", id: "about" },
-                { label: "Reviews", id: "testimonials" },
+                { key: "safetyPolicy", label: t.safetyPolicy, id: "about" },
+                { key: "gearGuide", label: t.gearGuide, id: "about" },
+                { key: "faq", label: t.faq, id: "about" },
+                { key: "reviews", label: t.reviews, id: "testimonials" },
               ],
             },
           ].map((col) => (
-            <div key={col.title}>
+            <div key={col.key}>
               <div
                 style={{
                   fontFamily: "'Oswald', sans-serif",
@@ -165,7 +179,7 @@ unforgettable outdoor experiences with local guides.
               <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
                 {col.links.map((link) => (
                   <button
-                    key={link.label}
+                    key={link.key}
                     onClick={() => scrollTo(link.id)}
                     style={{
                       fontFamily: "'Inter', sans-serif",
@@ -210,7 +224,7 @@ unforgettable outdoor experiences with local guides.
               color: "#B0BEC5",
             }}
           >
-            © 2026 HorizonMRU Adventures. All rights reserved.
+            {t.copyright}
           </div>
           <div
             style={{
@@ -220,7 +234,7 @@ unforgettable outdoor experiences with local guides.
               color: "#B0BEC5",
             }}
           >
-            Privacy Policy · Terms & Conditions
+            {t.privacyPolicy} · {t.termsConditions}
           </div>
         </div>
       </div>
@@ -240,3 +254,5 @@ unforgettable outdoor experiences with local guides.
     </footer>
   );
 }
+
+

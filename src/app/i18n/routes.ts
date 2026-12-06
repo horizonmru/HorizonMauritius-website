@@ -1,0 +1,22 @@
+export const localizedRoutes = {
+  home: {
+    en: "/",
+    fr: "/fr/",
+    de: "/de/",
+  },
+  leMorne: {
+    en: "/le-morne-mountain-trekking",
+    fr: "/fr/randonnee-le-morne",
+    de: "/de/le-morne-wanderung",
+  },
+  sevenCascadesTrekking: {
+    en: "/7-cascades-trekking",
+    fr: "/fr/randonnee-7-cascades",
+    de: "/de/7-wasserfaelle-wanderung",
+  },
+  sevenCascadesCanyoning: {
+    en: "/7-cascades-canyoning",
+    fr: "/fr/canyoning-7-cascades",
+    de: "/de/7-wasserfaelle-canyoning",
+  },
+} as const;

@@ -1,41 +1,117 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
+  <!-- Homepage - English -->
   <url>
     <loc>https://www.horizonmru.com/</loc>
     <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/" />
   </url>
 
+  <!-- Homepage - French -->
+  <url>
+    <loc>https://www.horizonmru.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/" />
+  </url>
+
+  <!-- Homepage - German -->
+  <url>
+    <loc>https://www.horizonmru.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/" />
+  </url>
+
+  <!-- Pieter Both Trekking -->
   <url>
     <loc>https://www.horizonmru.com/pieter-both-trekking</loc>
   </url>
 
+  <!-- 7 Cascades Trekking - English -->
   <url>
     <loc>https://www.horizonmru.com/7-cascades-trekking</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/7-cascades-trekking" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/randonnee-7-cascades" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/7-wasserfaelle-wanderung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/7-cascades-trekking" />
   </url>
 
+  <!-- 7 Cascades Trekking - French -->
+  <url>
+    <loc>https://www.horizonmru.com/fr/randonnee-7-cascades</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/7-cascades-trekking" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/randonnee-7-cascades" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/7-wasserfaelle-wanderung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/7-cascades-trekking" />
+  </url>
+
+  <!-- 7 Cascades Trekking - German -->
+  <url>
+    <loc>https://www.horizonmru.com/de/7-wasserfaelle-wanderung</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/7-cascades-trekking" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/randonnee-7-cascades" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/7-wasserfaelle-wanderung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/7-cascades-trekking" />
+  </url>
+
+  <!-- 7 Cascades Canyoning -->
   <url>
     <loc>https://www.horizonmru.com/7-cascades-canyoning</loc>
   </url>
 
+  <!-- 500 Feet Waterfall Trekking -->
   <url>
     <loc>https://www.horizonmru.com/500-feet-waterfall-trekking</loc>
   </url>
 
+  <!-- 500 Feet Waterfall Canyoning -->
   <url>
     <loc>https://www.horizonmru.com/500-feet-waterfall-canyoning</loc>
   </url>
 
+  <!-- Piton de la Petite Riviere Noire -->
   <url>
     <loc>https://www.horizonmru.com/piton-de-la-petite-riviere-noire</loc>
   </url>
 
+  <!-- Corps de Garde Sunset Trekking -->
   <url>
     <loc>https://www.horizonmru.com/corps-de-garde-sunset-trekking</loc>
   </url>
 
+  <!-- Le Morne Trekking - English -->
   <url>
     <loc>https://www.horizonmru.com/le-morne-mountain-trekking</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/le-morne-mountain-trekking" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/randonnee-le-morne" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/le-morne-wanderung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/le-morne-mountain-trekking" />
+  </url>
+
+  <!-- Le Morne Trekking - French -->
+  <url>
+    <loc>https://www.horizonmru.com/fr/randonnee-le-morne</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/le-morne-mountain-trekking" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/randonnee-le-morne" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/le-morne-wanderung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/le-morne-mountain-trekking" />
+  </url>
+
+  <!-- Le Morne Trekking - German -->
+  <url>
+    <loc>https://www.horizonmru.com/de/le-morne-wanderung</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/le-morne-mountain-trekking" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/randonnee-le-morne" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/le-morne-wanderung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/le-morne-mountain-trekking" />
   </url>
 
 </urlset>

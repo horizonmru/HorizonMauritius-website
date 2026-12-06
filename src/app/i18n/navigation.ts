@@ -1,0 +1,32 @@
+export const navigationTranslations = {
+  en: {
+    about: "About",
+    tours: "Tours",
+    gallery: "Gallery",
+    testimonials: "Testimonials",
+    contact: "Contact",
+    bookNow: "Book Now",
+    toggleMenu: "Toggle navigation menu",
+    language: "Language",
+  },
+  fr: {
+    about: "À propos",
+    tours: "Activités",
+    gallery: "Galerie",
+    testimonials: "Avis clients",
+    contact: "Contact",
+    bookNow: "Réserver",
+    toggleMenu: "Ouvrir ou fermer le menu",
+    language: "Langue",
+  },
+  de: {
+    about: "Über uns",
+    tours: "Touren",
+    gallery: "Galerie",
+    testimonials: "Bewertungen",
+    contact: "Kontakt",
+    bookNow: "Jetzt buchen",
+    toggleMenu: "Navigationsmenü öffnen oder schließen",
+    language: "Sprache",
+  },
+} as const;

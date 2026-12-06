@@ -1,17 +1,22 @@
-
+﻿
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { getLanguage } from "../i18n/getLanguage";
+import { localizedRoutes } from "../i18n/routes";
+import { sevenCascadesTrekkingTranslations } from "../i18n/sevenCascadesTrekking";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import cascadesImage from "../../assets/seven-cascades-tamarin-falls.webp";
 
 export default function SevenCascadesTrekkingPage() {
+  const location = useLocation();
+  const language = getLanguage(location.pathname);
+  const t = sevenCascadesTrekkingTranslations[language];
+  const homePath = localizedRoutes.home[language];
   useEffect(() => {
-    document.title =
-      "Tamarind Falls Hiking Mauritius | 7 Cascades | HorizonMRU";
+    document.title = t.seoTitle;
 
- const description =
-  "Explore Tamarind Falls (7 Cascades) in Mauritius with local guides. Choose a 3-hour Half Loop hike or a 3-4-hour Full Loop waterfall trekking adventure with HorizonMRU.";
+ const description = t.seoDescription;
 
     let meta = document.querySelector('meta[name="description"]');
 
@@ -35,15 +40,13 @@ export default function SevenCascadesTrekkingPage() {
 
     canonical.setAttribute(
       "href",
-      "https://www.horizonmru.com/7-cascades-trekking"
+      "https://www.horizonmru.com" + localizedRoutes.sevenCascadesTrekking[language]
     );
-  }, []);
+  }, [language, t]);
 
-  const halfLoopMessage =
-    "Hello HorizonMRU, I would like to book the 7 Cascades Half Loop Trekking experience.";
+  const halfLoopMessage = t.halfLoopMessage;
 
-  const fullTrekMessage =
-    "Hello HorizonMRU, I would like to book the 7 Cascades Full Loop Trekking experience.";
+  const fullTrekMessage = t.fullLoopMessage;
 
   return (
     <div
@@ -72,7 +75,7 @@ export default function SevenCascadesTrekkingPage() {
                 fontWeight: 600,
               }}
             >
-              HORIZONMRU - MAURITIUS
+              {t.eyebrow}
             </p>
 
             <h1
@@ -83,9 +86,7 @@ export default function SevenCascadesTrekkingPage() {
                 margin: "20px 0",
               }}
             >
-             Tamarind Falls
-<br />
-7 Cascades Hiking
+             {t.headingFirst}<br />{t.headingSecond}
             </h1>
 
             <p
@@ -95,12 +96,7 @@ export default function SevenCascadesTrekkingPage() {
                 lineHeight: 1.8,
               }}
             >
-              Discover Tamarind Falls, also known as Tamarin Falls
-or 7 Cascades, on a guided hiking adventure in Mauritius.
-Explore spectacular waterfalls, natural pools and lush
-forest trails with HorizonMRU. Choose our Half Loop
-hike or the Full 7 Cascades trekking experience
-with a local guide.
+              {t.introduction}
             </p>
 
             <div
@@ -112,18 +108,18 @@ with a local guide.
               }}
             >
               <div>
-                <strong style={{ color: "#E58A32" }}>LOCATION</strong>
-                <p>Henrietta</p>
+                <strong style={{ color: "#E58A32" }}>{t.locationLabel}</strong>
+                <p>{t.location}</p>
               </div>
 
               <div>
-                <strong style={{ color: "#E58A32" }}>EXPERIENCES</strong>
-                <p>Half Loop / Full Loop</p>
+                <strong style={{ color: "#E58A32" }}>{t.experiencesLabel}</strong>
+                <p>{t.experiences}</p>
               </div>
 
               <div>
-                <strong style={{ color: "#E58A32" }}>ENVIRONMENT</strong>
-                <p>Waterfalls & Forest Trails</p>
+                <strong style={{ color: "#E58A32" }}>{t.environmentLabel}</strong>
+                <p>{t.environment}</p>
               </div>
             </div>
 
@@ -142,7 +138,7 @@ with a local guide.
                 borderRadius: "5px",
               }}
             >
-              Book Your Trek
+              {t.bookMain}
             </a>
           </div>
         </section>
@@ -156,7 +152,7 @@ with a local guide.
         >
           <img
             src={cascadesImage}
-            alt="Seven Cascades and Tamarin Falls surrounded by the lush landscape of Mauritius"
+            alt={t.imageAlt}
             style={{
               width: "100%",
               maxHeight: "550px",
@@ -173,16 +169,11 @@ with a local guide.
               marginTop: "45px",
             }}
           >
-           Discover Tamarind Falls in Mauritius
+           {t.discoverHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Tamarin Falls, known locally as 7 Cascades, is one
-            of Mauritius' remarkable natural attractions.
-            A network of forest trails leads visitors through
-            beautiful waterfall landscapes, rocky surroundings
-            and natural pools in the island's central highlands.
-            Discover this special environment with a local guide.
+            {t.discoverDescription}
           </p>
 
           <h2
@@ -192,13 +183,11 @@ with a local guide.
               marginTop: "40px",
             }}
           >
-            Choose Your Trekking Experience
+            {t.experienceHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Whether you prefer a shorter exploration or a
-            longer day discovering the waterfalls, HorizonMRU
-            offers two trekking experiences to enjoy 7 Cascades.
+            {t.experienceDescription}
           </p>
 
           <div
@@ -224,7 +213,7 @@ with a local guide.
                   letterSpacing: "2px",
                 }}
               >
-                HALF LOOP EXPERIENCE
+                {t.halfLoopLabel}
               </p>
 
               <h3
@@ -234,17 +223,14 @@ with a local guide.
                   margin: "12px 0",
                 }}
               >
-                Half Loop Trekking
+                {t.halfLoopTitle}
               </h3>
 
               <p style={{ lineHeight: 1.8 }}>
-                Enjoy a guided exploration of the 7 Cascades
-                area on our Half Loop experience. Discover
-                beautiful waterfall scenery and the natural
-                surroundings at a comfortable pace.
+                {t.halfLoopDescription}
               </p>
 
-              <p><strong>Duration:</strong> Around 3 hours</p>
+              <p><strong>{t.durationLabel}</strong> {t.halfLoopDuration}</p>
 
               <p
                 style={{
@@ -257,7 +243,7 @@ with a local guide.
                 MUR 1,800
               </p>
 
-              <p style={{ marginTop: 0 }}>EUR 35 per person</p>
+              <p style={{ marginTop: 0 }}>EUR 35 {t.perPerson}</p>
 
               <a
                 href={`https://wa.me/23057041742?text=${encodeURIComponent(halfLoopMessage)}`}
@@ -274,7 +260,7 @@ with a local guide.
                   borderRadius: "5px",
                 }}
               >
-                Book Half Loop
+                {t.bookHalfLoop}
               </a>
             </div>
 
@@ -293,7 +279,7 @@ with a local guide.
                   letterSpacing: "2px",
                 }}
               >
-                FULL LOOP EXPERIENCE
+                {t.fullLoopLabel}
               </p>
 
               <h3
@@ -303,17 +289,14 @@ with a local guide.
                   margin: "12px 0",
                 }}
               >
-                Full Loop Trekking
+                {t.fullLoopTitle}
               </h3>
 
               <p style={{ lineHeight: 1.8 }}>
-                Explore the full 7 Cascades trekking experience.
-                Spend more time discovering the waterfall
-                landscapes and enjoying the natural beauty
-                of the Tamarin Falls area.
+                {t.fullLoopDescription}
               </p>
 
-              <p><strong>Duration:</strong> Around 3–4 hours</p>
+              <p><strong>{t.durationLabel}</strong> {t.fullLoopDuration}</p>
 
               <p
                 style={{
@@ -326,7 +309,7 @@ with a local guide.
                 MUR 3,000
               </p>
 
-              <p style={{ marginTop: 0 }}>EUR 60 per person</p>
+              <p style={{ marginTop: 0 }}>EUR 60 {t.perPerson}</p>
 
               <a
                 href={`https://wa.me/23057041742?text=${encodeURIComponent(fullTrekMessage)}`}
@@ -343,7 +326,7 @@ with a local guide.
                   borderRadius: "5px",
                 }}
               >
-                Book Full Loop
+                {t.bookFullLoop}
               </a>
             </div>
           </div>
@@ -355,16 +338,11 @@ with a local guide.
               marginTop: "50px",
             }}
           >
-            Safety and Environmental Awareness
+            {t.safetyHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Our guided trekking experiences place importance
-            on safety, awareness and respect for the natural
-            environment. Follow your guide's instructions,
-            take care on uneven and potentially slippery
-            surfaces, and help us preserve the beauty of
-            Mauritius for future visitors.
+            {t.safetyDescription}
           </p>
 
           <h2
@@ -374,19 +352,15 @@ with a local guide.
               marginTop: "40px",
             }}
           >
-            Discover Mauritius with HorizonMRU
+            {t.finalHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Let us guide you through the natural beauty of
-            Mauritius. From the first steps along the trail
-            to the discovery of the waterfalls, we want you
-            to enjoy a memorable experience and a new
-            appreciation of the island.
+            {t.finalDescription}
           </p>
 
           <Link
-            to="/"
+            to={homePath}
             style={{
               display: "inline-block",
               marginTop: "30px",
@@ -394,7 +368,7 @@ with a local guide.
               fontWeight: 700,
             }}
           >
-            Back to HorizonMRU
+            {t.backHome}
           </Link>
         </section>
       </main>
@@ -403,3 +377,9 @@ with a local guide.
     </div>
   );
 }
+
+
+
+
+
+

@@ -1,3 +1,7 @@
+﻿import { useLocation } from "react-router-dom";
+import { getLanguage } from "../i18n/getLanguage";
+import { testimonialsTranslations } from "../i18n/testimonials";
+
 import { Star } from "lucide-react";
 
 const testimonials = [
@@ -40,6 +44,9 @@ const testimonials = [
 ];
 
 export function Testimonials() {
+  const location = useLocation();
+  const language = getLanguage(location.pathname);
+  const tr = testimonialsTranslations[language];
   return (
     <section
       id="testimonials"
@@ -58,7 +65,7 @@ export function Testimonials() {
               marginBottom: "1rem",
             }}
           >
-            Adventurer Stories
+            {tr.eyebrow}
           </div>
           <h2
             style={{
@@ -70,8 +77,8 @@ export function Testimonials() {
               color: "#F5F3EB",
             }}
           >
-            THEY'VE BEEN<br />
-            <span style={{ color: "#E58A32" }}>OUT THERE</span>
+            {tr.headingFirst}<br />
+            <span style={{ color: "#E58A32" }}>{tr.headingSecond}</span>
           </h2>
         </div>
 
@@ -82,7 +89,7 @@ export function Testimonials() {
             gap: "1.5rem",
           }}
         >
-          {testimonials.map((t) => (
+          {testimonials.map((t, i) => (
             <div
               key={t.name}
               style={{
@@ -120,7 +127,7 @@ export function Testimonials() {
                   textAlign: "justify",
                 }}
               >
-                "{t.quote}"
+                "{language === "en" ? t.quote : tr.quotes[i] ?? t.quote}"
               </p>
 
               {/* Attribution */}
@@ -160,7 +167,12 @@ export function Testimonials() {
                       color: "#B0BEC5",
                     }}
                   >
-                    {t.location} · {t.tour}
+                    {tr.reviewSource} · {i === 0 ? tr.combinedTour : t.tour}
+                    {language !== "en" && tr.quotes[i] && (
+                      <div style={{ fontSize: "0.7rem", fontStyle: "italic", marginTop: "4px" }}>
+                        {tr.translatedReview}
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -172,3 +184,4 @@ export function Testimonials() {
     </section>
   );
 }
+

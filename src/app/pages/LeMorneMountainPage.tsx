@@ -1,16 +1,21 @@
-import { useEffect } from "react";
-import { Link } from "react-router-dom";
+﻿import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { getLanguage } from "../i18n/getLanguage";
+import { localizedRoutes } from "../i18n/routes";
+import { leMorneTranslations } from "../i18n/leMorne";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import leMorneImage from "../../assets/le-morne-summit.webp";
 
 export default function LeMorneMountainPage() {
+  const location = useLocation();
+  const language = getLanguage(location.pathname);
+  const t = leMorneTranslations[language];
+  const homePath = localizedRoutes.home[language];
   useEffect(() => {
-    document.title =
-      "Le Morne Hiking Mauritius | Guided Mountain Hike | HorizonMRU";
+    document.title = t.seoTitle;
 
-    const description =
-    "Discover Le Morne Brabant with local guides in Mauritius. Choose a half-day mountain hike, sunrise or sunset trek and enjoy spectacular lagoon views.";
+    const description = t.seoDescription;
 
     let meta = document.querySelector('meta[name="description"]');
 
@@ -32,18 +37,15 @@ export default function LeMorneMountainPage() {
 
     canonical.setAttribute(
       "href",
-      "https://www.horizonmru.com/le-morne-mountain-trekking"
+      "https://www.horizonmru.com" + localizedRoutes.leMorne[language]
     );
-  }, []);
+  }, [language, t]);
 
-  const standardMessage =
-    "Hello HorizonMRU, I am interested in booking the standard Le Morne Mountain trekking experience (MUR 2,500 / EUR 55 per person). Please provide me with more information.";
+  const standardMessage = t.standardMessage;
 
-  const sunriseMessage =
-    "Hello HorizonMRU, I am interested in booking the Le Morne Mountain sunrise trekking experience (MUR 3,800 / EUR 75 per person). Please provide me with more information.";
+  const sunriseMessage = t.sunriseMessage;
 
-  const sunsetMessage =
-    "Hello HorizonMRU, I am interested in booking the Le Morne Mountain sunset trekking experience (MUR 3,800 / EUR 75 per person). Please provide me with more information.";
+  const sunsetMessage = t.sunsetMessage;
 
   const bookingStyle = {
     display: "inline-block",
@@ -83,7 +85,7 @@ export default function LeMorneMountainPage() {
                 fontWeight: 600,
               }}
             >
-              HORIZONMRU - MAURITIUS
+              {t.eyebrow}
             </p>
 
             <h1
@@ -94,9 +96,7 @@ export default function LeMorneMountainPage() {
                 margin: "20px 0",
               }}
             >
-             Le Morne Brabant
-<br />
-Guided Mountain Hiking
+             {t.headingFirst}<br />{t.headingSecond}
             </h1>
 
             <p
@@ -106,13 +106,7 @@ Guided Mountain Hiking
                 lineHeight: 1.8,
               }}
             >
-              Experience guided hiking on Le Morne Brabant, one
-of the most iconic mountains in Mauritius. Discover
-spectacular turquoise lagoon views, dramatic mountain
-scenery and the rich cultural heritage of this UNESCO
-World Heritage Site. Join HorizonMRU for a standard
-half-day hike, sunrise trekking or sunset mountain
-adventure with a local guide.
+              {t.introduction}
             </p>
 
             <div
@@ -125,30 +119,30 @@ adventure with a local guide.
             >
               <div>
                 <strong style={{ color: "#E58A32" }}>
-                  ELEVATION
+                  {t.elevationLabel}
                 </strong>
-                <p>556 metres</p>
+                <p>{t.elevation}</p>
               </div>
 
               <div>
                 <strong style={{ color: "#E58A32" }}>
-                  DIFFICULTY
+                  {t.difficultyLabel}
                 </strong>
-                <p>Moderate–Tactical</p>
+                <p>{t.difficulty}</p>
               </div>
 
               <div>
                 <strong style={{ color: "#E58A32" }}>
-                  DURATION
+                  {t.durationLabel}
                 </strong>
-                <p>Half-day</p>
+                <p>{t.duration}</p>
               </div>
 
               <div>
                 <strong style={{ color: "#E58A32" }}>
-                  STARTING POINT
+                  {t.startingPointLabel}
                 </strong>
-                <p>Le Morne Village</p>
+                <p>{t.startingPoint}</p>
               </div>
             </div>
 
@@ -158,7 +152,7 @@ adventure with a local guide.
               rel="noopener noreferrer"
               style={bookingStyle}
             >
-              Book Your Le Morne Trek
+              {t.bookMain}
             </a>
           </div>
         </section>
@@ -172,7 +166,7 @@ adventure with a local guide.
         >
           <img
             src={leMorneImage}
-            alt="Le Morne Brabant summit overlooking the turquoise lagoon in Mauritius"
+            alt={t.imageAlt}
             style={{
               width: "100%",
               maxHeight: "550px",
@@ -189,18 +183,11 @@ adventure with a local guide.
               marginTop: "45px",
             }}
           >
-            Discover Le Morne Brabant in Mauritius
+            {t.discoverHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Rising 556 metres above the southwest coast,
-            Le Morne Brabant is one of Mauritius' most
-            recognisable mountains. Its dramatic landscape
-            overlooks a beautiful turquoise lagoon and
-            surrounding coastline. Beyond its natural beauty,
-            the mountain carries an important place in
-            Mauritian history and identity. It is recognised
-            as a UNESCO World Heritage Site.
+            {t.discoverDescription}
           </p>
 
           <h2
@@ -210,14 +197,11 @@ adventure with a local guide.
               marginTop: "40px",
             }}
           >
-           Choose Your Le Morne Hiking Experience
+           {t.experienceHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Choose the experience that suits your plans.
-            Enjoy a standard half-day mountain trek, or
-            discover Le Morne during the special atmosphere
-            of sunrise or sunset.
+            {t.experienceDescription}
           </p>
 
           <div
@@ -242,13 +226,11 @@ adventure with a local guide.
                   fontSize: "1.5rem",
                 }}
               >
-                Standard Trekking
+                {t.standardTitle}
               </h3>
 
               <p style={{ lineHeight: 1.7 }}>
-                Discover the mountain, its remarkable
-                landscape and panoramic lagoon views
-                during a guided half-day experience.
+                {t.standardDescription}
               </p>
 
               <p
@@ -262,7 +244,7 @@ adventure with a local guide.
                 MUR 2,500
               </p>
 
-              <p>EUR 55 per person</p>
+              <p>EUR 55 {t.perPerson}</p>
 
               <a
                 href={`https://wa.me/23057041742?text=${encodeURIComponent(standardMessage)}`}
@@ -270,7 +252,7 @@ adventure with a local guide.
                 rel="noopener noreferrer"
                 style={bookingStyle}
               >
-                Book Standard Trek
+                {t.bookStandard}
               </a>
             </div>
 
@@ -288,13 +270,11 @@ adventure with a local guide.
                   fontSize: "1.5rem",
                 }}
               >
-                Sunrise Trekking
+                {t.sunriseTitle}
               </h3>
 
               <p style={{ lineHeight: 1.7 }}>
-                Experience the mountain in the early
-                morning atmosphere and appreciate the
-                changing light over the lagoon.
+                {t.sunriseDescription}
               </p>
 
               <p
@@ -308,7 +288,7 @@ adventure with a local guide.
                 MUR 3,800
               </p>
 
-              <p>EUR 75 per person</p>
+              <p>EUR 75 {t.perPerson}</p>
 
               <a
                 href={`https://wa.me/23057041742?text=${encodeURIComponent(sunriseMessage)}`}
@@ -316,7 +296,7 @@ adventure with a local guide.
                 rel="noopener noreferrer"
                 style={bookingStyle}
               >
-                Book Sunrise Trek
+                {t.bookSunrise}
               </a>
             </div>
 
@@ -334,13 +314,11 @@ adventure with a local guide.
                   fontSize: "1.5rem",
                 }}
               >
-                Sunset Trekking
+                {t.sunsetTitle}
               </h3>
 
               <p style={{ lineHeight: 1.7 }}>
-                Enjoy the mountain scenery during the
-                evening light and discover a different
-                atmosphere over the southwest coast.
+                {t.sunsetDescription}
               </p>
 
               <p
@@ -354,7 +332,7 @@ adventure with a local guide.
                 MUR 3,800
               </p>
 
-              <p>EUR 75 per person</p>
+              <p>EUR 75 {t.perPerson}</p>
 
               <a
                 href={`https://wa.me/23057041742?text=${encodeURIComponent(sunsetMessage)}`}
@@ -362,7 +340,7 @@ adventure with a local guide.
                 rel="noopener noreferrer"
                 style={bookingStyle}
               >
-                Book Sunset Trek
+                {t.bookSunset}
               </a>
             </div>
           </div>
@@ -374,17 +352,11 @@ adventure with a local guide.
               marginTop: "45px",
             }}
           >
-            A Mountain of Historical Significance
+            {t.historyHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Le Morne Brabant is a powerful symbol of freedom
-            and remembrance in Mauritius. Its history is
-            closely connected to the experiences of enslaved
-            people who sought refuge on the mountain.
-            Discovering Le Morne means appreciating not
-            only its natural beauty, but also the important
-            heritage it represents.
+            {t.historyDescription}
           </p>
 
           <h2
@@ -394,17 +366,11 @@ adventure with a local guide.
               marginTop: "40px",
             }}
           >
-            Safety and Environmental Awareness
+            {t.safetyHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Some sections of the ascent are technical and
-            require careful movement and guide assistance.
-            Your guide will support you throughout the
-            experience, with attention to safety, awareness
-            of the terrain and respect for the natural
-            environment. We encourage responsible exploration
-            and care for this remarkable landscape.
+            {t.safetyDescription}
           </p>
 
           <h2
@@ -414,14 +380,11 @@ adventure with a local guide.
               marginTop: "40px",
             }}
           >
-            Discover Mauritius with HorizonMRU
+            {t.finalHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Join HorizonMRU to discover Le Morne Brabant
-            through a guided mountain experience. Enjoy
-            the views, learn about the island's heritage
-            and create lasting memories of Mauritius.
+            {t.finalDescription}
           </p>
 
           <a
@@ -439,13 +402,13 @@ adventure with a local guide.
               borderRadius: "5px",
             }}
           >
-            Contact HorizonMRU
+            {t.contact}
           </a>
 
           <br />
 
           <Link
-            to="/"
+            to={homePath}
             style={{
               display: "inline-block",
               marginTop: "30px",
@@ -453,7 +416,7 @@ adventure with a local guide.
               fontWeight: 700,
             }}
           >
-            Back to HorizonMRU
+            {t.backHome}
           </Link>
         </section>
       </main>
@@ -462,3 +425,8 @@ adventure with a local guide.
     </div>
   );
 }
+
+
+
+
+

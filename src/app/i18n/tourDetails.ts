@@ -1,0 +1,277 @@
+export const tourDetails = {
+  fr: {
+    1: {
+      title: "Ascension du Pieter Both",
+      subtitle: "Randonnée et ascension — 820 m",
+      imgAlt: "Grimpeurs au sommet rocheux du Pieter Both",
+      height: "820 m",
+      difficulty: "Technique 7/10",
+      startingPoint: "Parking de La Laura",
+      duration: "3–4 heures",
+      provided: [
+        "Équipement de sécurité certifié UIAA",
+        "Harnais et casque",
+        "Assistance technique",
+      ],
+      description:
+        "Vivez l'une des aventures de randonnée les plus passionnantes de l'île Maurice. Gravissez les versants rocheux du Pieter Both, montagne emblématique de Maurice, avec des guides techniques certifiés. Le matériel répond aux normes internationales UIAA.",
+    },
+
+    7: {
+      title: "Randonnée des 7 Cascades",
+      subtitle: "Les légendaires cascades de Tamarin",
+      imgAlt: "Randonneurs surplombant les cascades et les bassins naturels de Tamarin",
+      height: "7 cascades",
+      difficulty: "Facile à modérée",
+      startingPoint: "Henrietta",
+      duration: "Petite boucle ~3 h · Boucle complète 3–4 h",
+      provided: [
+        "Guide expérimenté",
+        "Équipement de sécurité",
+        "Orientation sur les sentiers",
+      ],
+      description:
+        "Les cascades de Tamarin, également connues sous le nom de 7 Cascades, forment une succession de sept magnifiques chutes d'eau au cœur des hauts plateaux de l'île Maurice. Une randonnée en pleine nature vous mène à plusieurs points de vue et bassins naturels.",
+    },
+
+    8: {
+      title: "Canyoning aux 7 Cascades",
+      subtitle: "Aventure canyoning aux cascades de Tamarin",
+      imgAlt: "Aventurier casqué descendant en rappel près d'une cascade",
+      height: "7 cascades",
+      difficulty: "Technique",
+      startingPoint: "Henrietta",
+      duration: "4 heures",
+      provided: [
+        "Équipement de sécurité UIAA",
+        "Harnais et casque",
+        "Guides certifiés",
+        "Assistance technique",
+      ],
+      description:
+        "Pour les amateurs de sensations fortes, découvrez les célèbres 7 Cascades de l'île Maurice en canyoning. Descendez les cascades en rappel, glissez dans des toboggans naturels et plongez dans des bassins aux eaux cristallines, accompagnés de guides expérimentés tout au long de l'aventure.",
+    },
+
+    6: {
+      title: "Randonnée à la cascade de 500 pieds",
+      subtitle: "La légendaire cascade cachée de Maurice",
+      imgAlt: "Grande cascade à plusieurs niveaux au cœur d'une gorge verdoyante",
+      height: "Chute d'environ 165 m",
+      difficulty: "Facile à modérée",
+      startingPoint: "Accès accompagné par un guide",
+      duration: "Demi-journée",
+      provided: [
+        "Guide expérimenté",
+        "Orientation sur les sentiers",
+        "Assistance pour la sécurité",
+      ],
+      description:
+        "Connue pour son caractère sauvage et spectaculaire, la cascade de 500 pieds est l'un des trésors cachés de l'île Maurice. Traversez une forêt tropicale luxuriante avant de découvrir l'un des plus beaux spectacles naturels de l'île.",
+    },
+
+    9: {
+      title: "Canyoning à la cascade de 500 pieds",
+      subtitle: "Canyoning technique dans un cadre spectaculaire",
+      imgAlt: "Pratiquant de canyoning descendant près de la cascade de 500 pieds",
+      height: "~165 m",
+      difficulty: "Technique",
+      startingPoint: "Accès accompagné par un guide",
+      duration: "Environ 5 heures",
+      provided: [
+        "Équipement de sécurité UIAA",
+        "Harnais et casque",
+        "Accompagnement technique",
+      ],
+      description:
+        "Découvrez l'une des plus belles cascades de l'île Maurice lors d'une aventure canyoning guidée. Descendez le long de cette impressionnante cascade d'environ 165 mètres répartis sur trois niveaux, avec un équipement de sécurité adapté et un accompagnement professionnel.",
+    },
+
+    5: {
+      title: "Piton de la Petite Rivière Noire",
+      subtitle: "Le plus haut sommet de Maurice — 828 m",
+      imgAlt: "Vue panoramique sur les montagnes et le littoral de Maurice",
+      height: "828 m — Point culminant",
+      difficulty: "Modérée",
+      startingPoint: "Parking disponible",
+      duration: "~2 heures",
+      provided: [
+        "Guide expérimenté",
+        "Équipement de sécurité",
+        "Accès au parking",
+      ],
+      description:
+        "Atteignez le point culminant de l'île Maurice. Le Piton de la Petite Rivière Noire s'élève à 828 mètres et propose un sentier accessible aux randonneurs ayant une condition physique moyenne, avec un parking au départ. La vue depuis le sommet est exceptionnelle.",
+    },
+
+    3: {
+      title: "Corps de Garde au coucher du soleil",
+      subtitle: "Randonnée au coucher du soleil avec vue sur l'océan — 720 m",
+      imgAlt: "Coucher du soleil sur les plaines de l'ouest depuis le Corps de Garde",
+      height: "720 m",
+      difficulty: "Modérée",
+      startingPoint: "Corps de Garde",
+      duration: "Horaire adapté au coucher du soleil",
+      provided: [
+        "Accompagnement par un guide",
+        "Équipement de sécurité",
+      ],
+      description:
+        "Admirez l'océan Indien se parer de nuances dorées et orangées depuis les crêtes du Corps de Garde. Cette randonnée au coucher du soleil offre des panoramas exceptionnels sur l'océan et constitue une expérience incontournable à l'île Maurice.",
+    },
+
+    4: {
+      title: "Randonnée au Morne Brabant",
+      subtitle: "Patrimoine mondial de l'UNESCO — 556 m",
+      imgAlt: "Randonneurs au sommet du Morne surplombant le lagon turquoise",
+      height: "556 m",
+      difficulty: "Modérée à technique",
+      startingPoint: "Village du Morne",
+      duration: "Demi-journée",
+      provided: [
+        "Guides expérimentés",
+        "Équipement de sécurité",
+        "Présentation historique",
+      ],
+      description:
+        "Le Morne Brabant est bien plus qu'une montagne. Symbole de l'identité mauricienne, ce site inscrit au patrimoine mondial de l'UNESCO possède une profonde importance historique. Certaines sections de l'ascension sont techniques et nécessitent l'assistance d'un guide.",
+    },
+  },
+
+  de: {
+    1: {
+      title: "Pieter Both Besteigung",
+      subtitle: "Wander- und Bergabenteuer — 820 m",
+      imgAlt: "Bergsteiger auf dem felsigen Gipfel des Pieter Both",
+      height: "820 m",
+      difficulty: "Technisch 7/10",
+      startingPoint: "Parkplatz La Laura",
+      duration: "3–4 Stunden",
+      provided: [
+        "UIAA-zertifizierte Sicherheitsausrüstung",
+        "Klettergurt und Helm",
+        "Technische Unterstützung",
+      ],
+      description:
+        "Erleben Sie eines der spannendsten Wanderabenteuer auf Mauritius. Besteigen Sie die felsigen Hänge des Pieter Both, eines der bekanntesten Berge der Insel, mit zertifizierten Bergführern. Die Ausrüstung entspricht den internationalen UIAA-Standards.",
+    },
+
+    7: {
+      title: "7 Wasserfälle Mauritius – Wanderung",
+      subtitle: "Die legendären Tamarin-Wasserfälle",
+      imgAlt: "Wanderer mit Blick auf die Wasserfälle und natürlichen Felsbecken von Tamarin",
+      height: "7 Wasserfälle",
+      difficulty: "Leicht bis mittelschwer",
+      startingPoint: "Henrietta",
+      duration: "Kurze Rundtour ~3 Std. · Komplette Rundtour 3–4 Std.",
+      provided: [
+        "Erfahrener Guide",
+        "Sicherheitsausrüstung",
+        "Orientierung auf Dschungelpfaden",
+      ],
+      description:
+        "Die Tamarin-Wasserfälle, auch als 7 Cascades bekannt, bestehen aus sieben beeindruckenden Wasserfällen im Hochland von Mauritius. Eine abwechslungsreiche Wanderung durch die tropische Natur führt zu mehreren Aussichtspunkten und natürlichen Wasserbecken.",
+    },
+
+    8: {
+      title: "Canyoning an den 7 Wasserfällen",
+      subtitle: "Canyoning-Abenteuer an den Tamarin-Wasserfällen",
+      imgAlt: "Abenteurer mit Helm beim Abseilen neben einem Wasserfall",
+      height: "7 Wasserfälle",
+      difficulty: "Technisch",
+      startingPoint: "Henrietta",
+      duration: "4 Stunden",
+      provided: [
+        "UIAA-Sicherheitsausrüstung",
+        "Klettergurt und Helm",
+        "Zertifizierte Guides",
+        "Technische Unterstützung",
+      ],
+      description:
+        "Entdecken Sie die berühmten 7 Wasserfälle von Mauritius bei einem aufregenden Canyoning-Abenteuer. Seilen Sie sich an Wasserfällen ab, gleiten Sie durch natürliche Wasserrutschen und tauchen Sie in kristallklare Wasserbecken ein. Erfahrene Guides begleiten Sie während des gesamten Abenteuers.",
+    },
+
+    6: {
+      title: "500 Feet Wasserfall Wanderung",
+      subtitle: "Der legendäre versteckte Wasserfall von Mauritius",
+      imgAlt: "Mehrstufiger Wasserfall in einer üppig bewachsenen Schlucht",
+      height: "Ca. 165 m Fallhöhe",
+      difficulty: "Leicht bis mittelschwer",
+      startingPoint: "Zugang mit Guide",
+      duration: "Halbtagesausflug",
+      provided: [
+        "Erfahrener Guide",
+        "Orientierung auf Wanderwegen",
+        "Sicherheitsunterstützung",
+      ],
+      description:
+        "Der 500 Feet Wasserfall zählt mit seiner wilden und beeindruckenden Naturkulisse zu den verborgenen Schätzen von Mauritius. Wandern Sie durch üppigen tropischen Wald und entdecken Sie eines der schönsten Naturschauspiele der Insel.",
+    },
+
+    9: {
+      title: "500 Feet Wasserfall Canyoning",
+      subtitle: "Technisches Canyoning an einem spektakulären Wasserfall",
+      imgAlt: "Canyoning-Teilnehmer beim Abseilen neben dem 500 Feet Wasserfall",
+      height: "~165 m",
+      difficulty: "Technisch",
+      startingPoint: "Zugang mit Guide",
+      duration: "Ca. 5 Stunden",
+      provided: [
+        "UIAA-Sicherheitsausrüstung",
+        "Klettergurt und Helm",
+        "Technische Betreuung durch Guides",
+      ],
+      description:
+        "Entdecken Sie einen der schönsten Wasserfälle von Mauritius bei einem geführten Canyoning-Abenteuer. Seilen Sie sich neben diesem spektakulären Wasserfall ab, der über drei Stufen rund 165 Meter in die Tiefe fällt. Geeignete Sicherheitsausrüstung und professionelle Betreuung begleiten Ihr Abenteuer.",
+    },
+
+    5: {
+      title: "Piton de la Petite Rivière Noire",
+      subtitle: "Der höchste Gipfel von Mauritius — 828 m",
+      imgAlt: "Panoramablick auf die Berge und Küste von Mauritius",
+      height: "828 m — Höchster Gipfel",
+      difficulty: "Mittelschwer",
+      startingPoint: "Parkplatz vorhanden",
+      duration: "~2 Stunden",
+      provided: [
+        "Erfahrener Guide",
+        "Sicherheitsausrüstung",
+        "Parkmöglichkeit",
+      ],
+      description:
+        "Erreichen Sie den höchsten Punkt von Mauritius. Der Piton de la Petite Rivière Noire ist 828 Meter hoch und bietet einen Wanderweg für Menschen mit durchschnittlicher Kondition. Am Ausgangspunkt stehen Parkmöglichkeiten zur Verfügung. Der Ausblick vom Gipfel ist einzigartig.",
+    },
+
+    3: {
+      title: "Corps de Garde zum Sonnenuntergang",
+      subtitle: "Sonnenuntergangswanderung mit Meerblick — 720 m",
+      imgAlt: "Sonnenuntergang über den westlichen Ebenen vom Corps de Garde",
+      height: "720 m",
+      difficulty: "Mittelschwer",
+      startingPoint: "Corps de Garde",
+      duration: "Auf den Sonnenuntergang abgestimmt",
+      provided: [
+        "Begleitung durch einen Guide",
+        "Sicherheitsausrüstung",
+      ],
+      description:
+        "Erleben Sie, wie der Indische Ozean vom Bergrücken des Corps de Garde aus in goldenen und orangefarbenen Tönen erstrahlt. Diese Sonnenuntergangswanderung bietet außergewöhnliche Ausblicke auf das Meer und ein unvergessliches Erlebnis auf Mauritius.",
+    },
+
+    4: {
+      title: "Le Morne Brabant Wanderung",
+      subtitle: "UNESCO-Welterbestätte — 556 m",
+      imgAlt: "Wanderer auf dem Gipfel von Le Morne mit Blick auf die türkisfarbene Lagune",
+      height: "556 m",
+      difficulty: "Mittelschwer bis technisch",
+      startingPoint: "Dorf Le Morne",
+      duration: "Halbtagesausflug",
+      provided: [
+        "Erfahrene Guides",
+        "Sicherheitsausrüstung",
+        "Historische Einführung",
+      ],
+      description:
+        "Le Morne Brabant ist mehr als nur ein Berg. Als Symbol der mauritischen Identität und UNESCO-Welterbestätte besitzt er eine besondere historische Bedeutung. Einige Abschnitte des Aufstiegs sind technisch anspruchsvoll und erfordern die Unterstützung eines Guides.",
+    },
+  },
+} as const;
