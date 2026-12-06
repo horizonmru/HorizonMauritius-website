@@ -62,9 +62,31 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/7-cascades-trekking" />
   </url>
 
-  <!-- 7 Cascades Canyoning -->
+    <!-- 7 Cascades Canyoning - English -->
   <url>
     <loc>https://www.horizonmru.com/7-cascades-canyoning</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/7-cascades-canyoning" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/canyoning-7-cascades" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/7-wasserfaelle-canyoning" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/7-cascades-canyoning" />
+  </url>
+
+  <!-- 7 Cascades Canyoning - French -->
+  <url>
+    <loc>https://www.horizonmru.com/fr/canyoning-7-cascades</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/7-cascades-canyoning" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/canyoning-7-cascades" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/7-wasserfaelle-canyoning" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/7-cascades-canyoning" />
+  </url>
+
+  <!-- 7 Cascades Canyoning - German -->
+  <url>
+    <loc>https://www.horizonmru.com/de/7-wasserfaelle-canyoning</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/7-cascades-canyoning" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/canyoning-7-cascades" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/7-wasserfaelle-canyoning" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/7-cascades-canyoning" />
   </url>
 
   <!-- 500 Feet Waterfall Trekking -->

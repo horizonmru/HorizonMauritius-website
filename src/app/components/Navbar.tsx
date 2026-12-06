@@ -35,7 +35,7 @@ export function Navbar() {
   const tourLinks = [
     { label: activities.pieterBoth, href: "/pieter-both-trekking" },
     { label: activities.sevenCascadesTrekking, href: localizedRoutes.sevenCascadesTrekking[language] },
-    { label: activities.sevenCascadesCanyoning, href: "/7-cascades-canyoning" },
+ { label: activities.sevenCascadesCanyoning, href: localizedRoutes.sevenCascadesCanyoning[language] },
     { label: activities.fiveHundredFeetTrekking, href: "/500-feet-waterfall-trekking" },
     { label: activities.fiveHundredFeetCanyoning, href: "/500-feet-waterfall-canyoning" },
   { label: activities.piton, href: "/piton-de-la-petite-riviere-noire" },

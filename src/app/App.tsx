@@ -88,11 +88,12 @@ export default function App() {
   useEffect(() => {
     const baseUrl = "https://www.horizonmru.com";
 
-    const multilingualPages = [
-      localizedRoutes.home,
-      localizedRoutes.leMorne,
-      localizedRoutes.sevenCascadesTrekking,
-    ];
+   const multilingualPages = [
+  localizedRoutes.home,
+  localizedRoutes.leMorne,
+  localizedRoutes.sevenCascadesTrekking,
+  localizedRoutes.sevenCascadesCanyoning,
+];
 
     const normalizePath = (path: string) =>
       path.replace(/\/+$/, "") || "/";
@@ -162,10 +163,9 @@ export default function App() {
         path="/pieter-both-trekking"
         element={<PieterBothPage />}
       />
-      <Route
-        path="/7-cascades-canyoning"
-        element={<SevenCascadesPage />}
-      />
+      <Route path={localizedRoutes.sevenCascadesCanyoning.en} element={<SevenCascadesPage />} />
+<Route path={localizedRoutes.sevenCascadesCanyoning.fr} element={<SevenCascadesPage />} />
+<Route path={localizedRoutes.sevenCascadesCanyoning.de} element={<SevenCascadesPage />} />
 <Route
   path="/500-feet-waterfall-canyoning"
   element={<FiveHundredFeetPage />}

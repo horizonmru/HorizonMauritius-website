@@ -6,7 +6,7 @@ import { getLanguage } from "../i18n/getLanguage";
 import { localizedRoutes } from "../i18n/routes";
 import { navigationTranslations } from "../i18n/navigation";
 
-const enabledLanguages: Language[] = ["en"];
+const enabledLanguages: Language[] = ["en", "fr", "de"];
 
 export function LanguageSelector() {
   const location = useLocation();

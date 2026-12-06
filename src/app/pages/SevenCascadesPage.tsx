@@ -1,17 +1,24 @@
 
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { getLanguage } from "../i18n/getLanguage";
+import { localizedRoutes } from "../i18n/routes";
+import { sevenCascadesCanyoningTranslations } from "../i18n/sevenCascadesCanyoning";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import canyonVideo from "../../assets/canyon-seven-cascades-720p-enhanced.mp4";
 
 export default function SevenCascadesPage() {
-  useEffect(() => {
-    document.title =
-    "7 Cascades Canyoning Mauritius | Tamarind Falls | HorizonMRU";
+  const location = useLocation();
+  const language = getLanguage(location.pathname);
+  const t = sevenCascadesCanyoningTranslations[language];
+  const homePath = localizedRoutes.home[language];
+  const trekkingPath = localizedRoutes.sevenCascadesTrekking[language];
 
-    const description =
-     "Experience guided canyoning at Tamarind Falls (7 Cascades) in Mauritius. Enjoy waterfall abseiling, natural pools and a 4-hour adventure with safety equipment.";
+  useEffect(() => {
+    document.title = t.seoTitle;
+
+    const description = t.seoDescription;
 
     let meta = document.querySelector('meta[name="description"]');
 
@@ -33,23 +40,22 @@ export default function SevenCascadesPage() {
       document.head.appendChild(canonical);
     }
 
-    canonical.setAttribute(
+        canonical.setAttribute(
       "href",
-      "https://www.horizonmru.com/7-cascades-canyoning"
+      "https://www.horizonmru.com" + localizedRoutes.sevenCascadesCanyoning[language]
     );
-  }, []);
+  }, [language, t]);
 
-  const whatsappLink = (activity: string) =>
+   const whatsappLink = () =>
     `https://wa.me/23057041742?text=${encodeURIComponent(
-      `Hello HorizonMRU, I would like to book the 7 Cascades ${activity}. Please provide availability.`
+      t.bookingMessage
     )}`;
 
-  const pricingCard = (
+    const pricingCard = (
     title: string,
     duration: string,
     mur: string,
-    eur: string,
-    activity: string
+    eur: string
   ) => (
     <div
       style={{
@@ -100,7 +106,7 @@ export default function SevenCascadesPage() {
       </p>
 
       <a
-        href={whatsappLink(activity)}
+href={whatsappLink()}
         target="_blank"
         rel="noopener noreferrer"
         style={{
@@ -113,7 +119,7 @@ export default function SevenCascadesPage() {
           borderRadius: "5px",
         }}
       >
-        Book on WhatsApp
+        {t.bookWhatsApp}
       </a>
     </div>
   );
@@ -145,7 +151,7 @@ export default function SevenCascadesPage() {
                 fontWeight: 600,
               }}
             >
-              HORIZONMRU · MAURITIUS
+              {t.eyebrow}
             </p>
 
             <h1
@@ -156,9 +162,7 @@ export default function SevenCascadesPage() {
                 margin: "20px 0",
               }}
             >
-             7 Cascades Canyoning
-<br />
-Tamarind Falls, Mauritius
+          {t.headingFirst}<br />{t.headingSecond}
             </h1>
 
             <p
@@ -168,31 +172,27 @@ Tamarind Falls, Mauritius
                 lineHeight: 1.8,
               }}
             >
-             Discover the thrill of guided canyoning at Tamarind
-Falls, also known as Tamarin Falls or 7 Cascades.
-Experience waterfall abseiling, natural pools and
-spectacular canyon scenery on a 4-hour adventure
-with HorizonMRU in Mauritius.
+          {t.introduction}
             </p>
 
             <p style={{ marginTop: "25px" }}>
               <strong style={{ color: "#E58A32" }}>
-                STARTING POINT
+               {t.locationLabel}
               </strong>
               <br />
-             Henrietta, Mauritius
+{t.location}
 </p>
 
 <p style={{ marginTop: "20px" }}>
   <strong style={{ color: "#E58A32" }}>
-    DURATION
+   {t.durationLabel}
   </strong>
   <br />
-  4 hours
+  {t.duration}
 </p>
 
             <a
-              href="https://wa.me/23057041742"
+              href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -205,7 +205,7 @@ with HorizonMRU in Mauritius.
                 textDecoration: "none",
               }}
             >
-             Book Your Canyoning Adventure
+             {t.bookMain}
             </a>
           </div>
         </section>
@@ -229,7 +229,7 @@ with HorizonMRU in Mauritius.
             }}
           >
             <source src={canyonVideo} type="video/mp4" />
-            Your browser does not support video playback.
+           {t.videoFallback}
           </video>
 
           <h2
@@ -239,16 +239,11 @@ with HorizonMRU in Mauritius.
               marginTop: "45px",
             }}
           >
-            Discover Canyoning at Tamarind Falls
+{t.discoverHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Located in the Henrietta region of Mauritius,
-Tamarind Falls, also known as Tamarin Falls or
-7 Cascades, offers a spectacular natural setting
-for canyoning. Discover cascading waterfalls,
-natural pools and dramatic canyon landscapes
-through a guided waterfall abseiling adventure.
+         {t.discoverDescription}
           </p>
 
           <h2
@@ -258,17 +253,15 @@ through a guided waterfall abseiling adventure.
               marginTop: "40px",
             }}
           >
-            Prefer Hiking at Tamarind Falls?
+{t.hikingHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-  If you prefer exploring the waterfalls on foot,
-  discover our guided Half Loop hike and Full
-  7 Cascades trekking experience.
+  {t.hikingDescription}
 </p>
 
 <Link
-  to="/7-cascades-trekking"
+to={trekkingPath}
   style={{
     display: "inline-block",
     marginTop: "15px",
@@ -277,7 +270,7 @@ through a guided waterfall abseiling adventure.
     textDecoration: "underline",
   }}
 >
-  Explore Tamarind Falls Hiking →
+ {t.hikingLink} →
 </Link>
 
           <h2
@@ -287,15 +280,11 @@ through a guided waterfall abseiling adventure.
               marginTop: "40px",
             }}
           >
-Guided Waterfall Abseiling and Canyoning
+{t.safetyHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Experience the canyon through a guided technical
-            descent. The experience includes technical support
-            and appropriate safety equipment, including a harness
-            and helmet. We place importance on preparation,
-            awareness and respect for the natural environment.
+            {t.safetyDescription}
           </p>
 
           {/* PRICING SECTION */}
@@ -316,7 +305,7 @@ Guided Waterfall Abseiling and Canyoning
                 textAlign: "center",
               }}
             >
-              HORIZONMRU · PRICING
+              {t.pricingEyebrow}
             </p>
 
             <h2
@@ -327,7 +316,7 @@ Guided Waterfall Abseiling and Canyoning
                 margin: "10px 0 12px",
               }}
             >
-             7 Cascades Canyoning Experience
+             {t.pricingHeading}
             </h2>
 
             <p
@@ -336,7 +325,7 @@ Guided Waterfall Abseiling and Canyoning
                 marginBottom: "30px",
               }}
             >
-              Prices per person · MUR and EUR
+{t.pricingDescription}
             </p>
 
             <div
@@ -345,13 +334,13 @@ Guided Waterfall Abseiling and Canyoning
                 justifyContent: "center",
               }}
             >
-              {pricingCard(
-                "Canyoning",
-                "4 hours",
-                "MUR 4,000",
-                "EUR 85",
-                "Canyoning - 4 hours"
+                            {pricingCard(
+                t.activityTitle,
+                t.duration,
+                t.priceMur,
+                t.priceEur
               )}
+
             </div>
 
             <p
@@ -362,8 +351,7 @@ Guided Waterfall Abseiling and Canyoning
                 lineHeight: 1.7,
               }}
             >
-              Contact HorizonMRU on WhatsApp to check availability
-              and arrange your adventure.
+             {t.availability}
             </p>
           </section>
 
@@ -374,17 +362,15 @@ Guided Waterfall Abseiling and Canyoning
               marginTop: "45px",
             }}
           >
-            Explore with HorizonMRU
+           {t.finalHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Our goal is to help you discover the beauty of
-            Mauritius, enjoy a rewarding outdoor adventure
-            and create positive holiday memories.
+           {t.finalDescription}
           </p>
 
           <Link
-            to="/"
+            to={homePath}
             style={{
               display: "inline-block",
               marginTop: "30px",
@@ -392,7 +378,7 @@ Guided Waterfall Abseiling and Canyoning
               fontWeight: 700,
             }}
           >
-            ← Back to HorizonMRU
+            ← {t.backHome}
           </Link>
         </section>
       </main>

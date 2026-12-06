@@ -353,7 +353,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
   to={({
     1: "/pieter-both-trekking",
     7: localizedRoutes.sevenCascadesTrekking[language],
-    8: "/7-cascades-canyoning",
+    8: localizedRoutes.sevenCascadesCanyoning[language],
     6: "/500-feet-waterfall-trekking",
     9: "/500-feet-waterfall-canyoning",
     5: "/piton-de-la-petite-riviere-noire",
