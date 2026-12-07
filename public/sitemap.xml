@@ -169,9 +169,31 @@
   </url>
 
 
-  <!-- Piton de la Petite Riviere Noire -->
+  <!-- Piton de la Petite Riviere Noire - English -->
   <url>
     <loc>https://www.horizonmru.com/piton-de-la-petite-riviere-noire</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/piton-de-la-petite-riviere-noire"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/randonnee-piton-riviere-noire"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/black-river-peak-wanderung"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/piton-de-la-petite-riviere-noire"/>
+  </url>
+
+  <!-- Piton de la Petite Riviere Noire - French -->
+  <url>
+    <loc>https://www.horizonmru.com/fr/randonnee-piton-riviere-noire</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/piton-de-la-petite-riviere-noire"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/randonnee-piton-riviere-noire"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/black-river-peak-wanderung"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/piton-de-la-petite-riviere-noire"/>
+  </url>
+
+  <!-- Piton de la Petite Riviere Noire - German -->
+  <url>
+    <loc>https://www.horizonmru.com/de/black-river-peak-wanderung</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/piton-de-la-petite-riviere-noire"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/randonnee-piton-riviere-noire"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/black-river-peak-wanderung"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/piton-de-la-petite-riviere-noire"/>
   </url>
 
   <!-- Corps de Garde Sunset Trekking -->

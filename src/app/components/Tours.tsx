@@ -123,22 +123,23 @@ const tours = [
     category: "Trekking" as Category,
     tag: "Trekking",
     title: "Piton de la Petite Rivière Noire",
-    subtitle: "Highest peak on the island — 828m",
+    subtitle: "Highest mountain in Mauritius - 828m",
     img: pitonPetiteRiviereNoireSummit,
     imgAlt: "Panoramic summit view over the mountains and coast of Mauritius",
     height: "828m (Highest Peak)",
-    difficulty: "Medium",
+    difficulty: "Moderate",
     difficultyColor: "#65C5DE",
-    startingPoint: "Parking Area Available",
-    duration: "~2 hours",
+    startingPoint: "Plaine Champagne Craft Market Parking",
+    duration: "4 hours",
     price: "MUR 2,000 / EUR 42",
-    provided: ["Expert Guide", "Safety Gear", "Parking Access"],
+    provided: ["Expert Guide", "Safety Supervision"],
     rating: 4.8,
     reviews: 93,
     description:
-      "Stand at the highest point in Mauritius. Piton de la Petite Rivière Noire sits at 828m and offers a trail accessible to moderately fit hikers, with parking available at the trailhead. The summit view is unmatched.",
+      "Reach the highest mountain in Mauritius at 828 metres on a guided 8 km return hike. This moderate 4-hour adventure welcomes physically active children aged 8 years and above, with professional guidance and attention to safety. No specialized technical equipment is required.",
     featured: false,
   },
+
   {
     id: 3,
     category: "Trekking" as Category,
@@ -320,7 +321,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
       {/* Body */}
       <div style={{ padding: "1.5rem", flex: 1, display: "flex", flexDirection: "column", gap: "0.75rem" }}>
         {/* Stars */}
-{tour.id !== 9 && tour.id !== 6 && (
+{tour.id !== 9 && tour.id !== 6 && tour.id !== 5 && (
         <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
           <Star className="w-3.5 h-3.5" style={{ fill: "#E58A32", color: "#E58A32" }} />
           <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.8rem", color: "#E58A32", fontWeight: 600 }}>
@@ -354,7 +355,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
     8: localizedRoutes.sevenCascadesCanyoning[language],
     6: localizedRoutes.fiveHundredFeetTrekking[language],
     9: localizedRoutes.fiveHundredFeetCanyoning[language],
-    5: "/piton-de-la-petite-riviere-noire",
+    5: localizedRoutes.pitonPetiteRiviereNoire[language],
     3: "/corps-de-garde-sunset-trekking",
     4: localizedRoutes.leMorne[language],
   } as Record<number, string>)[tour.id] ?? "/#tours"}

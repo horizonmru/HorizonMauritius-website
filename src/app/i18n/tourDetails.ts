@@ -92,15 +92,14 @@ export const tourDetails = {
       imgAlt: "Vue panoramique sur les montagnes et le littoral de Maurice",
       height: "828 m — Point culminant",
       difficulty: "Modérée",
-      startingPoint: "Parking disponible",
-      duration: "~2 heures",
+      startingPoint: "Parking du marché artisanal de Plaine Champagne",
+      duration: "4 heures",
       provided: [
         "Guide expérimenté",
-        "Équipement de sécurité",
-        "Accès au parking",
+        "Surveillance de la sécurité",
       ],
       description:
-        "Atteignez le point culminant de l'île Maurice. Le Piton de la Petite Rivière Noire s'élève à 828 mètres et propose un sentier accessible aux randonneurs ayant une condition physique moyenne, avec un parking au départ. La vue depuis le sommet est exceptionnelle.",
+        "Atteignez le plus haut sommet de Maurice à 828 mètres lors d'une randonnée guidée de 8 km aller-retour. Cette aventure de difficulté modérée dure environ 4 heures et accueille les enfants physiquement actifs dès 8 ans, avec un accompagnement professionnel et une attention particulière à la sécurité. Aucun équipement technique spécialisé n'est nécessaire.",
     },
 
     3: {
@@ -226,19 +225,18 @@ export const tourDetails = {
 
     5: {
       title: "Piton de la Petite Rivière Noire",
-      subtitle: "Der höchste Gipfel von Mauritius — 828 m",
+      subtitle: "Der höchste Berg auf Mauritius — 828 m",
       imgAlt: "Panoramablick auf die Berge und Küste von Mauritius",
       height: "828 m — Höchster Gipfel",
       difficulty: "Mittelschwer",
-      startingPoint: "Parkplatz vorhanden",
-      duration: "~2 Stunden",
+      startingPoint: "Parkplatz am Kunsthandwerksmarkt Plaine Champagne",
+      duration: "4 Stunden",
       provided: [
         "Erfahrener Guide",
-        "Sicherheitsausrüstung",
-        "Parkmöglichkeit",
+        "Sicherheitsbetreuung",
       ],
       description:
-        "Erreichen Sie den höchsten Punkt von Mauritius. Der Piton de la Petite Rivière Noire ist 828 Meter hoch und bietet einen Wanderweg für Menschen mit durchschnittlicher Kondition. Am Ausgangspunkt stehen Parkmöglichkeiten zur Verfügung. Der Ausblick vom Gipfel ist einzigartig.",
+        "Besteigen Sie den höchsten Berg auf Mauritius mit 828 Metern bei einer geführten Wanderung von insgesamt 8 km. Dieses mittelschwere, etwa 4-stündige Abenteuer eignet sich auch für körperlich aktive Kinder ab 8 Jahren. Professionelle Führung und Sicherheit stehen im Mittelpunkt. Eine spezielle technische Ausrüstung ist nicht erforderlich.",
     },
 
     3: {

@@ -34,4 +34,9 @@ export const localizedRoutes = {
     fr: "/fr/randonnee-cascade-500-pieds",
     de: "/de/500-feet-wasserfall-wanderung",
   },
+  pitonPetiteRiviereNoire: {
+    en: "/piton-de-la-petite-riviere-noire",
+    fr: "/fr/randonnee-piton-riviere-noire",
+    de: "/de/black-river-peak-wanderung",
+  },
 } as const;

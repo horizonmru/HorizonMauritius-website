@@ -1,4 +1,4 @@
-﻿import { getLanguage } from "./i18n/getLanguage";
+import { getLanguage } from "./i18n/getLanguage";
 import { localizedRoutes } from "./i18n/routes";
 import { homeSeoTranslations } from "./i18n/homeSeo";
 
@@ -96,6 +96,7 @@ export default function App() {
   localizedRoutes.pieterBoth,
   localizedRoutes.fiveHundredFeetCanyoning,
   localizedRoutes.fiveHundredFeetTrekking,
+  localizedRoutes.pitonPetiteRiviereNoire,
 ];
     const normalizePath = (path: string) =>
       path.replace(/\/+$/, "") || "/";
@@ -173,10 +174,9 @@ export default function App() {
 <Route path={localizedRoutes.fiveHundredFeetTrekking.en} element={<FiveHundredFeetTrekkingPage />} />
 <Route path={localizedRoutes.fiveHundredFeetTrekking.fr} element={<FiveHundredFeetTrekkingPage />} />
 <Route path={localizedRoutes.fiveHundredFeetTrekking.de} element={<FiveHundredFeetTrekkingPage />} />
-<Route
-  path="/piton-de-la-petite-riviere-noire"
-  element={<PitonPetiteRiviereNoirePage />}
-/>
+<Route path={localizedRoutes.pitonPetiteRiviereNoire.en} element={<PitonPetiteRiviereNoirePage />} />
+<Route path={localizedRoutes.pitonPetiteRiviereNoire.fr} element={<PitonPetiteRiviereNoirePage />} />
+<Route path={localizedRoutes.pitonPetiteRiviereNoire.de} element={<PitonPetiteRiviereNoirePage />} />
 <Route path={localizedRoutes.sevenCascadesTrekking.en} element={<SevenCascadesTrekkingPage />} />
 <Route path={localizedRoutes.sevenCascadesTrekking.fr} element={<SevenCascadesTrekkingPage />} />
 <Route path={localizedRoutes.sevenCascadesTrekking.de} element={<SevenCascadesTrekkingPage />} />

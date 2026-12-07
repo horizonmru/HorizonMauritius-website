@@ -38,7 +38,7 @@ export function Navbar() {
  { label: activities.sevenCascadesCanyoning, href: localizedRoutes.sevenCascadesCanyoning[language] },
     { label: activities.fiveHundredFeetTrekking, href: localizedRoutes.fiveHundredFeetTrekking[language] },
    { label: activities.fiveHundredFeetCanyoning, href: localizedRoutes.fiveHundredFeetCanyoning[language] },
-  { label: activities.piton, href: "/piton-de-la-petite-riviere-noire" },
+  { label: activities.piton, href: localizedRoutes.pitonPetiteRiviereNoire[language] },
     { label: activities.corpsDeGarde, href: "/corps-de-garde-sunset-trekking" },
     { label: activities.leMorne, href: localizedRoutes.leMorne[language] },
   ];

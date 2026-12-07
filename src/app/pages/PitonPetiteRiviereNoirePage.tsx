@@ -1,19 +1,29 @@
-
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
+import { getLanguage } from "../i18n/getLanguage";
+import { localizedRoutes } from "../i18n/routes";
+import { pitonPetiteRiviereNoireTranslations } from "../i18n/pitonPetiteRiviereNoire";
 import pitonImage from "../../assets/piton-petite-riviere-noire-summit.webp";
 
 export default function PitonPetiteRiviereNoirePage() {
+  const { pathname } = useLocation();
+  const language = getLanguage(pathname);
+  const t = pitonPetiteRiviereNoireTranslations[language];
+
+  const homePath = localizedRoutes.home[language];
+
+  const whatsappLink =
+    "https://wa.me/23057041742?text=" +
+    encodeURIComponent(t.bookingMessage);
+
   useEffect(() => {
-    document.title =
-"Black River Peak Hiking Mauritius | HorizonMRU";
+    document.title = t.seoTitle;
 
-   const description =
-  "Hike Black River Peak (Piton de la Petite Rivière Noire), the highest mountain in Mauritius at 828 metres, on a guided 2-hour adventure with HorizonMRU.";
-
-    let meta = document.querySelector('meta[name="description"]');
+    let meta = document.querySelector(
+      'meta[name="description"]'
+    );
 
     if (!meta) {
       meta = document.createElement("meta");
@@ -21,7 +31,7 @@ export default function PitonPetiteRiviereNoirePage() {
       document.head.appendChild(meta);
     }
 
-    meta.setAttribute("content", description);
+    meta.setAttribute("content", t.seoDescription);
 
     let canonical = document.querySelector(
       'link[rel="canonical"]'
@@ -35,9 +45,70 @@ export default function PitonPetiteRiviereNoirePage() {
 
     canonical.setAttribute(
       "href",
-      "https://www.horizonmru.com/piton-de-la-petite-riviere-noire"
+      `https://www.horizonmru.com${localizedRoutes.pitonPetiteRiviereNoire[language]}`
     );
-  }, []);
+  }, [language, t]);
+
+  const facts = [
+    {
+      label: t.heightLabel,
+      value: t.height,
+    },
+    {
+      label: t.durationLabel,
+      value: t.duration,
+    },
+    {
+      label: t.distanceLabel,
+      value: t.distance,
+    },
+    {
+      label: t.difficultyLabel,
+      value: t.difficulty,
+    },
+    {
+      label: t.activityLabel,
+      value: t.activity,
+    },
+    {
+      label: t.meetingPointLabel,
+      value: t.meetingPoint,
+    },
+    {
+      label: t.ageLabel,
+      value: t.age,
+    },
+  ];
+
+  const sectionHeadingStyle = {
+    fontFamily: "'Oswald', sans-serif",
+    fontSize: "clamp(1.7rem, 4vw, 2rem)",
+    marginTop: "45px",
+    marginBottom: "18px",
+    color: "#174B35",
+    overflowWrap: "break-word" as const,
+  };
+
+  const paragraphStyle = {
+    lineHeight: 1.9,
+    maxWidth: "850px",
+    fontSize: "1rem",
+  };
+
+  const bookingButtonStyle = {
+    display: "inline-block",
+    marginTop: "25px",
+    padding: "14px 28px",
+    background: "#E58A32",
+    color: "#263238",
+    fontWeight: 700,
+    textDecoration: "none",
+    borderRadius: "5px",
+    textAlign: "center" as const,
+    maxWidth: "100%",
+    boxSizing: "border-box" as const,
+    overflowWrap: "break-word" as const,
+  };
 
   return (
     <div
@@ -51,6 +122,7 @@ export default function PitonPetiteRiviereNoirePage() {
       <Navbar />
 
       <main>
+        {/* HERO SECTION */}
         <section
           style={{
             padding: "140px 24px 70px",
@@ -58,7 +130,12 @@ export default function PitonPetiteRiviereNoirePage() {
             color: "#F5F3EB",
           }}
         >
-          <div style={{ maxWidth: "1100px", margin: "auto" }}>
+          <div
+            style={{
+              maxWidth: "1100px",
+              margin: "auto",
+            }}
+          >
             <p
               style={{
                 color: "#E58A32",
@@ -66,81 +143,90 @@ export default function PitonPetiteRiviereNoirePage() {
                 fontWeight: 600,
               }}
             >
-              HORIZONMRU - MAURITIUS
+              {t.eyebrow}
             </p>
 
             <h1
               style={{
                 fontFamily: "'Oswald', sans-serif",
-                fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
-                lineHeight: 1.1,
+                fontSize: "clamp(2.2rem, 6vw, 4.5rem)",
+                lineHeight: 1.15,
                 margin: "20px 0",
+                overflowWrap: "break-word",
               }}
             >
-              Piton de la Petite Rivière Noire
-<br />
-Black River Peak Hiking
+              {t.headingFirst}
+              <br />
+              {t.headingSecond}
             </h1>
 
             <p
               style={{
-                maxWidth: "700px",
+                maxWidth: "850px",
                 fontSize: "1.1rem",
                 lineHeight: 1.8,
               }}
             >
-          Discover Black River Peak, also known as Piton de la Petite
-Rivière Noire, the highest mountain in Mauritius at 828 metres
-above sea level. Join HorizonMRU for a guided hiking adventure
-through beautiful natural landscapes and enjoy spectacular
-panoramic views from the island's highest summit. This rewarding
-mountain experience takes approximately two hours.
+              {t.introduction}
             </p>
 
+            {/* ACTIVITY INFORMATION */}
             <div
               style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "30px",
+                display: "grid",
+                gridTemplateColumns:
+                  "repeat(auto-fit, minmax(min(100%, 210px), 1fr))",
+                gap: "16px",
                 marginTop: "35px",
               }}
             >
-              <div>
-                <strong style={{ color: "#E58A32" }}>ELEVATION</strong>
-                <p>828 metres</p>
-              </div>
+              {facts.map((fact) => (
+                <div
+                  key={fact.label}
+                  style={{
+                    background: "rgba(255,255,255,0.06)",
+                    border: "1px solid rgba(255,255,255,0.15)",
+                    borderRadius: "8px",
+                    padding: "18px",
+                    minWidth: 0,
+                  }}
+                >
+                  <strong
+                    style={{
+                      color: "#E58A32",
+                      fontSize: "0.8rem",
+                      letterSpacing: "1px",
+                      overflowWrap: "break-word",
+                    }}
+                  >
+                    {fact.label}
+                  </strong>
 
-              <div>
-                <strong style={{ color: "#E58A32" }}>DURATION</strong>
-                <p>Approximately 2 hours</p>
-              </div>
-
-              <div>
-                <strong style={{ color: "#E58A32" }}>DIFFICULTY</strong>
-                <p>Medium</p>
-              </div>
+                  <p
+                    style={{
+                      margin: "8px 0 0",
+                      lineHeight: 1.6,
+                      overflowWrap: "break-word",
+                    }}
+                  >
+                    {fact.value}
+                  </p>
+                </div>
+              ))}
             </div>
 
             <a
-              href="https://wa.me/23057041742?text=Hello%20HorizonMRU%2C%20I%20would%20like%20to%20book%20the%20Piton%20de%20la%20Petite%20Riviere%20Noire%20trek."
+              href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                display: "inline-block",
-                marginTop: "25px",
-                padding: "14px 28px",
-                background: "#E58A32",
-                color: "#263238",
-                fontWeight: 700,
-                textDecoration: "none",
-                borderRadius: "5px",
-              }}
+              style={bookingButtonStyle}
             >
-              Book Your Black River Peak Hike
+              {t.bookMain}
             </a>
           </div>
         </section>
 
+        {/* MAIN CONTENT */}
         <section
           style={{
             maxWidth: "1100px",
@@ -148,9 +234,11 @@ mountain experience takes approximately two hours.
             padding: "65px 24px",
           }}
         >
+          {/* EXISTING SUMMIT PHOTOGRAPH */}
           <img
             src={pitonImage}
-            alt="Summit landscape at Piton de la Petite Rivière Noire in Mauritius"
+            alt={t.imageAlt}
+            decoding="async"
             style={{
               width: "100%",
               maxHeight: "550px",
@@ -160,77 +248,243 @@ mountain experience takes approximately two hours.
             }}
           />
 
-          <h2
+          {/* MOUNTAIN INTRODUCTION */}
+          <h2 style={sectionHeadingStyle}>
+            {t.discoverHeading}
+          </h2>
+
+          <p style={paragraphStyle}>
+            {t.discoverDescription}
+          </p>
+
+          {/* HIKING ITINERARY */}
+          <h2 style={sectionHeadingStyle}>
+            {t.itineraryHeading}
+          </h2>
+
+          <div
             style={{
-              fontFamily: "'Oswald', sans-serif",
-              fontSize: "2rem",
+              display: "grid",
+              gridTemplateColumns:
+                "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+              gap: "20px",
+            }}
+          >
+            {t.itinerary.map((step) => (
+              <article
+                key={step.title}
+                style={{
+                  background: "#FFFFFF",
+                  padding: "24px",
+                  borderRadius: "8px",
+                  borderLeft: "4px solid #E58A32",
+                  minWidth: 0,
+                }}
+              >
+                <h3
+                  style={{
+                    fontFamily: "'Oswald', sans-serif",
+                    fontSize: "1.3rem",
+                    color: "#174B35",
+                    margin: "0 0 12px",
+                    overflowWrap: "break-word",
+                  }}
+                >
+                  {step.title}
+                </h3>
+
+                <p
+                  style={{
+                    lineHeight: 1.8,
+                    margin: 0,
+                  }}
+                >
+                  {step.description}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          {/* FAMILY-FRIENDLY EXPERIENCE */}
+          <div
+            style={{
               marginTop: "45px",
+              padding: "28px",
+              background: "#E8EFE7",
+              borderRadius: "10px",
+              borderLeft: "4px solid #174B35",
             }}
           >
-          Discover Black River Peak, the Highest Mountain in Mauritius
+            <h2
+              style={{
+                ...sectionHeadingStyle,
+                marginTop: 0,
+              }}
+            >
+              {t.familyHeading}
+            </h2>
+
+            <p
+              style={{
+                ...paragraphStyle,
+                marginBottom: 0,
+              }}
+            >
+              {t.familyDescription}
+            </p>
+          </div>
+
+          {/* SAFETY */}
+          <h2 style={sectionHeadingStyle}>
+            {t.safetyHeading}
           </h2>
 
-          <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-           Rising to 828 metres, Black River Peak, also known as
-Piton de la Petite Rivière Noire, is the highest mountain
-in Mauritius. This guided hike offers an opportunity to
-explore the island's natural mountain environment and
-discover its impressive landscapes from a different
-perspective with a local guide.
+          <p style={paragraphStyle}>
+            {t.safetyDescription}
           </p>
 
-          <h2
+          {/* FITNESS REQUIREMENTS */}
+          <h2 style={sectionHeadingStyle}>
+            {t.requirementsHeading}
+          </h2>
+
+          <p style={paragraphStyle}>
+            {t.requirementsDescription}
+          </p>
+
+          {/* EQUIPMENT AND INCLUSIONS */}
+          <div
             style={{
-              fontFamily: "'Oswald', sans-serif",
-              fontSize: "2rem",
+              display: "grid",
+              gridTemplateColumns:
+                "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+              gap: "24px",
               marginTop: "40px",
             }}
           >
-            Your Guided Black River Peak Hiking Experience
+            <section
+              style={{
+                background: "#FFFFFF",
+                borderRadius: "10px",
+                padding: "25px",
+                borderTop: "4px solid #E58A32",
+                minWidth: 0,
+              }}
+            >
+              <h2
+                style={{
+                  ...sectionHeadingStyle,
+                  marginTop: 0,
+                }}
+              >
+                {t.equipmentHeading}
+              </h2>
+
+              <ul
+                style={{
+                  paddingLeft: "22px",
+                  marginBottom: 0,
+                  listStyleType: "disc",
+                  lineHeight: 1.9,
+                }}
+              >
+                {t.equipment.map((item) => (
+                  <li
+                    key={item}
+                    style={{
+                      marginBottom: "8px",
+                    }}
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section
+              style={{
+                background: "#FFFFFF",
+                borderRadius: "10px",
+                padding: "25px",
+                borderTop: "4px solid #174B35",
+                minWidth: 0,
+              }}
+            >
+              <h2
+                style={{
+                  ...sectionHeadingStyle,
+                  marginTop: 0,
+                }}
+              >
+                {t.includedHeading}
+              </h2>
+
+              <ul
+                style={{
+                  paddingLeft: "22px",
+                  marginBottom: 0,
+                  listStyleType: "disc",
+                  lineHeight: 1.9,
+                }}
+              >
+                {t.included.map((item) => (
+                  <li
+                    key={item}
+                    style={{
+                      marginBottom: "8px",
+                    }}
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+
+          {/* FREQUENTLY ASKED QUESTIONS */}
+          <h2 style={sectionHeadingStyle}>
+            {t.faqHeading}
           </h2>
 
-          <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            The trek usually takes approximately two hours.
-            With a medium difficulty level, it is a rewarding
-            mountain experience for visitors with a reasonable
-            level of fitness. Parking is available near the
-            starting area.
-          </p>
-
-          <h2
+          <div
             style={{
-              fontFamily: "'Oswald', sans-serif",
-              fontSize: "2rem",
-              marginTop: "40px",
+              display: "grid",
+              gap: "12px",
             }}
           >
-            Safety and environmental awareness
-          </h2>
+            {t.faqs.map((faq) => (
+              <details
+                key={faq.question}
+                style={{
+                  background: "#FFFFFF",
+                  border: "1px solid #D8DED5",
+                  borderRadius: "8px",
+                  padding: "18px 20px",
+                }}
+              >
+                <summary
+                  style={{
+                    cursor: "pointer",
+                    fontWeight: 700,
+                    color: "#174B35",
+                    lineHeight: 1.6,
+                    overflowWrap: "break-word",
+                  }}
+                >
+                  {faq.question}
+                </summary>
 
-          <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Our guided experience places importance on safety,
-            awareness and respect for the natural environment.
-            Follow your guide's instructions, stay on the
-            appropriate trail and help us preserve the beauty
-            of Mauritius.
-          </p>
-
-          <h2
-            style={{
-              fontFamily: "'Oswald', sans-serif",
-              fontSize: "2rem",
-              marginTop: "40px",
-            }}
-          >
-            Discover Mauritius with HorizonMRU
-          </h2>
-
-          <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Enjoy a memorable mountain experience with HorizonMRU.
-            We want visitors to discover the island, appreciate
-            its natural heritage and create positive memories
-            along the way.
-          </p>
+                <p
+                  style={{
+                    lineHeight: 1.8,
+                    margin: "15px 0 0",
+                  }}
+                >
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
 
           {/* PRICING SECTION */}
           <section
@@ -250,21 +504,27 @@ perspective with a local guide.
                 fontWeight: 700,
               }}
             >
-              HORIZONMRU - PRICING
+              {t.pricingEyebrow}
             </p>
 
             <h2
               style={{
                 fontFamily: "'Oswald', sans-serif",
-                fontSize: "2.3rem",
+                fontSize: "clamp(1.8rem, 4vw, 2.3rem)",
                 margin: "10px 0 25px",
+                overflowWrap: "break-word",
               }}
             >
-              Piton de la Petite Rivière Noire
+              {t.pricingHeading}
             </h2>
 
-            <p style={{ fontSize: "1rem", marginBottom: "8px" }}>
-              Price per person
+            <p
+              style={{
+                fontSize: "1rem",
+                marginBottom: "8px",
+              }}
+            >
+              {t.pricingDescription}
             </p>
 
             <p
@@ -275,34 +535,31 @@ perspective with a local guide.
                 margin: "8px 0",
               }}
             >
-              MUR 2,000
+              {t.priceMur}
             </p>
 
-            <p style={{ fontSize: "1.3rem", marginTop: "0" }}>
-              EUR 42
+            <p
+              style={{
+                fontSize: "1.3rem",
+                marginTop: 0,
+              }}
+            >
+              {t.priceEur}
             </p>
 
             <a
-              href="https://wa.me/23057041742?text=Hello%20HorizonMRU%2C%20I%20would%20like%20to%20book%20the%20Piton%20de%20la%20Petite%20Riviere%20Noire%20trek."
+              href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                display: "inline-block",
-                marginTop: "20px",
-                padding: "14px 30px",
-                background: "#E58A32",
-                color: "#263238",
-                fontWeight: 700,
-                textDecoration: "none",
-                borderRadius: "5px",
-              }}
+              style={bookingButtonStyle}
             >
-              Book on WhatsApp
+              {t.bookWhatsApp}
             </a>
           </section>
 
+          {/* LOCALIZED HOME LINK */}
           <Link
-            to="/"
+            to={homePath}
             style={{
               display: "inline-block",
               marginTop: "30px",
@@ -310,7 +567,7 @@ perspective with a local guide.
               fontWeight: 700,
             }}
           >
-            Back to HorizonMRU
+            {t.backHome}
           </Link>
         </section>
       </main>
