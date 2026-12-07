@@ -216,7 +216,7 @@ export default function FiveHundredFeetPage() {
           </p>
 
           <Link
-            to="/500-feet-waterfall-trekking"
+            to={localizedRoutes.fiveHundredFeetTrekking[language]}
             style={{
               display: "inline-block",
               marginTop: "15px",

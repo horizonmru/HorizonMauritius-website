@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { LazyVideo } from "./LazyVideo";
 import { Link, useLocation } from "react-router-dom";
 import { getLanguage } from "../i18n/getLanguage";
@@ -83,21 +83,19 @@ const tours = [
     id: 6,
     category: "Waterfalls" as Category,
     tag: "Waterfall",
-    title: "500 Feet Waterfall",
-    subtitle: "Mauritius' legendary hidden waterfall",
+    title: "500 Feet Waterfall Trekking",
+    subtitle: "Cascade 500 Pieds — Guided Waterfall Hike",
     img: fiveHundredFeetWaterfall,
-    imgAlt: "Tall tiered waterfall cascading through a lush Mauritian gorge",
-    height: "~165m drop",
-    difficulty: "Easy–Moderate",
+    imgAlt: "Cascade 500 Pieds waterfall in Mauritius surrounded by tropical forest",
+    height: "165 m",
+    difficulty: "Moderate",
     difficultyColor: "#65C5DE",
-    startingPoint: "Guide-led Access",
-    duration: "Half-day",
+    startingPoint: "Alexandra Falls Parking",
+    duration: "3–4 hours · 4 km",
     price: "MUR 2,500 / EUR 50",
-    provided: ["Expert Guide", "Trail Navigation", "Safety Support"],
-    rating: 4.9,
-    reviews: 78,
+    provided: ["Expert Guide", "Rope and Ladder Support", "Safety Support"],
     description:
-      "Known for its raw, natural atmosphere and sheer drama, the 500 Feet Waterfall is one of Mauritius' best-kept secrets. Trek through lush tropical forest before arriving at one of the island's most breathtaking natural spectacles.",
+      "Discover Cascade 500 Pieds, one of Mauritius' most spectacular waterfalls, on a guided 4 km hike. Explore the top of the waterfall before following a tropical trail towards its base, with professional guide support and rope or ladder assistance where required. Access to the base depends on authorized access and safe conditions.",
     featured: false,
   },
   {
@@ -322,7 +320,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
       {/* Body */}
       <div style={{ padding: "1.5rem", flex: 1, display: "flex", flexDirection: "column", gap: "0.75rem" }}>
         {/* Stars */}
-{tour.id !== 9 && (
+{tour.id !== 9 && tour.id !== 6 && (
         <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
           <Star className="w-3.5 h-3.5" style={{ fill: "#E58A32", color: "#E58A32" }} />
           <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.8rem", color: "#E58A32", fontWeight: 600 }}>
@@ -354,7 +352,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
    1: localizedRoutes.pieterBoth[language],
     7: localizedRoutes.sevenCascadesTrekking[language],
     8: localizedRoutes.sevenCascadesCanyoning[language],
-    6: "/500-feet-waterfall-trekking",
+    6: localizedRoutes.fiveHundredFeetTrekking[language],
     9: localizedRoutes.fiveHundredFeetCanyoning[language],
     5: "/piton-de-la-petite-riviere-noire",
     3: "/corps-de-garde-sunset-trekking",

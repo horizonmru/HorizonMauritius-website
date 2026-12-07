@@ -53,20 +53,20 @@ export const tourDetails = {
     },
 
     6: {
-      title: "Randonnée à la cascade de 500 pieds",
-      subtitle: "La légendaire cascade cachée de Maurice",
-      imgAlt: "Grande cascade à plusieurs niveaux au cœur d'une gorge verdoyante",
-      height: "Chute d'environ 165 m",
-      difficulty: "Facile à modérée",
-      startingPoint: "Accès accompagné par un guide",
-      duration: "Demi-journée",
+      title: "Randonnée Cascade 500 Pieds",
+      subtitle: "Randonnée guidée vers une cascade spectaculaire de Maurice",
+      imgAlt: "Cascade 500 Pieds à Maurice entourée d'une forêt tropicale",
+      height: "165 m",
+      difficulty: "Modérée",
+      startingPoint: "Parking d'Alexandra Falls",
+      duration: "3–4 heures · 4 km",
       provided: [
         "Guide expérimenté",
-        "Orientation sur les sentiers",
-        "Assistance pour la sécurité",
+        "Assistance avec cordes et échelles",
+        "Accompagnement pour la sécurité",
       ],
       description:
-        "Connue pour son caractère sauvage et spectaculaire, la cascade de 500 pieds est l'un des trésors cachés de l'île Maurice. Traversez une forêt tropicale luxuriante avant de découvrir l'un des plus beaux spectacles naturels de l'île.",
+        "Découvrez la Cascade 500 Pieds, l'une des cascades les plus spectaculaires de l'île Maurice, lors d'une randonnée guidée de 4 km. Explorez d'abord le sommet de la cascade avant de suivre un sentier tropical vers son pied, avec un accompagnement professionnel et une assistance par cordes ou échelles si nécessaire. L'accès au pied de la cascade dépend des autorisations et des conditions de sécurité.",
     },
 
     9: {
@@ -190,21 +190,21 @@ export const tourDetails = {
         "Entdecken Sie die berühmten 7 Wasserfälle von Mauritius bei einem aufregenden Canyoning-Abenteuer. Seilen Sie sich an Wasserfällen ab, gleiten Sie durch natürliche Wasserrutschen und tauchen Sie in kristallklare Wasserbecken ein. Erfahrene Guides begleiten Sie während des gesamten Abenteuers.",
     },
 
-    6: {
-      title: "500 Feet Wasserfall Wanderung",
-      subtitle: "Der legendäre versteckte Wasserfall von Mauritius",
-      imgAlt: "Mehrstufiger Wasserfall in einer üppig bewachsenen Schlucht",
-      height: "Ca. 165 m Fallhöhe",
-      difficulty: "Leicht bis mittelschwer",
-      startingPoint: "Zugang mit Guide",
-      duration: "Halbtagesausflug",
+      6: {
+      title: "500 Feet Wasserfall-Wanderung",
+      subtitle: "Cascade 500 Pieds — Geführte Wanderung auf Mauritius",
+      imgAlt: "Cascade 500 Pieds Wasserfall auf Mauritius inmitten tropischer Vegetation",
+      height: "165 m",
+      difficulty: "Mittelschwer",
+      startingPoint: "Parkplatz Alexandra Falls",
+      duration: "3–4 Stunden · 4 km",
       provided: [
         "Erfahrener Guide",
-        "Orientierung auf Wanderwegen",
-        "Sicherheitsunterstützung",
+        "Unterstützung mit Seilen und Leitern",
+        "Sicherheitsbetreuung",
       ],
       description:
-        "Der 500 Feet Wasserfall zählt mit seiner wilden und beeindruckenden Naturkulisse zu den verborgenen Schätzen von Mauritius. Wandern Sie durch üppigen tropischen Wald und entdecken Sie eines der schönsten Naturschauspiele der Insel.",
+        "Entdecken Sie die Cascade 500 Pieds, einen der spektakulärsten Wasserfälle von Mauritius, bei einer geführten 4-km-Wanderung. Erkunden Sie zunächst den oberen Bereich des Wasserfalls und folgen Sie anschließend einem tropischen Wanderweg in Richtung seines Fußes. Professionelle Guides unterstützen Sie bei Bedarf mit Seilen oder Leitern. Der Zugang zum Fuß des Wasserfalls hängt von den Genehmigungen und sicheren Bedingungen ab.",
     },
 
     9: {

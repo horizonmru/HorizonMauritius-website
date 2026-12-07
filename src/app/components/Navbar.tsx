@@ -1,4 +1,4 @@
-﻿import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { getLanguage } from "../i18n/getLanguage";
 import { localizedRoutes } from "../i18n/routes";
 import { navigationTranslations } from "../i18n/navigation";
@@ -36,7 +36,7 @@ export function Navbar() {
    { label: activities.pieterBoth, href: localizedRoutes.pieterBoth[language] },
     { label: activities.sevenCascadesTrekking, href: localizedRoutes.sevenCascadesTrekking[language] },
  { label: activities.sevenCascadesCanyoning, href: localizedRoutes.sevenCascadesCanyoning[language] },
-    { label: activities.fiveHundredFeetTrekking, href: "/500-feet-waterfall-trekking" },
+    { label: activities.fiveHundredFeetTrekking, href: localizedRoutes.fiveHundredFeetTrekking[language] },
    { label: activities.fiveHundredFeetCanyoning, href: localizedRoutes.fiveHundredFeetCanyoning[language] },
   { label: activities.piton, href: "/piton-de-la-petite-riviere-noire" },
     { label: activities.corpsDeGarde, href: "/corps-de-garde-sunset-trekking" },

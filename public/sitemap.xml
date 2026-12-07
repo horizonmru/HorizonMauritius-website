@@ -113,9 +113,31 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/7-cascades-canyoning" />
   </url>
 
-  <!-- 500 Feet Waterfall Trekking -->
+  <!-- 500 Feet Waterfall Trekking - English -->
   <url>
     <loc>https://www.horizonmru.com/500-feet-waterfall-trekking</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/500-feet-waterfall-trekking" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/randonnee-cascade-500-pieds" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/500-feet-wasserfall-wanderung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/500-feet-waterfall-trekking" />
+  </url>
+
+  <!-- 500 Feet Waterfall Trekking - French -->
+  <url>
+    <loc>https://www.horizonmru.com/fr/randonnee-cascade-500-pieds</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/500-feet-waterfall-trekking" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/randonnee-cascade-500-pieds" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/500-feet-wasserfall-wanderung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/500-feet-waterfall-trekking" />
+  </url>
+
+  <!-- 500 Feet Waterfall Trekking - German -->
+  <url>
+    <loc>https://www.horizonmru.com/de/500-feet-wasserfall-wanderung</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/500-feet-waterfall-trekking" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/randonnee-cascade-500-pieds" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/500-feet-wasserfall-wanderung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/500-feet-waterfall-trekking" />
   </url>
 
 

@@ -1,17 +1,23 @@
-
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
+import { getLanguage } from "../i18n/getLanguage";
+import { localizedRoutes } from "../i18n/routes";
+import { fiveHundredFeetTrekkingTranslations } from "../i18n/fiveHundredFeetTrekking";
 import waterfallImage from "../../assets/500-feet-waterfall-final.webp";
 
 export default function FiveHundredFeetTrekkingPage() {
-  useEffect(() => {
-    document.title =
-      "500 Feet Waterfall Hiking Mauritius | HorizonMRU";
+  const { pathname } = useLocation();
+  const language = getLanguage(pathname);
+  const t = fiveHundredFeetTrekkingTranslations[language];
 
-    const description =
-      "Discover 500 Feet Waterfall in Mauritius on a guided half-day hike with HorizonMRU. Explore tropical trails, spectacular waterfall views and natural landscapes.";
+  const homePath = localizedRoutes.home[language];
+  const canyoningPath =
+    localizedRoutes.fiveHundredFeetCanyoning[language];
+
+  useEffect(() => {
+    document.title = t.seoTitle;
 
     let meta = document.querySelector(
       'meta[name="description"]'
@@ -23,7 +29,7 @@ export default function FiveHundredFeetTrekkingPage() {
       document.head.appendChild(meta);
     }
 
-    meta.content = description;
+    meta.content = t.seoDescription;
 
     let canonical = document.querySelector(
       'link[rel="canonical"]'
@@ -36,14 +42,34 @@ export default function FiveHundredFeetTrekkingPage() {
     }
 
     canonical.href =
-      "https://www.horizonmru.com/500-feet-waterfall-trekking";
-  }, []);
+      `https://www.horizonmru.com${localizedRoutes.fiveHundredFeetTrekking[language]}`;
+  }, [language, t]);
 
   const whatsappLink =
     "https://wa.me/23057041742?text=" +
-    encodeURIComponent(
-      "Hello HorizonMRU, I am interested in the 500 Feet Waterfall Trekking adventure."
-    );
+    encodeURIComponent(t.bookingMessage);
+
+  const activityDetails = [
+    { label: t.durationLabel, value: t.duration },
+    { label: t.distanceLabel, value: t.distance },
+    { label: t.difficultyLabel, value: t.difficulty },
+    { label: t.heightLabel, value: t.height },
+    { label: t.activityLabel, value: t.activity },
+    { label: t.meetingPointLabel, value: t.meetingPoint },
+    { label: t.ageLabel, value: t.age },
+  ];
+
+  const sectionHeadingStyle = {
+    fontFamily: "'Oswald', sans-serif",
+    fontSize: "2rem",
+    marginTop: "40px",
+    overflowWrap: "break-word" as const,
+  };
+
+  const paragraphStyle = {
+    lineHeight: 1.9,
+    maxWidth: "850px",
+  };
 
   return (
     <div
@@ -73,7 +99,7 @@ export default function FiveHundredFeetTrekkingPage() {
                 fontWeight: 600,
               }}
             >
-              HORIZONMRU · MAURITIUS
+              {t.eyebrow}
             </p>
 
             <h1
@@ -82,63 +108,44 @@ export default function FiveHundredFeetTrekkingPage() {
                 fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
                 lineHeight: 1.1,
                 margin: "20px 0",
+                overflowWrap: "break-word",
               }}
             >
-              500 Feet Waterfall
+              {t.headingFirst}
               <br />
-              Guided Hiking Adventure
+              {t.headingSecond}
             </h1>
 
             <p
               style={{
-                maxWidth: "700px",
+                maxWidth: "850px",
                 fontSize: "1.1rem",
                 lineHeight: 1.8,
               }}
             >
-              Discover the spectacular 500 Feet Waterfall in Mauritius
-              on a guided half-day hiking adventure with HorizonMRU.
-              Explore lush tropical surroundings, scenic mountain
-              landscapes and breathtaking waterfall views. Enjoy
-              a memorable trekking experience with a local guide
-              while respecting the natural environment.
+              {t.introduction}
             </p>
 
+            {/* ACTIVITY SPECIFICATIONS */}
             <div
               style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "30px",
+                display: "grid",
+                gridTemplateColumns:
+                  "repeat(auto-fit, minmax(min(100%, 210px), 1fr))",
+                gap: "25px",
                 marginTop: "35px",
               }}
             >
-              <div>
-                <strong style={{ color: "#E58A32" }}>
-                  DURATION
-                </strong>
-                <p>Half-day</p>
-              </div>
-
-              <div>
-                <strong style={{ color: "#E58A32" }}>
-                  DIFFICULTY
-                </strong>
-                <p>Easy–Moderate</p>
-              </div>
-
-              <div>
-                <strong style={{ color: "#E58A32" }}>
-                  ACTIVITY
-                </strong>
-                <p>Guided waterfall trekking</p>
-              </div>
-
-              <div>
-                <strong style={{ color: "#E58A32" }}>
-                  MEETING POINT
-                </strong>
-                <p>Confirmed when booking</p>
-              </div>
+              {activityDetails.map((detail) => (
+                <div key={detail.label}>
+                  <strong style={{ color: "#E58A32" }}>
+                    {detail.label}
+                  </strong>
+                  <p style={{ marginTop: "8px" }}>
+                    {detail.value}
+                  </p>
+                </div>
+              ))}
             </div>
 
             <a
@@ -155,7 +162,7 @@ export default function FiveHundredFeetTrekkingPage() {
                 textDecoration: "none",
               }}
             >
-              Book Your Waterfall Hike
+              {t.bookMain}
             </a>
           </div>
         </section>
@@ -171,7 +178,8 @@ export default function FiveHundredFeetTrekkingPage() {
           {/* ORIGINAL WATERFALL PHOTOGRAPH */}
           <img
             src={waterfallImage}
-            alt="500 Feet Waterfall in Mauritius"
+            alt={t.imageAlt}
+            decoding="async"
             style={{
               display: "block",
               width: "100%",
@@ -182,43 +190,168 @@ export default function FiveHundredFeetTrekkingPage() {
           />
 
           {/* DESTINATION INFORMATION */}
-          <h2
-            style={{
-              fontFamily: "'Oswald', sans-serif",
-              fontSize: "2rem",
-              marginTop: "45px",
-            }}
-          >
-            Discover 500 Feet Waterfall in Mauritius
+          <h2 style={sectionHeadingStyle}>
+            {t.discoverHeading}
           </h2>
 
-          <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Discover a spectacular waterfall surrounded by
-            lush vegetation and dramatic natural scenery.
-            This guided waterfall hike offers an opportunity
-            to explore the natural beauty of Mauritius
-            beyond its beaches and coastal attractions.
+          <p style={paragraphStyle}>
+            {t.discoverDescription}
           </p>
 
-          {/* INTERNAL CANYONING LINK */}
-          <h2
+          {/* DETAILED HIKING ITINERARY */}
+          <h2 style={sectionHeadingStyle}>
+            {t.itineraryHeading}
+          </h2>
+
+          <div
             style={{
-              fontFamily: "'Oswald', sans-serif",
-              fontSize: "2rem",
+              display: "grid",
+              gridTemplateColumns:
+                "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+              gap: "20px",
+              marginTop: "25px",
+            }}
+          >
+            {t.itinerary.map((stage, index) => (
+              <article
+                key={stage.title}
+                style={{
+                  background: "#FFFFFF",
+                  padding: "25px",
+                  borderRadius: "8px",
+                  borderLeft: "4px solid #E58A32",
+                }}
+              >
+                <span
+                  style={{
+                    color: "#174B35",
+                    fontFamily: "'Oswald', sans-serif",
+                    fontSize: "1.8rem",
+                    fontWeight: 700,
+                  }}
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <h3
+                  style={{
+                    fontFamily: "'Oswald', sans-serif",
+                    fontSize: "1.4rem",
+                    margin: "10px 0",
+                  }}
+                >
+                  {stage.title}
+                </h3>
+
+                <p style={paragraphStyle}>
+                  {stage.description}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          {/* SAFETY INFORMATION */}
+          <h2 style={sectionHeadingStyle}>
+            {t.safetyHeading}
+          </h2>
+
+          <p style={paragraphStyle}>
+            {t.safetyDescription}
+          </p>
+
+          {/* PARTICIPANT REQUIREMENTS */}
+          <h2 style={sectionHeadingStyle}>
+            {t.requirementsHeading}
+          </h2>
+
+          <p style={paragraphStyle}>
+            {t.requirementsDescription}
+          </p>
+
+          {/* EQUIPMENT AND INCLUSIONS */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns:
+                "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+              gap: "25px",
               marginTop: "40px",
             }}
           >
-            Looking for a Canyoning Adventure?
+            <section
+              style={{
+                background: "#FFFFFF",
+                padding: "25px",
+                borderRadius: "8px",
+              }}
+            >
+              <h2
+                style={{
+                  fontFamily: "'Oswald', sans-serif",
+                  fontSize: "1.8rem",
+                  color: "#174B35",
+                  marginTop: 0,
+                }}
+              >
+                {t.equipmentHeading}
+              </h2>
+
+              <ul
+                style={{
+                  paddingLeft: "20px",
+                  lineHeight: 1.9,
+                  listStyleType: "disc",
+                }}
+              >
+                {t.equipment.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+
+            <section
+              style={{
+                background: "#FFFFFF",
+                padding: "25px",
+                borderRadius: "8px",
+              }}
+            >
+              <h2
+                style={{
+                  fontFamily: "'Oswald', sans-serif",
+                  fontSize: "1.8rem",
+                  color: "#174B35",
+                  marginTop: 0,
+                }}
+              >
+                {t.includedHeading}
+              </h2>
+
+              <ul
+                style={{
+                  paddingLeft: "20px",
+                  lineHeight: 1.9,
+                  listStyleType: "disc",
+                }}
+              >
+                {t.included.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+          </div>
+
+          {/* LOCALIZED CANYONING LINK */}
+          <h2 style={sectionHeadingStyle}>
+            {t.canyoningHeading}
           </h2>
 
-          <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            For a more technical adventure, discover our
-            guided 500 Feet Waterfall canyoning experience
-            and explore the waterfall through abseiling.
+          <p style={paragraphStyle}>
+            {t.canyoningDescription}
           </p>
 
           <Link
-            to="/500-feet-waterfall-canyoning"
+            to={canyoningPath}
             style={{
               display: "inline-block",
               marginTop: "15px",
@@ -227,26 +360,54 @@ export default function FiveHundredFeetTrekkingPage() {
               textDecoration: "underline",
             }}
           >
-            Explore 500 Feet Waterfall Canyoning →
+            {t.canyoningLink}
           </Link>
 
-          {/* SAFETY INFORMATION */}
-          <h2
-            style={{
-              fontFamily: "'Oswald', sans-serif",
-              fontSize: "2rem",
-              marginTop: "40px",
-            }}
-          >
-            Safety and guide support
+          {/* FREQUENTLY ASKED QUESTIONS */}
+          <h2 style={sectionHeadingStyle}>
+            {t.faqHeading}
           </h2>
 
-          <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Enjoy this guided waterfall trekking experience with
-            professional guide support. We value safety, awareness
-            and respect for the natural environment throughout
-            the adventure.
-          </p>
+          <div
+            style={{
+              display: "grid",
+              gap: "12px",
+              marginTop: "25px",
+            }}
+          >
+            {t.faqs.map((faq) => (
+              <details
+                key={faq.question}
+                style={{
+                  background: "#FFFFFF",
+                  padding: "20px",
+                  borderRadius: "8px",
+                  border: "1px solid #DDDCD5",
+                }}
+              >
+                <summary
+                  style={{
+                    cursor: "pointer",
+                    color: "#174B35",
+                    fontWeight: 700,
+                    lineHeight: 1.6,
+                  }}
+                >
+                  {faq.question}
+                </summary>
+
+                <p
+                  style={{
+                    ...paragraphStyle,
+                    marginTop: "15px",
+                    marginBottom: 0,
+                  }}
+                >
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
 
           {/* PRICING SECTION */}
           <section
@@ -266,7 +427,7 @@ export default function FiveHundredFeetTrekkingPage() {
                 fontWeight: 700,
               }}
             >
-              HORIZONMRU · PRICING
+              {t.pricingEyebrow}
             </p>
 
             <h2
@@ -274,13 +435,14 @@ export default function FiveHundredFeetTrekkingPage() {
                 fontFamily: "'Oswald', sans-serif",
                 fontSize: "2.3rem",
                 margin: "10px 0 25px",
+                overflowWrap: "break-word",
               }}
             >
-              500 Feet Waterfall Hiking
+              {t.pricingHeading}
             </h2>
 
             <p style={{ fontSize: "1rem", marginBottom: "8px" }}>
-              Price per person
+              {t.pricingDescription}
             </p>
 
             <p
@@ -291,11 +453,11 @@ export default function FiveHundredFeetTrekkingPage() {
                 margin: "8px 0",
               }}
             >
-              MUR 2,500
+              {t.priceMur}
             </p>
 
             <p style={{ fontSize: "1.3rem", marginTop: "0" }}>
-              EUR 50
+              {t.priceEur}
             </p>
 
             <a
@@ -313,12 +475,13 @@ export default function FiveHundredFeetTrekkingPage() {
                 borderRadius: "5px",
               }}
             >
-              Book on WhatsApp
+              {t.bookWhatsApp}
             </a>
           </section>
 
+          {/* LOCALIZED HOMEPAGE LINK */}
           <Link
-            to="/"
+            to={homePath}
             style={{
               display: "inline-block",
               marginTop: "30px",
@@ -326,7 +489,7 @@ export default function FiveHundredFeetTrekkingPage() {
               fontWeight: 700,
             }}
           >
-            ← Back to HorizonMRU
+            {t.backHome}
           </Link>
         </section>
       </main>
