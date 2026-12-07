@@ -118,10 +118,34 @@
     <loc>https://www.horizonmru.com/500-feet-waterfall-trekking</loc>
   </url>
 
-  <!-- 500 Feet Waterfall Canyoning -->
+
+  <!-- 500 Feet Waterfall Canyoning - English -->
   <url>
     <loc>https://www.horizonmru.com/500-feet-waterfall-canyoning</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/500-feet-waterfall-canyoning" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/canyoning-cascade-500-pieds" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/500-feet-wasserfall-canyoning" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/500-feet-waterfall-canyoning" />
   </url>
+
+  <!-- 500 Feet Waterfall Canyoning - French -->
+  <url>
+    <loc>https://www.horizonmru.com/fr/canyoning-cascade-500-pieds</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/500-feet-waterfall-canyoning" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/canyoning-cascade-500-pieds" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/500-feet-wasserfall-canyoning" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/500-feet-waterfall-canyoning" />
+  </url>
+
+  <!-- 500 Feet Waterfall Canyoning - German -->
+  <url>
+    <loc>https://www.horizonmru.com/de/500-feet-wasserfall-canyoning</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/500-feet-waterfall-canyoning" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/canyoning-cascade-500-pieds" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/500-feet-wasserfall-canyoning" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/500-feet-waterfall-canyoning" />
+  </url>
+
 
   <!-- Piton de la Petite Riviere Noire -->
   <url>

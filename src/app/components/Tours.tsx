@@ -355,7 +355,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
     7: localizedRoutes.sevenCascadesTrekking[language],
     8: localizedRoutes.sevenCascadesCanyoning[language],
     6: "/500-feet-waterfall-trekking",
-    9: "/500-feet-waterfall-canyoning",
+    9: localizedRoutes.fiveHundredFeetCanyoning[language],
     5: "/piton-de-la-petite-riviere-noire",
     3: "/corps-de-garde-sunset-trekking",
     4: localizedRoutes.leMorne[language],

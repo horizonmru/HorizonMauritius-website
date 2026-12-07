@@ -1,3 +1,4 @@
+
 export const localizedRoutes = {
   home: {
     en: "/",
@@ -23,5 +24,10 @@ export const localizedRoutes = {
     en: "/pieter-both-trekking",
     fr: "/fr/ascension-pieter-both",
     de: "/de/pieter-both-besteigung",
+  },
+  fiveHundredFeetCanyoning: {
+    en: "/500-feet-waterfall-canyoning",
+    fr: "/fr/canyoning-cascade-500-pieds",
+    de: "/de/500-feet-wasserfall-canyoning",
   },
 } as const;

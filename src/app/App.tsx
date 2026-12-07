@@ -94,8 +94,8 @@ export default function App() {
   localizedRoutes.sevenCascadesTrekking,
   localizedRoutes.sevenCascadesCanyoning,
   localizedRoutes.pieterBoth,
+  localizedRoutes.fiveHundredFeetCanyoning,
 ];
-
     const normalizePath = (path: string) =>
       path.replace(/\/+$/, "") || "/";
 
@@ -166,10 +166,9 @@ export default function App() {
       <Route path={localizedRoutes.sevenCascadesCanyoning.en} element={<SevenCascadesPage />} />
 <Route path={localizedRoutes.sevenCascadesCanyoning.fr} element={<SevenCascadesPage />} />
 <Route path={localizedRoutes.sevenCascadesCanyoning.de} element={<SevenCascadesPage />} />
-<Route
-  path="/500-feet-waterfall-canyoning"
-  element={<FiveHundredFeetPage />}
-/>
+<Route path={localizedRoutes.fiveHundredFeetCanyoning.en} element={<FiveHundredFeetPage />} />
+<Route path={localizedRoutes.fiveHundredFeetCanyoning.fr} element={<FiveHundredFeetPage />} />
+<Route path={localizedRoutes.fiveHundredFeetCanyoning.de} element={<FiveHundredFeetPage />} />
 <Route
   path="/500-feet-waterfall-trekking"
   element={<FiveHundredFeetTrekkingPage />}

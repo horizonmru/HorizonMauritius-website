@@ -1,17 +1,26 @@
 
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
+import { getLanguage } from "../i18n/getLanguage";
+import { localizedRoutes } from "../i18n/routes";
+import { fiveHundredFeetCanyoningTranslations } from "../i18n/fiveHundredFeetCanyoning";
 import canyonVideo from "../../assets/500-feet-waterfall-canyoning-720p.mp4";
 
 export default function FiveHundredFeetPage() {
-  useEffect(() => {
-    document.title =
-      "500 Feet Waterfall Canyoning Mauritius | HorizonMRU";
+  const { pathname } = useLocation();
+  const language = getLanguage(pathname);
+  const t = fiveHundredFeetCanyoningTranslations[language];
 
-    const description =
-      "Experience 500 Feet Waterfall canyoning in Mauritius with HorizonMRU. Enjoy a guided 5-hour waterfall abseiling adventure with safety equipment provided.";
+  const homePath = localizedRoutes.home[language];
+
+  const whatsappLink =
+    "https://wa.me/23057041742?text=" +
+    encodeURIComponent(t.bookingMessage);
+
+  useEffect(() => {
+    document.title = t.seoTitle;
 
     let meta = document.querySelector(
       'meta[name="description"]'
@@ -23,7 +32,7 @@ export default function FiveHundredFeetPage() {
       document.head.appendChild(meta);
     }
 
-    meta.content = description;
+    meta.content = t.seoDescription;
 
     let canonical = document.querySelector(
       'link[rel="canonical"]'
@@ -36,14 +45,8 @@ export default function FiveHundredFeetPage() {
     }
 
     canonical.href =
-      "https://www.horizonmru.com/500-feet-waterfall-canyoning";
-  }, []);
-
-  const whatsappLink =
-    "https://wa.me/23057041742?text=" +
-    encodeURIComponent(
-      "Hello HorizonMRU, I am interested in the 500 Feet Waterfall Canyoning adventure."
-    );
+      `https://www.horizonmru.com${localizedRoutes.fiveHundredFeetCanyoning[language]}`;
+  }, [language, t]);
 
   return (
     <div
@@ -73,7 +76,7 @@ export default function FiveHundredFeetPage() {
                 fontWeight: 600,
               }}
             >
-              HORIZONMRU · MAURITIUS
+              {t.eyebrow}
             </p>
 
             <h1
@@ -82,11 +85,12 @@ export default function FiveHundredFeetPage() {
                 fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
                 lineHeight: 1.1,
                 margin: "20px 0",
+                overflowWrap: "break-word",
               }}
             >
-              500 Feet Waterfall
+              {t.headingFirst}
               <br />
-              Technical Canyoning Adventure
+              {t.headingSecond}
             </h1>
 
             <p
@@ -96,13 +100,7 @@ export default function FiveHundredFeetPage() {
                 lineHeight: 1.8,
               }}
             >
-              Discover the spectacular 500 Feet Waterfall in Mauritius
-              through a guided technical canyoning adventure with
-              HorizonMRU. Experience waterfall abseiling in a dramatic
-              natural setting, featuring an impressive 165-metre
-              waterfall flowing down in three stages. Enjoy an
-              approximately 5-hour adventure combining physical
-              challenge, exploration and spectacular natural scenery.
+              {t.introduction}
             </p>
 
             <div
@@ -115,30 +113,30 @@ export default function FiveHundredFeetPage() {
             >
               <div>
                 <strong style={{ color: "#E58A32" }}>
-                  DURATION
+                  {t.durationLabel}
                 </strong>
-                <p>Approximately 5 hours</p>
+                <p>{t.duration}</p>
               </div>
 
               <div>
                 <strong style={{ color: "#E58A32" }}>
-                  WATERFALL HEIGHT
+                  {t.heightLabel}
                 </strong>
-                <p>165 metres · Three stages</p>
+                <p>{t.height}</p>
               </div>
 
               <div>
                 <strong style={{ color: "#E58A32" }}>
-                  MEETING POINT
+                  {t.meetingPointLabel}
                 </strong>
-                <p>Alexandra Falls Parking Area, Mauritius</p>
+                <p>{t.meetingPoint}</p>
               </div>
 
               <div>
                 <strong style={{ color: "#E58A32" }}>
-                  ACTIVITY
+                  {t.activityLabel}
                 </strong>
-                <p>Technical guided canyoning</p>
+                <p>{t.activity}</p>
               </div>
             </div>
 
@@ -156,7 +154,7 @@ export default function FiveHundredFeetPage() {
                 textDecoration: "none",
               }}
             >
-              Book Your Canyoning Adventure
+              {t.bookMain}
             </a>
           </div>
         </section>
@@ -183,7 +181,9 @@ export default function FiveHundredFeetPage() {
               borderRadius: "8px",
               background: "#263238",
             }}
-          />
+          >
+            {t.videoFallback}
+          </video>
 
           {/* DESTINATION INFORMATION */}
           <h2
@@ -193,16 +193,11 @@ export default function FiveHundredFeetPage() {
               marginTop: "45px",
             }}
           >
-            Discover 500 Feet Waterfall Canyoning in Mauritius
+            {t.discoverHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Experience the dramatic landscapes of Mauritius
-            through guided waterfall abseiling at 500 Feet
-            Waterfall. Surrounded by lush vegetation and
-            impressive natural scenery, this technical canyoning
-            adventure offers a unique way to explore the island
-            beyond its beaches.
+            {t.discoverDescription}
           </p>
 
           {/* INTERNAL HIKING LINK */}
@@ -213,14 +208,11 @@ export default function FiveHundredFeetPage() {
               marginTop: "40px",
             }}
           >
-            Prefer a Waterfall Hiking Adventure?
+            {t.hikingHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            If you prefer exploring the waterfall on foot,
-            discover our guided half-day 500 Feet Waterfall
-            hiking experience and enjoy the surrounding
-            natural landscapes.
+            {t.hikingDescription}
           </p>
 
           <Link
@@ -233,7 +225,7 @@ export default function FiveHundredFeetPage() {
               textDecoration: "underline",
             }}
           >
-            Explore 500 Feet Waterfall Hiking →
+            {t.hikingLink}
           </Link>
 
           {/* SAFETY INFORMATION */}
@@ -244,14 +236,11 @@ export default function FiveHundredFeetPage() {
               marginTop: "40px",
             }}
           >
-            Safety and equipment
+            {t.safetyHeading}
           </h2>
 
           <p style={{ lineHeight: 1.9, maxWidth: "850px" }}>
-            Enjoy this special canyoning experience with
-            appropriate safety equipment and professional guide
-            support. We value safety, awareness and respect for
-            the natural environment throughout the adventure.
+            {t.safetyDescription}
           </p>
 
           {/* PRICING SECTION */}
@@ -272,7 +261,7 @@ export default function FiveHundredFeetPage() {
                 fontWeight: 700,
               }}
             >
-              HORIZONMRU · PRICING
+              {t.pricingEyebrow}
             </p>
 
             <h2
@@ -282,11 +271,11 @@ export default function FiveHundredFeetPage() {
                 margin: "10px 0 25px",
               }}
             >
-              500 Feet Waterfall Canyoning
+              {t.pricingHeading}
             </h2>
 
             <p style={{ fontSize: "1rem", marginBottom: "8px" }}>
-              Price per person
+              {t.pricingDescription}
             </p>
 
             <p
@@ -297,11 +286,11 @@ export default function FiveHundredFeetPage() {
                 margin: "8px 0",
               }}
             >
-              MUR 6,500
+              {t.priceMur}
             </p>
 
             <p style={{ fontSize: "1.3rem", marginTop: "0" }}>
-              EUR 140
+              {t.priceEur}
             </p>
 
             <a
@@ -319,12 +308,12 @@ export default function FiveHundredFeetPage() {
                 borderRadius: "5px",
               }}
             >
-              Book on WhatsApp
+              {t.bookWhatsApp}
             </a>
           </section>
 
           <Link
-            to="/"
+            to={homePath}
             style={{
               display: "inline-block",
               marginTop: "30px",
@@ -332,7 +321,7 @@ export default function FiveHundredFeetPage() {
               fontWeight: 700,
             }}
           >
-            ← Back to HorizonMRU
+            {t.backHome}
           </Link>
         </section>
       </main>
