@@ -5,7 +5,7 @@ import { getLanguage } from "../i18n/getLanguage";
 import { localizedRoutes } from "../i18n/routes";
 import { toursTranslations } from "../i18n/tours";
 import { tourDetails } from "../i18n/tourDetails";
-import { Clock, Mountain, ArrowRight, Star, MapPin, ShieldCheck } from "lucide-react";
+import { Clock, Mountain, ArrowRight, MapPin, ShieldCheck } from "lucide-react";
 import fiveHundredFeetWaterfall from "../../assets/500-feet-waterfall-final.webp";
 import canyonSevenCascadesVideo from "../../assets/canyon-seven-cascades-720p-enhanced.mp4";
 import fiveHundredFeetCanyoningVideo from "../../assets/500-feet-waterfall-canyoning-720p.mp4";
@@ -144,21 +144,21 @@ const tours = [
     id: 3,
     category: "Trekking" as Category,
     tag: "Trekking",
-    title: "Corps de Garde Sunset",
-    subtitle: "Sunset hike with sea views — 720m",
+    title: "Corps de Garde Sunrise & Sunset",
+    subtitle: "Sunrise & sunset hikes — 720m",
     img: corpsDeGardeSunset,
     imgAlt: "Sunset view over the western plains from Corps de Garde",
     height: "720m",
-    difficulty: "Medium",
+    difficulty: "Moderate",
     difficultyColor: "#65C5DE",
-   startingPoint: "Corps de Garde",
-duration: "Timed to sunset",
+    startingPoint: "Near Corps de Garde Football Pitch",
+    duration: "4 hours",
     price: "MUR 1,500 / EUR 32",
-provided: ["Guide Support", "Safety Equipment"],
+    provided: ["Expert Guide", "Headlamp"],
     rating: 5.0,
     reviews: 112,
     description:
-      "Watch the Indian Ocean blaze gold and orange from the ridgeline of Corps de Garde. This sunset hike offers some of the most incredible sea views on the island — a truly unmissable Mauritius experience.",
+      "Discover Corps de Garde on a guided 4-hour sunrise or sunset hike. This moderate 6 km return adventure offers panoramic western coastal views and welcomes physically active participants aged 10 years and above. Headlamps are provided for hiking after dark. Departure times may vary according to seasonal and weather conditions.",
     featured: true,
   },
   {
@@ -320,19 +320,6 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
 
       {/* Body */}
       <div style={{ padding: "1.5rem", flex: 1, display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-        {/* Stars */}
-{tour.id !== 9 && tour.id !== 6 && tour.id !== 5 && (
-        <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-          <Star className="w-3.5 h-3.5" style={{ fill: "#E58A32", color: "#E58A32" }} />
-          <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.8rem", color: "#E58A32", fontWeight: 600 }}>
-            {tour.rating}
-          </span>
-          <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.72rem", color: "#B0BEC5", marginLeft: "2px" }}>
-            ({tour.reviews})
-          </span>
-        </div>
-)}
-
         {/* Title */}
         <div>
           <h3
@@ -356,7 +343,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
     6: localizedRoutes.fiveHundredFeetTrekking[language],
     9: localizedRoutes.fiveHundredFeetCanyoning[language],
     5: localizedRoutes.pitonPetiteRiviereNoire[language],
-    3: "/corps-de-garde-sunset-trekking",
+    3: localizedRoutes.corpsDeGarde[language],
     4: localizedRoutes.leMorne[language],
   } as Record<number, string>)[tour.id] ?? "/#tours"}
   style={{ color: "inherit", textDecoration: "none" }}

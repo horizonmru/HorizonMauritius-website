@@ -31,7 +31,7 @@ export function LanguageSelector() {
 
   return (
     <div
-      role="group"
+      className="horizon-language-selector" role="group"
       aria-label={
         navigationTranslations[currentLanguage].language
       }
@@ -42,7 +42,7 @@ export function LanguageSelector() {
         whiteSpace: "nowrap",
       }}
     >
-      <Globe
+      <Globe className="horizon-language-globe"
         size={16}
         aria-hidden="true"
         style={{ color: "#F5F3EB" }}

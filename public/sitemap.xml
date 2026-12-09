@@ -196,9 +196,31 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/piton-de-la-petite-riviere-noire"/>
   </url>
 
-  <!-- Corps de Garde Sunset Trekking -->
+  <!-- Corps de Garde Sunrise and Sunset Trekking - English -->
   <url>
     <loc>https://www.horizonmru.com/corps-de-garde-sunset-trekking</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/corps-de-garde-sunset-trekking"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/randonnee-corps-de-garde"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/corps-de-garde-wanderung"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/corps-de-garde-sunset-trekking"/>
+  </url>
+
+  <!-- Corps de Garde Sunrise and Sunset Trekking - French -->
+  <url>
+    <loc>https://www.horizonmru.com/fr/randonnee-corps-de-garde</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/corps-de-garde-sunset-trekking"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/randonnee-corps-de-garde"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/corps-de-garde-wanderung"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/corps-de-garde-sunset-trekking"/>
+  </url>
+
+  <!-- Corps de Garde Sunrise and Sunset Trekking - German -->
+  <url>
+    <loc>https://www.horizonmru.com/de/corps-de-garde-wanderung</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.horizonmru.com/corps-de-garde-sunset-trekking"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.horizonmru.com/fr/randonnee-corps-de-garde"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.horizonmru.com/de/corps-de-garde-wanderung"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.horizonmru.com/corps-de-garde-sunset-trekking"/>
   </url>
 
   <!-- Le Morne Trekking - English -->

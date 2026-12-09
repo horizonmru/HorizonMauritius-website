@@ -88,7 +88,7 @@ export default function App() {
   useEffect(() => {
     const baseUrl = "https://www.horizonmru.com";
 
- const multilingualPages = [
+  const multilingualPages = [
   localizedRoutes.home,
   localizedRoutes.leMorne,
   localizedRoutes.sevenCascadesTrekking,
@@ -97,6 +97,7 @@ export default function App() {
   localizedRoutes.fiveHundredFeetCanyoning,
   localizedRoutes.fiveHundredFeetTrekking,
   localizedRoutes.pitonPetiteRiviereNoire,
+  localizedRoutes.corpsDeGarde,
 ];
     const normalizePath = (path: string) =>
       path.replace(/\/+$/, "") || "/";
@@ -180,10 +181,9 @@ export default function App() {
 <Route path={localizedRoutes.sevenCascadesTrekking.en} element={<SevenCascadesTrekkingPage />} />
 <Route path={localizedRoutes.sevenCascadesTrekking.fr} element={<SevenCascadesTrekkingPage />} />
 <Route path={localizedRoutes.sevenCascadesTrekking.de} element={<SevenCascadesTrekkingPage />} />
-<Route
-  path="/corps-de-garde-sunset-trekking"
-  element={<CorpsDeGardeSunsetPage />}
-/>
+<Route path={localizedRoutes.corpsDeGarde.en} element={<CorpsDeGardeSunsetPage />} />
+<Route path={localizedRoutes.corpsDeGarde.fr} element={<CorpsDeGardeSunsetPage />} />
+<Route path={localizedRoutes.corpsDeGarde.de} element={<CorpsDeGardeSunsetPage />} />
 <Route path={localizedRoutes.leMorne.en} element={<LeMorneMountainPage />} />
 <Route path={localizedRoutes.leMorne.fr} element={<LeMorneMountainPage />} />
 <Route path={localizedRoutes.leMorne.de} element={<LeMorneMountainPage />} />

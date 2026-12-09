@@ -103,19 +103,19 @@ export const tourDetails = {
     },
 
     3: {
-      title: "Corps de Garde au coucher du soleil",
-      subtitle: "Randonnée au coucher du soleil avec vue sur l'océan — 720 m",
+      title: "Corps de Garde – Lever et coucher du soleil",
+      subtitle: "Randonnées au lever et au coucher du soleil — 720 m",
       imgAlt: "Coucher du soleil sur les plaines de l'ouest depuis le Corps de Garde",
       height: "720 m",
       difficulty: "Modérée",
-      startingPoint: "Corps de Garde",
-      duration: "Horaire adapté au coucher du soleil",
+      startingPoint: "Près du terrain de football du Corps de Garde",
+      duration: "4 heures",
       provided: [
-        "Accompagnement par un guide",
-        "Équipement de sécurité",
+        "Guide expérimenté",
+        "Lampe frontale",
       ],
       description:
-        "Admirez l'océan Indien se parer de nuances dorées et orangées depuis les crêtes du Corps de Garde. Cette randonnée au coucher du soleil offre des panoramas exceptionnels sur l'océan et constitue une expérience incontournable à l'île Maurice.",
+        "Découvrez le Corps de Garde lors d'une randonnée guidée de 4 heures au lever ou au coucher du soleil. Ce parcours de difficulté modérée de 6 km aller-retour offre des vues panoramiques sur la côte ouest et accueille les participants physiquement actifs dès 10 ans. Une lampe frontale est fournie pour la randonnée dans l'obscurité. Les horaires peuvent varier selon la saison et les conditions météorologiques.",
     },
 
     4: {
@@ -240,19 +240,19 @@ export const tourDetails = {
     },
 
     3: {
-      title: "Corps de Garde zum Sonnenuntergang",
-      subtitle: "Sonnenuntergangswanderung mit Meerblick — 720 m",
+      title: "Corps de Garde – Sonnenaufgang & Sonnenuntergang",
+      subtitle: "Wanderungen bei Sonnenaufgang und Sonnenuntergang — 720 m",
       imgAlt: "Sonnenuntergang über den westlichen Ebenen vom Corps de Garde",
       height: "720 m",
       difficulty: "Mittelschwer",
-      startingPoint: "Corps de Garde",
-      duration: "Auf den Sonnenuntergang abgestimmt",
+      startingPoint: "In der Nähe des Fußballplatzes am Corps de Garde",
+      duration: "4 Stunden",
       provided: [
-        "Begleitung durch einen Guide",
-        "Sicherheitsausrüstung",
+        "Erfahrener Wanderführer",
+        "Stirnlampe",
       ],
       description:
-        "Erleben Sie, wie der Indische Ozean vom Bergrücken des Corps de Garde aus in goldenen und orangefarbenen Tönen erstrahlt. Diese Sonnenuntergangswanderung bietet außergewöhnliche Ausblicke auf das Meer und ein unvergessliches Erlebnis auf Mauritius.",
+        "Entdecken Sie den Corps de Garde bei einer geführten 4-stündigen Wanderung zum Sonnenaufgang oder Sonnenuntergang. Die mittelschwere Strecke von insgesamt 6 km bietet einen Panoramablick auf die Westküste und eignet sich für körperlich aktive Teilnehmer ab 10 Jahren. Für Wanderungen bei Dunkelheit wird eine Stirnlampe bereitgestellt. Die Startzeiten können je nach Jahreszeit und Wetterbedingungen variieren.",
     },
 
     4: {

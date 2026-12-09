@@ -39,7 +39,7 @@ export function Navbar() {
     { label: activities.fiveHundredFeetTrekking, href: localizedRoutes.fiveHundredFeetTrekking[language] },
    { label: activities.fiveHundredFeetCanyoning, href: localizedRoutes.fiveHundredFeetCanyoning[language] },
   { label: activities.piton, href: localizedRoutes.pitonPetiteRiviereNoire[language] },
-    { label: activities.corpsDeGarde, href: "/corps-de-garde-sunset-trekking" },
+   { label: activities.corpsDeGarde, href: localizedRoutes.corpsDeGarde[language] },
     { label: activities.leMorne, href: localizedRoutes.leMorne[language] },
   ];
 
@@ -70,14 +70,14 @@ export function Navbar() {
           : "none",
       }}
     >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="horizon-navbar-row max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <a
           href={homePath}
           onClick={closeMenu}
-          className="flex items-center gap-2"
+          className="horizon-navbar-brand flex items-center gap-2"
           style={{ textDecoration: "none" }}
         >
-          <Mountain className="w-6 h-6" style={{ color: "#E58A32" }} />
+          <Mountain className="horizon-navbar-mountain w-6 h-6" style={{ color: "#E58A32" }} />
           <span
             style={{
               fontFamily: "'Oswald', sans-serif",
@@ -89,6 +89,20 @@ export function Navbar() {
           >
             HORIZON<span style={{ color: "#E58A32" }}>MRU</span>
           </span>
+          <svg
+            className="horizon-mauritius-flag"
+            width="30"
+            height="20"
+            viewBox="0 0 60 40"
+            role="img"
+            aria-label="Mauritius"
+            style={{ flexShrink: 0 }}
+          >
+            <rect width="60" height="10" y="0" fill="#EA2839" />
+            <rect width="60" height="10" y="10" fill="#1A206D" />
+            <rect width="60" height="10" y="20" fill="#FFD500" />
+            <rect width="60" height="10" y="30" fill="#00A551" />
+          </svg>
         </a>
 
         {/* Desktop navigation */}
@@ -202,11 +216,11 @@ export function Navbar() {
         </div>
 
      {/* Mobile language selector and menu toggle */}
-<div className="lg:hidden flex items-center gap-3">
+<div className="horizon-mobile-controls lg:hidden flex items-center gap-3">
   <LanguageSelector />
 
   <button
-    className="lg:hidden"
+    className="horizon-menu-toggle lg:hidden"
           aria-label={t.toggleMenu}
           aria-expanded={menuOpen}
           style={{
@@ -334,6 +348,82 @@ export function Navbar() {
           </a>
         </div>
       )}
+          <style>{`
+        .horizon-menu-toggle {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 44px;
+          height: 44px;
+          flex-shrink: 0;
+          padding: 0;
+        }
+
+        .horizon-menu-toggle svg {
+          width: 26px;
+          height: 26px;
+          flex-shrink: 0;
+        }
+
+        @media (max-width: 480px) {
+          .horizon-navbar-row {
+            padding-left: 16px;
+            padding-right: 16px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            gap: 6px;
+          }
+
+          .horizon-navbar-brand {
+            gap: 4px;
+            flex-shrink: 0;
+            white-space: nowrap;
+          }
+
+          .horizon-navbar-brand > span {
+            font-size: 1.05rem !important;
+            letter-spacing: 0.02em !important;
+          }
+
+          .horizon-navbar-mountain {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+          }
+
+          .horizon-mauritius-flag {
+            width: 21px;
+            height: 14px;
+          }
+
+          .horizon-mobile-controls {
+            gap: 4px;
+            flex-shrink: 0;
+          }
+
+          .horizon-language-selector {
+            gap: 6px !important;
+          }
+
+          .horizon-language-selector > a {
+            font-size: 0.7rem !important;
+          }
+
+          .horizon-language-globe {
+            display: none;
+          }
+        }
+
+        @media (max-width: 340px) {
+          .horizon-navbar-brand > span {
+            font-size: 0.95rem !important;
+          }
+
+          .horizon-language-selector {
+            gap: 4px !important;
+          }
+        }
+      `}</style>
     </nav>
   );
 }

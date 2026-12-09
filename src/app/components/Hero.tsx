@@ -19,7 +19,7 @@ export function Hero() {
   return (
     <section
       className="relative w-full"
-      style={{ height: "100svh", minHeight: "600px", background: "#174B35" }}
+      style={{ minHeight: "100svh", display: "flex", alignItems: "center", background: "#174B35" }}
     >
           {/* Background image */}
       <picture>
@@ -60,8 +60,8 @@ export function Hero() {
 
       {/* Content */}
       <div
-        className="relative h-full flex flex-col justify-center"
-        style={{ padding: "0 6vw", maxWidth: "900px" }}
+        className="relative w-full flex flex-col justify-center"
+        style={{ padding: "120px 6vw 80px", maxWidth: "900px", boxSizing: "border-box" }}
       >
         <div
           style={{
@@ -80,7 +80,12 @@ export function Hero() {
           style={{
             fontFamily: "'Oswald', sans-serif",
             fontWeight: 700,
-            fontSize: "clamp(3.5rem, 10vw, 8rem)",
+            fontSize:
+              language === "de"
+                ? "clamp(2rem, 5.5vw, 4.5rem)"
+                : language === "fr"
+                  ? "clamp(2.5rem, 7vw, 5.5rem)"
+                  : "clamp(3.5rem, 10vw, 8rem)",
             lineHeight: "0.95",
             letterSpacing: "-0.01em",
             color: "#F5F3EB",
@@ -107,7 +112,7 @@ export function Hero() {
         >
 {t.description}
         </p>
-        <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+        <div className="hero-action-buttons" style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "stretch" }}>
           <button
             onClick={scrollToTours}
             style={{
@@ -178,21 +183,30 @@ export function Hero() {
               fontSize: "0.95rem",
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              background: "transparent",
-              color: "#E58A32",
-              border: "2px solid #E58A32",
-              padding: "14px 34px",
+              background: "#E58A32",
+              color: "#263238",
+              border: "none",
+              padding: "16px 36px",
+              cursor: "pointer",
+              transition: "background 0.2s, transform 0.15s",
               textDecoration: "none",
             }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "#F2A04B";
+              e.currentTarget.style.transform = "translateY(-1px)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "#E58A32";
+              e.currentTarget.style.transform = "translateY(0)";
+            }}
           >
-<Star className="w-4 h-4" />
+            <Star className="w-4 h-4" />
 {t.review}
-                      Review
           </a>
         </div>
 
         {/* Social media links */}
-        <div style={{
+        <div className="hero-social-links" style={{
           display: "flex",
           gap: "12px",
           flexWrap: "wrap",
@@ -268,6 +282,42 @@ export function Hero() {
       </div>
 
       <style>{`
+        .hero-action-buttons > button,
+        .hero-action-buttons > a {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          box-sizing: border-box;
+          min-height: 56px;
+          max-width: 100%;
+          text-align: center;
+          line-height: 1.3;
+          overflow-wrap: anywhere;
+          padding: 14px 22px !important;
+        }
+
+        .hero-social-links {
+          align-items: center;
+          justify-content: flex-start;
+        }
+
+        @media (max-width: 600px) {
+          .hero-action-buttons {
+            flex-direction: column;
+            width: 100%;
+          }
+
+          .hero-action-buttons > button,
+          .hero-action-buttons > a {
+            width: 100%;
+            min-height: 52px;
+          }
+
+          .hero-social-links {
+            justify-content: center;
+          }
+        }
+
         @keyframes bounce {
           0%, 100% { transform: translateY(0); }
           50% { transform: translateY(8px); }
