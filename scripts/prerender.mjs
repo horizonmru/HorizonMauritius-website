@@ -32,10 +32,29 @@ try {
     },
   });
 
-  browser = await chromium.launch({
-    channel: "chromium",
-    headless: true,
-  });
+  const useServerlessChromium =
+    process.env.VERCEL === "1" &&
+    process.platform === "linux";
+
+  if (useServerlessChromium) {
+    const { default: serverlessChromium } =
+      await import("@sparticuz/chromium");
+
+    console.log("[Browser] Vercel serverless Chromium");
+
+    browser = await chromium.launch({
+      executablePath: await serverlessChromium.executablePath(),
+      args: serverlessChromium.args,
+      headless: true,
+    });
+  } else {
+    console.log("[Browser] Standard Playwright Chromium");
+
+    browser = await chromium.launch({
+      channel: "chromium",
+      headless: true,
+    });
+  }
 
   const snapshots = [];
 

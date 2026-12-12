@@ -107,7 +107,7 @@
                      {
                          "source":  "/de/le-morne-wanderung",
                          "destination":  "/de/le-morne-wanderung.html"
-                     }
+   }
                  ],
-    "buildCommand":  "npx playwright install chromium --no-shell \u0026\u0026 npm run build"
+    "buildCommand": "npm run build"
 }

@@ -3,15 +3,15 @@
   "private": true,
   "version": "0.0.1",
   "type": "module",
-"scripts": {
-  "build": "npm run build:spa && npm run prerender:production",
-  "build:spa": "vite build --config vite.figma.config.ts",
-  "prerender": "node scripts/prerender.mjs",
-  "prerender:production": "node scripts/prerender.mjs --production",
-  "dev": "vite --config vite.figma.config.ts",
-  "preview": "vite preview --config vite.figma.config.ts",
-  "format": "oxfmt"
-},
+  "scripts": {
+    "build": "npm run build:spa && npm run prerender:production",
+    "build:spa": "vite build --config vite.figma.config.ts",
+    "prerender": "node scripts/prerender.mjs",
+    "prerender:production": "node scripts/prerender.mjs --production",
+    "dev": "vite --config vite.figma.config.ts",
+    "preview": "vite preview --config vite.figma.config.ts",
+    "format": "oxfmt"
+  },
   "dependencies": {
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
@@ -75,6 +75,7 @@
     "vaul": "1.1.2"
   },
   "devDependencies": {
+    "@sparticuz/chromium": "158.0.1",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
