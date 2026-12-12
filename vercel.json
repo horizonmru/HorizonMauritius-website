@@ -1,8 +1,113 @@
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+    "rewrites":  [
+                     {
+                         "source":  "/",
+                         "destination":  "/index.html"
+                     },
+                     {
+                         "source":  "/fr/",
+                         "destination":  "/fr/index.html"
+                     },
+                     {
+                         "source":  "/de/",
+                         "destination":  "/de/index.html"
+                     },
+                     {
+                         "source":  "/pieter-both-trekking",
+                         "destination":  "/pieter-both-trekking.html"
+                     },
+                     {
+                         "source":  "/fr/ascension-pieter-both",
+                         "destination":  "/fr/ascension-pieter-both.html"
+                     },
+                     {
+                         "source":  "/de/pieter-both-besteigung",
+                         "destination":  "/de/pieter-both-besteigung.html"
+                     },
+                     {
+                         "source":  "/7-cascades-trekking",
+                         "destination":  "/7-cascades-trekking.html"
+                     },
+                     {
+                         "source":  "/fr/randonnee-7-cascades",
+                         "destination":  "/fr/randonnee-7-cascades.html"
+                     },
+                     {
+                         "source":  "/de/7-wasserfaelle-wanderung",
+                         "destination":  "/de/7-wasserfaelle-wanderung.html"
+                     },
+                     {
+                         "source":  "/7-cascades-canyoning",
+                         "destination":  "/7-cascades-canyoning.html"
+                     },
+                     {
+                         "source":  "/fr/canyoning-7-cascades",
+                         "destination":  "/fr/canyoning-7-cascades.html"
+                     },
+                     {
+                         "source":  "/de/7-wasserfaelle-canyoning",
+                         "destination":  "/de/7-wasserfaelle-canyoning.html"
+                     },
+                     {
+                         "source":  "/500-feet-waterfall-trekking",
+                         "destination":  "/500-feet-waterfall-trekking.html"
+                     },
+                     {
+                         "source":  "/fr/randonnee-cascade-500-pieds",
+                         "destination":  "/fr/randonnee-cascade-500-pieds.html"
+                     },
+                     {
+                         "source":  "/de/500-feet-wasserfall-wanderung",
+                         "destination":  "/de/500-feet-wasserfall-wanderung.html"
+                     },
+                     {
+                         "source":  "/500-feet-waterfall-canyoning",
+                         "destination":  "/500-feet-waterfall-canyoning.html"
+                     },
+                     {
+                         "source":  "/fr/canyoning-cascade-500-pieds",
+                         "destination":  "/fr/canyoning-cascade-500-pieds.html"
+                     },
+                     {
+                         "source":  "/de/500-feet-wasserfall-canyoning",
+                         "destination":  "/de/500-feet-wasserfall-canyoning.html"
+                     },
+                     {
+                         "source":  "/piton-de-la-petite-riviere-noire",
+                         "destination":  "/piton-de-la-petite-riviere-noire.html"
+                     },
+                     {
+                         "source":  "/fr/randonnee-piton-riviere-noire",
+                         "destination":  "/fr/randonnee-piton-riviere-noire.html"
+                     },
+                     {
+                         "source":  "/de/black-river-peak-wanderung",
+                         "destination":  "/de/black-river-peak-wanderung.html"
+                     },
+                     {
+                         "source":  "/corps-de-garde-sunset-trekking",
+                         "destination":  "/corps-de-garde-sunset-trekking.html"
+                     },
+                     {
+                         "source":  "/fr/randonnee-corps-de-garde",
+                         "destination":  "/fr/randonnee-corps-de-garde.html"
+                     },
+                     {
+                         "source":  "/de/corps-de-garde-wanderung",
+                         "destination":  "/de/corps-de-garde-wanderung.html"
+                     },
+                     {
+                         "source":  "/le-morne-mountain-trekking",
+                         "destination":  "/le-morne-mountain-trekking.html"
+                     },
+                     {
+                         "source":  "/fr/randonnee-le-morne",
+                         "destination":  "/fr/randonnee-le-morne.html"
+                     },
+                     {
+                         "source":  "/de/le-morne-wanderung",
+                         "destination":  "/de/le-morne-wanderung.html"
+                     }
+                 ],
+    "buildCommand":  "npx playwright install chromium --no-shell \u0026\u0026 npm run build"
 }

@@ -1,4 +1,4 @@
-﻿
+
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { getLanguage } from "../i18n/getLanguage";
@@ -131,8 +131,8 @@ export default function SevenCascadesTrekkingPage() {
                 display: "inline-block",
                 marginTop: "25px",
                 padding: "14px 28px",
-                background: "#E58A32",
-                color: "#263238",
+                background: "#174B35",
+                color: "#FFFFFF",
                 fontWeight: 700,
                 textDecoration: "none",
                 borderRadius: "5px",
@@ -234,16 +234,16 @@ export default function SevenCascadesTrekkingPage() {
 
               <p
                 style={{
-                  fontSize: "1.8rem",
-                  fontWeight: 800,
-                  color: "#174B35",
+                  fontSize: "1.7rem",
+                  fontWeight: 700,
+                  color: "#E58A32",
                   marginBottom: "4px",
                 }}
               >
                 MUR 1,800
               </p>
 
-              <p style={{ marginTop: 0 }}>EUR 35 {t.perPerson}</p>
+              <p style={{ fontSize: "1.7rem", fontWeight: 700, color: "#E58A32", marginTop: 0 }}>EUR 35 <span style={{ fontSize: "0.85rem", fontWeight: 400 }}>{t.perPerson}</span></p>
 
               <a
                 href={`https://wa.me/23057041742?text=${encodeURIComponent(halfLoopMessage)}`}
@@ -300,16 +300,16 @@ export default function SevenCascadesTrekkingPage() {
 
               <p
                 style={{
-                  fontSize: "1.8rem",
-                  fontWeight: 800,
-                  color: "#174B35",
+                  fontSize: "1.7rem",
+                  fontWeight: 700,
+                  color: "#E58A32",
                   marginBottom: "4px",
                 }}
               >
                 MUR 3,000
               </p>
 
-              <p style={{ marginTop: 0 }}>EUR 60 {t.perPerson}</p>
+              <p style={{ fontSize: "1.7rem", fontWeight: 700, color: "#E58A32", marginTop: 0 }}>EUR 60 <span style={{ fontSize: "0.85rem", fontWeight: 400 }}>{t.perPerson}</span></p>
 
               <a
                 href={`https://wa.me/23057041742?text=${encodeURIComponent(fullTrekMessage)}`}

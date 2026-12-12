@@ -6,6 +6,7 @@ type LazyVideoProps = {
   "aria-label": string;
   style?: CSSProperties;
   poster?: string;
+  hovered?: boolean;
 };
 
 export function LazyVideo({
@@ -13,6 +14,7 @@ export function LazyVideo({
   "aria-label": ariaLabel,
   style,
   poster,
+  hovered,
 }: LazyVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -21,39 +23,73 @@ export function LazyVideo({
 
     if (!video) return;
 
-    const playVideo = () => {
+    const desktop = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    );
+
+    let visible = !("IntersectionObserver" in window);
+    let active = true;
+
+    const stopVideo = () => {
+      video.pause();
+
+      if (hovered !== undefined && desktop.matches) {
+        if (video.hasAttribute("src")) {
+          video.removeAttribute("src");
+          video.load();
+        }
+      }
+    };
+
+    const updatePlayback = () => {
+      const shouldPlay =
+        visible &&
+        (hovered === undefined || !desktop.matches || hovered);
+
+      if (!shouldPlay) {
+        stopVideo();
+        return;
+      }
+
+      video.muted = true;
+
       if (!video.getAttribute("src")) {
         video.src = src;
       }
 
-      video.play().catch(() => {});
+      video.play().catch(() => {
+        if (active && poster) {
+          video.removeAttribute("src");
+          video.load();
+        }
+      });
     };
 
-    if (!("IntersectionObserver" in window)) {
-      playVideo();
-      return () => video.pause();
+    let observer: IntersectionObserver | undefined;
+
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.isIntersecting;
+          updatePlayback();
+        },
+        { threshold: 0.15 }
+      );
+
+      observer.observe(video);
+    } else {
+      updatePlayback();
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          playVideo();
-        } else {
-          video.pause();
-        }
-      },
-      {
-        threshold: 0.15,
-      }
-    );
-
-    observer.observe(video);
+    desktop.addEventListener("change", updatePlayback);
 
     return () => {
-      observer.disconnect();
+      active = false;
+      observer?.disconnect();
+      desktop.removeEventListener("change", updatePlayback);
       video.pause();
     };
-  }, [src]);
+  }, [src, hovered, poster]);
 
   return (
     <video

@@ -1,4 +1,4 @@
-﻿import { useEffect } from "react";
+import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { getLanguage } from "../i18n/getLanguage";
 import { localizedRoutes } from "../i18n/routes";
@@ -51,8 +51,8 @@ export default function LeMorneMountainPage() {
     display: "inline-block",
     marginTop: "15px",
     padding: "14px 24px",
-    background: "#E58A32",
-    color: "#263238",
+    background: "#174B35",
+    color: "#FFFFFF",
     fontWeight: 700,
     textDecoration: "none",
     borderRadius: "5px",
@@ -235,16 +235,16 @@ export default function LeMorneMountainPage() {
 
               <p
                 style={{
-                  color: "#174B35",
-                  fontSize: "1.8rem",
-                  fontWeight: 800,
+                  color: "#E58A32",
+                  fontSize: "1.7rem",
+                  fontWeight: 700,
                   margin: "20px 0 5px",
                 }}
               >
                 MUR 2,500
               </p>
 
-              <p>EUR 55 {t.perPerson}</p>
+              <p style={{ fontSize: "1.7rem", fontWeight: 700, color: "#E58A32", marginTop: 0 }}>EUR 55 <span style={{ fontSize: "0.85rem", fontWeight: 400 }}>{t.perPerson}</span></p>
 
               <a
                 href={`https://wa.me/23057041742?text=${encodeURIComponent(standardMessage)}`}
@@ -279,16 +279,16 @@ export default function LeMorneMountainPage() {
 
               <p
                 style={{
-                  color: "#174B35",
-                  fontSize: "1.8rem",
-                  fontWeight: 800,
+                  color: "#E58A32",
+                  fontSize: "1.7rem",
+                  fontWeight: 700,
                   margin: "20px 0 5px",
                 }}
               >
                 MUR 3,800
               </p>
 
-              <p>EUR 75 {t.perPerson}</p>
+              <p style={{ fontSize: "1.7rem", fontWeight: 700, color: "#E58A32", marginTop: 0 }}>EUR 75 <span style={{ fontSize: "0.85rem", fontWeight: 400 }}>{t.perPerson}</span></p>
 
               <a
                 href={`https://wa.me/23057041742?text=${encodeURIComponent(sunriseMessage)}`}
@@ -323,16 +323,16 @@ export default function LeMorneMountainPage() {
 
               <p
                 style={{
-                  color: "#174B35",
-                  fontSize: "1.8rem",
-                  fontWeight: 800,
+                  color: "#E58A32",
+                  fontSize: "1.7rem",
+                  fontWeight: 700,
                   margin: "20px 0 5px",
                 }}
               >
                 MUR 3,800
               </p>
 
-              <p>EUR 75 {t.perPerson}</p>
+              <p style={{ fontSize: "1.7rem", fontWeight: 700, color: "#E58A32", marginTop: 0 }}>EUR 75 <span style={{ fontSize: "0.85rem", fontWeight: 400 }}>{t.perPerson}</span></p>
 
               <a
                 href={`https://wa.me/23057041742?text=${encodeURIComponent(sunsetMessage)}`}

@@ -20,3 +20,7 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+# Temporary static prerendering test directories
+/dist-prerender-test/
+/dist-static-test/
+/dist-static-test-*/

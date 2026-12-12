@@ -1,6 +1,7 @@
 import { getLanguage } from "./i18n/getLanguage";
 import { localizedRoutes } from "./i18n/routes";
 import { homeSeoTranslations } from "./i18n/homeSeo";
+import { updateOpenGraph } from "./seo/openGraph";
 
 
 import { useEffect } from "react";
@@ -139,6 +140,7 @@ export default function App() {
 
 
   useEffect(() => {
+    updateOpenGraph(location.pathname);
     document.documentElement.lang = getLanguage(location.pathname);
     if (location.hash) {
       const frame = window.requestAnimationFrame(() => {

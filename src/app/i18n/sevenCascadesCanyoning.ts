@@ -14,7 +14,7 @@ export const sevenCascadesCanyoningTranslations = {
     location: "Henrietta, Mauritius",
     durationLabel: "DURATION",
     duration: "4 hours",
-    bookMain: "Book Your Canyoning Adventure",
+    bookMain: "Book via WhatsApp",
 
     videoFallback: "Your browser does not support video playback.",
 
@@ -34,7 +34,7 @@ export const sevenCascadesCanyoningTranslations = {
     activityTitle: "Canyoning",
     priceMur: "MUR 4,000",
     priceEur: "EUR 85",
-    bookWhatsApp: "Book on WhatsApp",
+    bookWhatsApp: "Book via WhatsApp",
 
     availability: "Contact HorizonMRU on WhatsApp to check availability and arrange your adventure.",
 
@@ -60,7 +60,7 @@ export const sevenCascadesCanyoningTranslations = {
     location: "Henrietta, Île Maurice",
     durationLabel: "DURÉE",
     duration: "4 heures",
-    bookMain: "Réserver votre aventure canyoning",
+    bookMain: "Réserver via WhatsApp",
 
     videoFallback: "Votre navigateur ne prend pas en charge la lecture vidéo.",
 
@@ -78,9 +78,9 @@ export const sevenCascadesCanyoningTranslations = {
     pricingHeading: "Expérience canyoning aux 7 Cascades",
     pricingDescription: "Tarifs par personne - MUR et EUR",
     activityTitle: "Canyoning",
-    priceMur: "MUR 4 000",
+    priceMur: "MUR 4,000",
     priceEur: "EUR 85",
-    bookWhatsApp: "Réserver sur WhatsApp",
+    bookWhatsApp: "Réserver via WhatsApp",
 
     availability: "Contactez HorizonMRU sur WhatsApp pour vérifier les disponibilités et organiser votre aventure.",
 
@@ -106,7 +106,7 @@ export const sevenCascadesCanyoningTranslations = {
     location: "Henrietta, Mauritius",
     durationLabel: "DAUER",
     duration: "4 Stunden",
-    bookMain: "Canyoning-Abenteuer buchen",
+    bookMain: "Über WhatsApp buchen",
 
     videoFallback: "Ihr Browser unterstützt keine Videowiedergabe.",
 
@@ -124,7 +124,7 @@ export const sevenCascadesCanyoningTranslations = {
     pricingHeading: "Canyoning-Erlebnis an den 7 Wasserfällen",
     pricingDescription: "Preise pro Person - MUR und EUR",
     activityTitle: "Canyoning",
-    priceMur: "MUR 4.000",
+    priceMur: "MUR 4,000",
     priceEur: "EUR 85",
     bookWhatsApp: "Über WhatsApp buchen",
 

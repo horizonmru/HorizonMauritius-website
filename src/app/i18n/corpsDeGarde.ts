@@ -36,7 +36,7 @@ export const corpsDeGardeTranslations = {
     ageLabel: "MINIMUM AGE",
     age: "10 years",
 
-    bookMain: "Book Your Mountain Hike",
+    bookMain: "Book via WhatsApp",
 
     imageAlt:
       "Panoramic sunset views from Corps de Garde mountain in Mauritius",
@@ -174,7 +174,7 @@ export const corpsDeGardeTranslations = {
     priceMur: "MUR 1,500",
     priceEur: "EUR 32",
 
-    bookWhatsApp: "Book on WhatsApp",
+    bookWhatsApp: "Book via WhatsApp",
     backHome: "Back to HorizonMRU",
 
     bookingMessage:
@@ -217,7 +217,7 @@ export const corpsDeGardeTranslations = {
     ageLabel: "ÂGE MINIMUM",
     age: "10 ans",
 
-    bookMain: "Réserver votre randonnée",
+    bookMain: "Réserver via WhatsApp",
 
     imageAlt:
       "Vue panoramique au coucher du soleil depuis le Corps de Garde à l'île Maurice",
@@ -341,7 +341,7 @@ export const corpsDeGardeTranslations = {
       {
         question: "Quel est le prix de la randonnée ?",
         answer:
-          "Les deux expériences sont proposées à MUR 1 500 ou 32 € par personne.",
+          "Les deux expériences sont proposées à MUR 1,500 ou EUR 32 par personne.",
       },
     ],
 
@@ -353,10 +353,10 @@ export const corpsDeGardeTranslations = {
     pricingDescription:
       "Prix par personne pour chacune des deux expériences",
 
-    priceMur: "MUR 1 500",
-    priceEur: "32 EUR",
+    priceMur: "MUR 1,500",
+    priceEur: "EUR 32",
 
-    bookWhatsApp: "Réserver sur WhatsApp",
+    bookWhatsApp: "Réserver via WhatsApp",
     backHome: "Retour à HorizonMRU",
 
     bookingMessage:
@@ -399,7 +399,7 @@ export const corpsDeGardeTranslations = {
     ageLabel: "MINDESTALTER",
     age: "10 Jahre",
 
-    bookMain: "Jetzt Bergwanderung buchen",
+    bookMain: "Über WhatsApp buchen",
 
     imageAlt:
       "Panoramablick bei Sonnenuntergang vom Corps de Garde auf Mauritius",
@@ -523,7 +523,7 @@ export const corpsDeGardeTranslations = {
       {
         question: "Wie viel kostet die Wanderung?",
         answer:
-          "Beide Wandererlebnisse kosten MUR 1.500 oder 32 EUR pro Person.",
+          "Beide Wandererlebnisse kosten MUR 1,500 oder EUR 32 pro Person.",
       },
     ],
 
@@ -535,8 +535,8 @@ export const corpsDeGardeTranslations = {
     pricingDescription:
       "Preis pro Person für eines der beiden Wandererlebnisse",
 
-    priceMur: "MUR 1.500",
-    priceEur: "32 EUR",
+    priceMur: "MUR 1,500",
+    priceEur: "EUR 32",
 
     bookWhatsApp: "Über WhatsApp buchen",
     backHome: "Zurück zu HorizonMRU",

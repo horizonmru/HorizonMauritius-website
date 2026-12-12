@@ -15,7 +15,7 @@ export const sevenCascadesTrekkingTranslations = {
     experiences: "Half Loop / Full Loop",
     environmentLabel: "ENVIRONMENT",
     environment: "Waterfalls & Forest Trails",
-    bookMain: "Book Your Trek",
+    bookMain: "Book via WhatsApp",
 
     imageAlt: "Seven Cascades and Tamarin Falls surrounded by the lush landscape of Mauritius",
 
@@ -29,13 +29,13 @@ export const sevenCascadesTrekkingTranslations = {
     halfLoopTitle: "Half Loop Trekking",
     halfLoopDescription: "Enjoy a guided exploration of the 7 Cascades area on our Half Loop experience. Discover beautiful waterfall scenery and the natural surroundings at a comfortable pace.",
     halfLoopDuration: "Around 3 hours",
-    bookHalfLoop: "Book Half Loop",
+    bookHalfLoop: "Book via WhatsApp",
 
     fullLoopLabel: "FULL LOOP EXPERIENCE",
     fullLoopTitle: "Full Loop Trekking",
     fullLoopDescription: "Explore the full 7 Cascades trekking experience. Spend more time discovering the waterfall landscapes and enjoying the natural beauty of the Tamarin Falls area.",
     fullLoopDuration: "Around 3–4 hours",
-    bookFullLoop: "Book Full Loop",
+    bookFullLoop: "Book via WhatsApp",
 
     durationLabel: "Duration:",
     perPerson: "per person",
@@ -67,7 +67,7 @@ export const sevenCascadesTrekkingTranslations = {
     experiences: "Circuit court / Circuit complet",
     environmentLabel: "ENVIRONNEMENT",
     environment: "Cascades et sentiers forestiers",
-    bookMain: "Réserver votre randonnée",
+    bookMain: "Réserver via WhatsApp",
 
     imageAlt: "Les 7 Cascades de Tamarin au cœur de la végétation luxuriante de l'île Maurice",
 
@@ -81,13 +81,13 @@ export const sevenCascadesTrekkingTranslations = {
     halfLoopTitle: "Randonnée en circuit court",
     halfLoopDescription: "Partez à la découverte des 7 Cascades lors de notre randonnée guidée en circuit court. Admirez les magnifiques cascades et profitez de leur environnement naturel à un rythme agréable.",
     halfLoopDuration: "Environ 3 heures",
-    bookHalfLoop: "Réserver le circuit court",
+    bookHalfLoop: "Réserver via WhatsApp",
 
     fullLoopLabel: "CIRCUIT COMPLET",
     fullLoopTitle: "Randonnée en circuit complet",
     fullLoopDescription: "Découvrez le circuit complet des 7 Cascades. Prenez davantage de temps pour explorer les paysages de cascades et apprécier la beauté naturelle de la région de Tamarin.",
     fullLoopDuration: "Environ 3 à 4 heures",
-    bookFullLoop: "Réserver le circuit complet",
+    bookFullLoop: "Réserver via WhatsApp",
 
     durationLabel: "Durée :",
     perPerson: "par personne",
@@ -119,7 +119,7 @@ export const sevenCascadesTrekkingTranslations = {
     experiences: "Kurze Rundtour / Komplette Rundtour",
     environmentLabel: "LANDSCHAFT",
     environment: "Wasserfälle und Waldwege",
-    bookMain: "Wanderung buchen",
+    bookMain: "Über WhatsApp buchen",
 
     imageAlt: "Die 7 Wasserfälle von Tamarin in der üppigen Naturlandschaft von Mauritius",
 
@@ -133,13 +133,13 @@ export const sevenCascadesTrekkingTranslations = {
     halfLoopTitle: "Wanderung auf der kurzen Rundtour",
     halfLoopDescription: "Erkunden Sie die Umgebung der 7 Wasserfälle bei unserer geführten kurzen Rundtour. Genießen Sie wunderschöne Wasserfalllandschaften und die natürliche Umgebung in einem angenehmen Tempo.",
     halfLoopDuration: "Etwa 3 Stunden",
-    bookHalfLoop: "Kurze Rundtour buchen",
+    bookHalfLoop: "Über WhatsApp buchen",
 
     fullLoopLabel: "KOMPLETTE RUNDTOUR",
     fullLoopTitle: "Wanderung auf der kompletten Rundtour",
     fullLoopDescription: "Erleben Sie die vollständige Wanderung zu den 7 Wasserfällen. Nehmen Sie sich mehr Zeit, um die Wasserfalllandschaften zu entdecken und die natürliche Schönheit der Tamarin Falls zu genießen.",
     fullLoopDuration: "Etwa 3–4 Stunden",
-    bookFullLoop: "Komplette Rundtour buchen",
+    bookFullLoop: "Über WhatsApp buchen",
 
     durationLabel: "Dauer:",
     perPerson: "pro Person",

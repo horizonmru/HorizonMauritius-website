@@ -24,7 +24,7 @@ export const fiveHundredFeetCanyoningTranslations = {
     activityLabel: "ACTIVITY",
     activity: "Technical guided canyoning",
 
-    bookMain: "Book Your Canyoning Adventure",
+    bookMain: "Book via WhatsApp",
     videoFallback: "Your browser does not support video playback.",
 
     discoverHeading:
@@ -47,7 +47,7 @@ export const fiveHundredFeetCanyoningTranslations = {
     priceMur: "MUR 6,500",
     priceEur: "EUR 140",
 
-    bookWhatsApp: "Book on WhatsApp",
+    bookWhatsApp: "Book via WhatsApp",
     backHome: "← Back to HorizonMRU",
 
     bookingMessage:
@@ -79,7 +79,7 @@ export const fiveHundredFeetCanyoningTranslations = {
     activityLabel: "ACTIVITÉ",
     activity: "Canyoning technique encadré",
 
-    bookMain: "Réservez votre aventure de canyoning",
+    bookMain: "Réserver via WhatsApp",
     videoFallback:
       "Votre navigateur ne prend pas en charge la lecture vidéo.",
 
@@ -100,10 +100,10 @@ export const fiveHundredFeetCanyoningTranslations = {
     pricingEyebrow: "HORIZONMRU · TARIFS",
     pricingHeading: "Canyoning Cascade 500 Pieds",
     pricingDescription: "Prix par personne",
-    priceMur: "MUR 6 500",
+    priceMur: "MUR 6,500",
     priceEur: "EUR 140",
 
-    bookWhatsApp: "Réserver sur WhatsApp",
+    bookWhatsApp: "Réserver via WhatsApp",
     backHome: "← Retour à HorizonMRU",
 
     bookingMessage:
@@ -135,7 +135,7 @@ export const fiveHundredFeetCanyoningTranslations = {
     activityLabel: "AKTIVITÄT",
     activity: "Geführtes technisches Canyoning",
 
-    bookMain: "Jetzt Canyoning-Abenteuer buchen",
+    bookMain: "Über WhatsApp buchen",
     videoFallback:
       "Ihr Browser unterstützt keine Videowiedergabe.",
 
@@ -156,7 +156,7 @@ export const fiveHundredFeetCanyoningTranslations = {
     pricingEyebrow: "HORIZONMRU · PREISE",
     pricingHeading: "500 Feet Wasserfall Canyoning",
     pricingDescription: "Preis pro Person",
-    priceMur: "MUR 6.500",
+    priceMur: "MUR 6,500",
     priceEur: "EUR 140",
 
     bookWhatsApp: "Über WhatsApp buchen",

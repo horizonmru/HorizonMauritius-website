@@ -18,7 +18,7 @@ export const leMorneTranslations = {
     startingPointLabel: "STARTING POINT",
     startingPoint: "Le Morne Village",
 
-    bookMain: "Book Your Le Morne Trek",
+    bookMain: "Book via WhatsApp",
     imageAlt: "Le Morne Brabant summit overlooking the turquoise lagoon in Mauritius",
 
     discoverHeading: "Discover Le Morne Brabant in Mauritius",
@@ -29,15 +29,15 @@ export const leMorneTranslations = {
 
     standardTitle: "Standard Trekking",
     standardDescription: "Discover the mountain, its remarkable landscape and panoramic lagoon views during a guided half-day experience.",
-    bookStandard: "Book Standard Trek",
+    bookStandard: "Book via WhatsApp",
 
     sunriseTitle: "Sunrise Trekking",
     sunriseDescription: "Experience the mountain in the early morning atmosphere and appreciate the changing light over the lagoon.",
-    bookSunrise: "Book Sunrise Trek",
+    bookSunrise: "Book via WhatsApp",
 
     sunsetTitle: "Sunset Trekking",
     sunsetDescription: "Enjoy the mountain scenery during the evening light and discover a different atmosphere over the southwest coast.",
-    bookSunset: "Book Sunset Trek",
+    bookSunset: "Book via WhatsApp",
 
     perPerson: "per person",
 
@@ -77,7 +77,7 @@ export const leMorneTranslations = {
     startingPointLabel: "POINT DE DÉPART",
     startingPoint: "Village du Morne",
 
-    bookMain: "Réserver votre randonnée au Morne",
+    bookMain: "Réserver via WhatsApp",
     imageAlt: "Sommet du Morne Brabant surplombant le lagon turquoise de l'île Maurice",
 
     discoverHeading: "Découvrez Le Morne Brabant à l'île Maurice",
@@ -88,15 +88,15 @@ export const leMorneTranslations = {
 
     standardTitle: "Randonnée classique",
     standardDescription: "Découvrez la montagne, ses paysages remarquables et ses vues panoramiques sur le lagon lors d'une randonnée guidée à la demi-journée.",
-    bookStandard: "Réserver la randonnée classique",
+    bookStandard: "Réserver via WhatsApp",
 
     sunriseTitle: "Randonnée au lever du soleil",
     sunriseDescription: "Découvrez la montagne dans l'atmosphère paisible du petit matin et admirez les variations de lumière sur le lagon.",
-    bookSunrise: "Réserver au lever du soleil",
+    bookSunrise: "Réserver via WhatsApp",
 
     sunsetTitle: "Randonnée au coucher du soleil",
     sunsetDescription: "Admirez les paysages montagneux dans la lumière du soir et découvrez une autre atmosphère sur la côte sud-ouest.",
-    bookSunset: "Réserver au coucher du soleil",
+    bookSunset: "Réserver via WhatsApp",
 
     perPerson: "par personne",
 
@@ -136,7 +136,7 @@ export const leMorneTranslations = {
     startingPointLabel: "STARTPUNKT",
     startingPoint: "Dorf Le Morne",
 
-    bookMain: "Ihre Le Morne Wanderung buchen",
+    bookMain: "Über WhatsApp buchen",
     imageAlt: "Gipfel des Le Morne Brabant mit Blick auf die türkisfarbene Lagune von Mauritius",
 
     discoverHeading: "Entdecken Sie Le Morne Brabant auf Mauritius",
@@ -147,15 +147,15 @@ export const leMorneTranslations = {
 
     standardTitle: "Klassische Wanderung",
     standardDescription: "Entdecken Sie den Berg, seine beeindruckende Landschaft und die Panoramablicke auf die Lagune während einer geführten Halbtageswanderung.",
-    bookStandard: "Klassische Wanderung buchen",
+    bookStandard: "Über WhatsApp buchen",
 
     sunriseTitle: "Wanderung zum Sonnenaufgang",
     sunriseDescription: "Erleben Sie den Berg in der besonderen Atmosphäre des frühen Morgens und genießen Sie das wechselnde Licht über der Lagune.",
-    bookSunrise: "Sonnenaufgangstour buchen",
+    bookSunrise: "Über WhatsApp buchen",
 
     sunsetTitle: "Wanderung zum Sonnenuntergang",
     sunsetDescription: "Genießen Sie die Berglandschaft im Abendlicht und entdecken Sie eine besondere Atmosphäre an der Südwestküste.",
-    bookSunset: "Sonnenuntergangstour buchen",
+    bookSunset: "Über WhatsApp buchen",
 
     perPerson: "pro Person",
 

@@ -26,7 +26,7 @@ export const fiveHundredFeetTrekkingTranslations = {
     ageLabel: "RECOMMENDED AGE",
     age: "10 years and above, subject to physical ability",
 
-    bookMain: "Book Your Waterfall Hike",
+    bookMain: "Book via WhatsApp",
     imageAlt:
       "Cascade 500 Pieds, the 165-metre waterfall in Mauritius",
 
@@ -136,7 +136,7 @@ export const fiveHundredFeetTrekkingTranslations = {
     pricingDescription: "Price per person",
     priceMur: "MUR 2,500",
     priceEur: "EUR 50",
-    bookWhatsApp: "Book on WhatsApp",
+    bookWhatsApp: "Book via WhatsApp",
     backHome: "← Back to HorizonMRU",
     bookingMessage:
       "Hello HorizonMRU, I would like to book the Cascade 500 Pieds guided waterfall hike. Could you please confirm availability?",
@@ -169,7 +169,7 @@ export const fiveHundredFeetTrekkingTranslations = {
     ageLabel: "ÂGE RECOMMANDÉ",
     age: "À partir de 10 ans, selon les capacités physiques",
 
-    bookMain: "Réserver Votre Randonnée",
+    bookMain: "Réserver via WhatsApp",
     imageAlt:
       "Cascade 500 Pieds, une cascade de 165 mètres à l'île Maurice",
 
@@ -270,16 +270,16 @@ export const fiveHundredFeetTrekkingTranslations = {
       {
         question: "Quel est le prix de la randonnée guidée ?",
         answer:
-          "Le tarif est de 2 500 MUR ou 50 EUR par personne, avec guide professionnel et dispositifs de sécurité nécessaires.",
+          "Le tarif est de MUR 2,500 ou EUR 50 par personne, avec guide professionnel et dispositifs de sécurité nécessaires.",
       },
     ],
 
     pricingEyebrow: "HORIZONMRU · TARIFS",
     pricingHeading: "Randonnée Cascade 500 Pieds",
     pricingDescription: "Prix par personne",
-    priceMur: "MUR 2 500",
+    priceMur: "MUR 2,500",
     priceEur: "EUR 50",
-    bookWhatsApp: "Réserver sur WhatsApp",
+    bookWhatsApp: "Réserver via WhatsApp",
     backHome: "← Retour à HorizonMRU",
     bookingMessage:
       "Bonjour HorizonMRU, je souhaite réserver la randonnée guidée à la Cascade 500 Pieds. Pourriez-vous me confirmer les disponibilités ?",
@@ -312,7 +312,7 @@ export const fiveHundredFeetTrekkingTranslations = {
     ageLabel: "EMPFOHLENES ALTER",
     age: "Ab 10 Jahren, abhängig von der körperlichen Eignung",
 
-    bookMain: "Wasserfallwanderung Buchen",
+    bookMain: "Über WhatsApp buchen",
     imageAlt:
       "Cascade 500 Pieds, der 165 Meter hohe Wasserfall auf Mauritius",
 
@@ -413,16 +413,16 @@ export const fiveHundredFeetTrekkingTranslations = {
       {
         question: "Was kostet die geführte Wanderung?",
         answer:
-          "Der Preis beträgt 2.500 MUR oder 50 EUR pro Person, einschließlich professioneller Begleitung und erforderlicher Sicherheitsmaßnahmen.",
+          "Der Preis beträgt MUR 2,500 oder EUR 50 pro Person, einschließlich professioneller Begleitung und erforderlicher Sicherheitsmaßnahmen.",
       },
     ],
 
     pricingEyebrow: "HORIZONMRU · PREISE",
     pricingHeading: "500 Feet Wasserfallwanderung",
     pricingDescription: "Preis pro Person",
-    priceMur: "MUR 2.500",
+    priceMur: "MUR 2,500",
     priceEur: "EUR 50",
-    bookWhatsApp: "Über WhatsApp Buchen",
+    bookWhatsApp: "Über WhatsApp buchen",
     backHome: "← Zurück zu HorizonMRU",
     bookingMessage:
       "Hallo HorizonMRU, ich möchte die geführte Wanderung zur Cascade 500 Pieds buchen. Können Sie mir bitte die Verfügbarkeit bestätigen?",

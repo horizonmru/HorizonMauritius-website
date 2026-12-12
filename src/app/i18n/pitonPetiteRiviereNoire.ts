@@ -35,7 +35,7 @@ export const pitonPetiteRiviereNoireTranslations = {
     ageLabel: "MINIMUM AGE",
     age: "8 years - physically active",
 
-    bookMain: "Book Your Black River Peak Hike",
+    bookMain: "Book via WhatsApp",
 
     imageAlt:
       "Summit landscape at Piton de la Petite Rivière Noire, the highest mountain in Mauritius at 828 metres",
@@ -158,7 +158,7 @@ export const pitonPetiteRiviereNoireTranslations = {
     priceMur: "MUR 2,000",
     priceEur: "EUR 42",
 
-    bookWhatsApp: "Book on WhatsApp",
+    bookWhatsApp: "Book via WhatsApp",
 
     backHome: "Back to HorizonMRU",
 
@@ -202,7 +202,7 @@ export const pitonPetiteRiviereNoireTranslations = {
     ageLabel: "ÂGE MINIMUM",
     age: "8 ans - enfants physiquement actifs",
 
-    bookMain: "Réserver votre randonnée",
+    bookMain: "Réserver via WhatsApp",
 
     imageAlt:
       "Paysage au sommet du Piton de la Petite Rivière Noire, le plus haut sommet de l'île Maurice à 828 mètres",
@@ -312,7 +312,7 @@ export const pitonPetiteRiviereNoireTranslations = {
       {
         question: "Quel est le prix de la randonnée guidée ?",
         answer:
-          "La randonnée guidée HorizonMRU coûte MUR 2 000 ou 42 EUR par personne. Contactez-nous sur WhatsApp pour vérifier les disponibilités et organiser votre aventure.",
+          "La randonnée guidée HorizonMRU coûte MUR 2,000 ou EUR 42 par personne. Contactez-nous sur WhatsApp pour vérifier les disponibilités et organiser votre aventure.",
       },
     ],
 
@@ -322,10 +322,10 @@ export const pitonPetiteRiviereNoireTranslations = {
 
     pricingDescription: "Prix par personne",
 
-    priceMur: "MUR 2 000",
+    priceMur: "MUR 2,000",
     priceEur: "EUR 42",
 
-    bookWhatsApp: "Réserver sur WhatsApp",
+    bookWhatsApp: "Réserver via WhatsApp",
 
     backHome: "Retour à HorizonMRU",
 
@@ -369,7 +369,7 @@ export const pitonPetiteRiviereNoireTranslations = {
     ageLabel: "MINDESTALTER",
     age: "8 Jahre - körperlich aktiv",
 
-    bookMain: "Black River Peak Wanderung buchen",
+    bookMain: "Über WhatsApp buchen",
 
     imageAlt:
       "Gipfellandschaft am Piton de la Petite Rivière Noire, dem höchsten Berg auf Mauritius mit 828 Metern",
@@ -479,7 +479,7 @@ export const pitonPetiteRiviereNoireTranslations = {
       {
         question: "Was kostet die geführte Black River Peak Wanderung?",
         answer:
-          "Die geführte Wanderung mit HorizonMRU kostet MUR 2.000 oder EUR 42 pro Person. Kontaktieren Sie uns über WhatsApp, um die Verfügbarkeit zu prüfen und Ihr Abenteuer zu buchen.",
+          "Die geführte Wanderung mit HorizonMRU kostet MUR 2,000 oder EUR 42 pro Person. Kontaktieren Sie uns über WhatsApp, um die Verfügbarkeit zu prüfen und Ihr Abenteuer zu buchen.",
       },
     ],
 
@@ -489,7 +489,7 @@ export const pitonPetiteRiviereNoireTranslations = {
 
     pricingDescription: "Preis pro Person",
 
-    priceMur: "MUR 2.000",
+    priceMur: "MUR 2,000",
     priceEur: "EUR 42",
 
     bookWhatsApp: "Über WhatsApp buchen",

@@ -15,6 +15,9 @@ import pieterBothSummit from "../../assets/pieter-both-summit.webp";
 import pieterBothVideo from "../../assets/pieter-both-peak-720p-enhanced.mp4";
 import pitonPetiteRiviereNoireSummit from "../../assets/piton-petite-riviere-noire-summit.webp";
 import sevenCascadesTamarinFalls from "../../assets/seven-cascades-tamarin-falls-premium.webp";
+import pieterBothVideoPoster from "../../assets/pieter-both-video-poster.webp";
+import sevenCascadesCanyoningVideoPoster from "../../assets/seven-cascades-canyoning-video-poster.webp";
+import fiveHundredFeetCanyoningVideoPoster from "../../assets/500-feet-canyoning-video-poster.webp";
 
 type Category = "All" | "Trekking" | "Canyoneering" | "Waterfalls";
 
@@ -247,8 +250,16 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
       <div style={{ position: "relative", height: "220px", overflow: "hidden", background: "#174B35" }}>
         {(tour.id === 1 || tour.id === 8 || tour.id === 9) ? (
           <LazyVideo
-            src={tour.img}
-            aria-label={details.imgAlt}
+  src={tour.img}
+hovered={hovered}
+  poster={
+    tour.id === 1
+      ? pieterBothVideoPoster
+      : tour.id === 8
+        ? sevenCascadesCanyoningVideoPoster
+        : fiveHundredFeetCanyoningVideoPoster
+  }
+  aria-label={details.imgAlt}
             style={{
               width: "100%",
               height: "100%",
@@ -375,7 +386,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
             <div style={{ fontSize: "0.68rem", color: "#FFB366", fontWeight: 600, marginBottom: "5px" }}>
               {t.price}
             </div>
-            <div style={{ color: "#F5F3EB", fontWeight: 600, fontSize: "0.95rem" }}>
+            <div style={{ color: "#F5F3EB", fontWeight: 700, fontSize: "0.85rem" }}>
               MUR 4,000 / EUR 80
             </div>
           </div>
@@ -387,10 +398,10 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
               {t.hikingPrices}
             </div>
             <div style={{ color: "#F5F3EB", fontSize: "0.82rem", marginBottom: "5px" }}>
-            {t.halfLoop}: <strong>MUR 1,800 / EUR 35</strong>
+            {t.halfLoop}: <strong style={{ fontSize: "0.85rem", fontWeight: 700 }}>MUR 1,800 / EUR 35</strong>
             </div>
             <div style={{ color: "#F5F3EB", fontSize: "0.82rem" }}>
-             {t.fullLoop}: <strong>MUR 3,000 / EUR 60</strong>
+             {t.fullLoop}: <strong style={{ fontSize: "0.85rem", fontWeight: 700 }}>MUR 3,000 / EUR 60</strong>
             </div>
           </div>
         )}
@@ -400,7 +411,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
             <div style={{ fontSize: "0.68rem", color: "#FFB366", fontWeight: 600, marginBottom: "5px" }}>
               {t.canyoningPrice}
             </div>
-            <div style={{ color: "#F5F3EB", fontWeight: 600, fontSize: "0.95rem" }}>
+            <div style={{ color: "#F5F3EB", fontWeight: 700, fontSize: "0.85rem" }}>
               MUR 4,000 / EUR 85
             </div>
           </div>
@@ -410,7 +421,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
             <div style={{ fontSize: "0.68rem", color: "#FFB366", fontWeight: 600, marginBottom: "5px" }}>
               {t.canyoningPrice}
             </div>
-            <div style={{ color: "#F5F3EB", fontWeight: 600, fontSize: "0.95rem" }}>
+            <div style={{ color: "#F5F3EB", fontWeight: 700, fontSize: "0.85rem" }}>
               MUR 6,500 / EUR 140
             </div>
           </div>
@@ -441,7 +452,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
                 marginBottom: "5px",
               }}
             >
-              {t.standard}: <strong>MUR 2,500 / EUR 55</strong>
+              {t.standard}: <strong style={{ fontSize: "0.85rem", fontWeight: 700 }}>MUR 2,500 / EUR 55</strong>
             </div>
 
             <div
@@ -451,7 +462,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
                 marginBottom: "5px",
               }}
             >
-              {t.sunrise}: <strong>MUR 3,800 / EUR 75</strong>
+              {t.sunrise}: <strong style={{ fontSize: "0.85rem", fontWeight: 700 }}>MUR 3,800 / EUR 75</strong>
             </div>
 
             <div
@@ -460,7 +471,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
                 fontSize: "0.82rem",
               }}
             >
-              {t.sunset}: <strong>MUR 3,800 / EUR 75</strong>
+              {t.sunset}: <strong style={{ fontSize: "0.85rem", fontWeight: 700 }}>MUR 3,800 / EUR 75</strong>
             </div>
 
             <div
@@ -491,8 +502,7 @@ function TourCard({ tour }: { tour: typeof tours[0] }) {
     </div>
     <div style={{
       color: "#F5F3EB",
-      fontWeight: 600,
-      fontSize: "0.95rem",
+      fontWeight: 700, fontSize: "0.85rem",
     }}>
       {tour.price}
     </div>

@@ -15,7 +15,7 @@ export const pieterBothTranslations = {
     difficultyLabel: "DIFFICULTY",
     difficulty: "7/10 · Technical",
 
-    bookMain: "Book Your Pieter Both Climb",
+    bookMain: "Book via WhatsApp",
     videoFallback: "Your browser does not support video playback.",
 
     discoverHeading: "Guided Pieter Both Summit Climb",
@@ -32,7 +32,7 @@ export const pieterBothTranslations = {
     pricingDescription: "Price per person",
     priceMur: "MUR 4,000",
     priceEur: "EUR 80",
-    bookWhatsApp: "Book on WhatsApp",
+    bookWhatsApp: "Book via WhatsApp",
 
     backHome: "Back to HorizonMRU",
 
@@ -54,7 +54,7 @@ export const pieterBothTranslations = {
     difficultyLabel: "DIFFICULTÉ",
     difficulty: "7/10 · Technique",
 
-    bookMain: "Réserver votre ascension du Pieter Both",
+    bookMain: "Réserver via WhatsApp",
     videoFallback: "Votre navigateur ne prend pas en charge la lecture vidéo.",
 
     discoverHeading: "Ascension guidée du sommet du Pieter Both",
@@ -69,9 +69,9 @@ export const pieterBothTranslations = {
     pricingEyebrow: "HORIZONMRU · TARIFS",
     pricingHeading: "Ascension du sommet du Pieter Both",
     pricingDescription: "Tarif par personne",
-    priceMur: "MUR 4 000",
+    priceMur: "MUR 4,000",
     priceEur: "EUR 80",
-    bookWhatsApp: "Réserver sur WhatsApp",
+    bookWhatsApp: "Réserver via WhatsApp",
 
     backHome: "Retour à HorizonMRU",
 
@@ -93,7 +93,7 @@ export const pieterBothTranslations = {
     difficultyLabel: "SCHWIERIGKEIT",
     difficulty: "7/10 · Technisch",
 
-    bookMain: "Pieter Both Besteigung buchen",
+    bookMain: "Über WhatsApp buchen",
     videoFallback: "Ihr Browser unterstützt keine Videowiedergabe.",
 
     discoverHeading: "Geführte Gipfelbesteigung des Pieter Both",
@@ -108,7 +108,7 @@ export const pieterBothTranslations = {
     pricingEyebrow: "HORIZONMRU · PREISE",
     pricingHeading: "Pieter Both Gipfelbesteigung",
     pricingDescription: "Preis pro Person",
-    priceMur: "MUR 4.000",
+    priceMur: "MUR 4,000",
     priceEur: "EUR 80",
     bookWhatsApp: "Über WhatsApp buchen",
 

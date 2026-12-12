@@ -148,8 +148,8 @@ export default function FiveHundredFeetPage() {
                 display: "inline-block",
                 marginTop: "25px",
                 padding: "14px 28px",
-                background: "#E58A32",
-                color: "#263238",
+                background: "#174B35",
+                color: "#FFFFFF",
                 fontWeight: 700,
                 textDecoration: "none",
               }}
@@ -248,8 +248,8 @@ export default function FiveHundredFeetPage() {
             style={{
               marginTop: "55px",
               padding: "35px 25px",
-              background: "#174B35",
-              color: "#F5F3EB",
+              background: "#FFFFFF",
+              color: "#174B35",
               textAlign: "center",
               borderRadius: "12px",
             }}
@@ -280,8 +280,8 @@ export default function FiveHundredFeetPage() {
 
             <p
               style={{
-                fontSize: "2rem",
-                fontWeight: 800,
+                fontSize: "1.7rem",
+                fontWeight: 700,
                 color: "#E58A32",
                 margin: "8px 0",
               }}
@@ -289,7 +289,7 @@ export default function FiveHundredFeetPage() {
               {t.priceMur}
             </p>
 
-            <p style={{ fontSize: "1.3rem", marginTop: "0" }}>
+            <p style={{ fontSize: "1.7rem", fontWeight: 700, color: "#E58A32", marginTop: 0 }}>
               {t.priceEur}
             </p>
 
@@ -301,8 +301,8 @@ export default function FiveHundredFeetPage() {
                 display: "inline-block",
                 marginTop: "20px",
                 padding: "14px 30px",
-                background: "#E58A32",
-                color: "#263238",
+                background: "#174B35",
+                color: "#FFFFFF",
                 fontWeight: 700,
                 textDecoration: "none",
                 borderRadius: "5px",
